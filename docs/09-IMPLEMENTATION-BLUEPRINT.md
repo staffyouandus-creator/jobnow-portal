@@ -1,9 +1,10 @@
 # 09 — Blueprint tecnico per l'espansione dei provider
 
 **Aggiornato:** 13 dicembre 2026  
-**Baseline di produzione da usare per lo sviluppo:** 5.0.14  
-**5.0.15:** pacchetto frontend preparato, installazione live non confermata.  
-**5.0.16:** hotfix backend-only preparato, installazione live non confermata.
+**Baseline backend di produzione:** 5.0.16, installata secondo conferma utente.  
+**Baseline frontend di produzione:** 5.0.21, installata e funzionante secondo conferma utente.  
+**Frontend 5.0.22:** preparato, installazione pendente.  
+**Backend 5.0.17:** pilot Jobicy preparato, QA locale superato, installazione pendente.
 
 ## 1. Audit dei sorgenti disponibili
 
@@ -138,7 +139,7 @@ Riferimenti:
 
 ## 5. Registro delle aziende/board
 
-Per rendere utile la copertura ATS occorre un catalogo curato di aziende che usano ciascun sistema.
+Per rendere utile la copertura ATS occorre un catalogo curato di aziende che usano ciascun sistema. Un primo snapshot con endpoint verificati è stato creato: `docs/18-ATS-BOARD-REGISTRY.md` e `data/ats-board-registry.json`.
 
 Schema logico proposto:
 - `company_id`;
@@ -158,14 +159,14 @@ Il catalogo va popolato soltanto dopo aver verificato il board ID/tenant dalla c
 
 ## 6. Ordine di implementazione
 
-1. Installare e collaudare backend hotfix 5.0.16.
-2. Confermare il servizio Indeed effettivamente provisionato e i campi autorizzati.
-3. Definire adapter Indeed e fixture; eseguire test simulati.
-4. Collegare Indeed all'orchestratore con feature flag off di default.
-5. Costruire il catalogo iniziale di aziende/board ATS verificati.
-6. Implementare Greenhouse, Lever e SmartRecruiters come connettori board-based separati.
+1. Installare e collaudare backend 5.0.17 (pilot Jobicy); backend live resta 5.0.16 fino a conferma.
+2. Installare e collaudare frontend 5.0.22; poi includere l'icona azienda allegata nella successiva release frontend (target 5.0.23).
+3. Sbloccare l'accesso Indeed Partner Console tramite company lead e verificare `job-retrieval-service`.
+4. Completare la revisione dei termini di redistribuzione per Greenhouse e SmartRecruiters.
+5. Implementare Greenhouse, Lever e SmartRecruiters come connettori board-based separati con cache/refresh e health status per board.
+6. Implementare cursor pagination Jobicy oltre i primi 100 record e valutare la landing preset «Lavoro da remoto».
 7. Misurare copertura Italia, volume, freschezza, duplicati e latenza prima dell'attivazione pubblica.
-8. Rilasciare patch incrementale con rollback, manifest, SHA-256 e QA; nessun deploy live viene presunto.
+8. Rilasciare patch incrementali con rollback, manifest, SHA-256 e QA; nessun deploy live viene presunto.
 
 ## 7. Materiale richiesto per sbloccare Indeed
 
@@ -200,3 +201,18 @@ Decisioni tecniche:
 - Nessuna fonte con autorizzazione pending può essere abilitata.
 
 La Job Search API gratuita Careerjet ha restrizioni esplicite su database/search index e servizi di ricerca indipendenti; verificare il contratto attuale prima di ampliare il suo uso. Remote OK è il candidato RSS iniziale perché la propria FAQ autorizza aggregatori con credito e link a ciascun annuncio originale.
+
+
+## 10. Jobicy — adapter JSON pilot backend 5.0.17
+
+Jobicy è la prima fonte aggiuntiva scelta perché la documentazione API consultata dichiara l'uso per job boards e aggregatori, anche commerciale, con attribuzione e link-back. Il probe diretto del 13/12/2026 sull'endpoint `https://jobicy.com/api/jobs?count=100&geo=italy` ha restituito 100 record e un corpo di circa 759 KB.
+
+La patch backend 5.0.17 aggiunge Jobicy al registro provider con modalità public di default e senza credenziali. Il parametro `geo=italy` limita i risultati a offerte remote eleggibili per l'Italia; `tag` viene usato come filtro keyword, ma il termine sintetico `lavoro` delle ricerche solo località viene omesso. La normalizzazione conserva il link Jobicy, mostra «Da remoto · …», mappa le tipologie comuni in italiano e formatta il salario quando presente. Annunci scaduti e URL non HTTPS/non Jobicy vengono esclusi.
+
+La cache normalizzata è un file PHP privato con guard 404, lock e scrittura atomica, TTL 3600 secondi e massimo 8 query. Il pacing è almeno 1 richiesta/secondo; il provider Jobicy non ha cap locale daily/total, mentre i contatori restano registrati. I limiti dei provider esistenti non vengono modificati. La UI esistente carica i primi 100 record e li mostra 20 per volta; il cursore opaco oltre 100 è rinviato.
+
+QA locale: 30 test deterministici PASS, regressione CareerJet/Jooble/Adzuna PASS. Il PHP locale non dispone di cURL; l'integrazione è stata testata con transport injection e l'endpoint è stato verificato esternamente. Installazione e QA live su AlterVista pendenti. Dettaglio: `docs/19-BACKEND-5.0.17-JOBICY.md`.
+
+## 11. Stato Remote OK e feed
+
+Il probe diretto del 13/12/2026 ha restituito HTTP 410 da `https://remoteok.com/remote-jobs.rss`; l'API JSON è raggiungibile ma i primi 100 annunci non contenevano località italiane. Non è quindi il pilot prioritario per Job Now Italia. Jobicy JSON, non RSS, è il primo pilot preparato.
