@@ -2,12 +2,17 @@
 
 Aggiornato il 13 dicembre 2026. Questo documento distingue API per leggere annunci da API per pubblicare annunci: sono direzioni d'integrazione diverse e non vanno confuse.
 
-## Provider attuali
+## Provider attuali in produzione (baseline 5.0.23)
 - CareerJet
 - Jooble
 - Adzuna
+- Jobicy
 
-L'ultimo screenshot fornito mostrava 20 annunci per fonte, 60 complessivi. È una fotografia di una ricerca, non una garanzia di disponibilità o quota costante.
+L'ultimo screenshot della ricerca «Lavoro remoto» mostrava CareerJet 20, Jooble 20, Adzuna 20 e Jobicy 100 (160 caricati, 20 visualizzati). È una fotografia di una ricerca, non una garanzia di disponibilità o quota costante.
+
+## Lever — pilot Sysdig nel candidato unificato 5.0.24
+
+Il candidato 5.0.24 aggiunge il solo board pubblico Sysdig tramite `https://api.lever.co/v0/postings/sysdig?mode=json&limit=100`. Il probe live del 13/12/2026 ha restituito 37 posting, 6 con località esplicita «Flexible - Italy» e 33 con `workplaceType=remote` nel totale globale. L'implementazione ammette soltanto annunci pubblicati eleggibili per l'Italia, conserva il link originale e filtra localmente ruolo/località perché l'API è per singolo board e non offre full-text search globale. La cache privata ha TTL 1 ora e guardrail locale di 3 secondi / 1000 chiamate totali. La documentazione Lever dichiara che i posting pubblicati possono essere raccolti da terze parti; [Lever Postings API](https://github.com/lever/postings-api). Il provider non è ancora in produzione: la 5.0.24 è preparata ma non installata.
 
 ## Indeed — stato
 
