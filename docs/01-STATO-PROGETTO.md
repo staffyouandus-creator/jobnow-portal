@@ -67,3 +67,16 @@ Sono stati esaminati gli endpoint `api/jn-aggregate-search.php`, `api/jn-search.
 5. Verificare nella scheda Indeed APIs and Services il servizio `job-retrieval-service` o la specifica API di lettura autorizzata.
 6. Integrare Indeed e ATS board-based soltanto dopo aver verificato permessi, termini e copertura.
 7. Implementare caricamento progressivo di 20 annunci per volta.
+
+
+## RSS e pagine preset — valutazione iniziale
+
+È stata completata una verifica documentale di Careerjet, Monster, CareerBuilder, Remote OK e Arbeitnow. Il dettaglio è in [docs/11-RSS-FEEDS-AND-PRESET-PAGES.md](11-RSS-FEEDS-AND-PRESET-PAGES.md).
+
+- Careerjet: XML Publisher Feed dichiarato disponibile; condizioni e licenza per pagine preset da ottenere. I termini attuali della Job Search API gratuita pongono limiti alla creazione di un database/search index indipendente e alla conservazione dei dati. Verificare anche la conformità dell'uso Careerjet già attivo nel portale.
+- Remote OK: RSS/JSON pubblico utilizzabile dagli aggregatori con attribuzione e link all'annuncio originale; candidato per pilot remoto.
+- Monster: feed pubblico outbound non verificato e termini restrittivi; serve accordo scritto.
+- CareerBuilder: Jobfeed è indicato per uso interno; serve licenza per pubblicazione pubblica.
+- Arbeitnow: API JSON, non RSS; chiarire le condizioni di uso pubblico/commerciale.
+
+Nessun feed è stato attivato e nessuna nuova pagina preset è stata pubblicata.
