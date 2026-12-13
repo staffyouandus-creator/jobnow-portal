@@ -1,7 +1,7 @@
 # 25 — Release unificata Job Now 5.0.23
 
 **Data:** 13 dicembre 2026  
-**Stato:** pacchetto preparato e QA locale superato; non installato su AlterVista.  
+**Stato:** installata dall'utente; riferita come funzionante. La conferma è utente, non un deploy eseguito da ChatGPT.  
 **Baseline:** frontend 5.0.22, backend 5.0.17.
 
 ## Baseline verificata
@@ -57,4 +57,4 @@ I 55 test backend usano risposte simulate; non costituiscono richieste reali al 
 
 ## Distribuzione
 
-Nessun deploy remoto è stato eseguito da ChatGPT. Successivamente l'utente ha fornito uno screenshot live della pagina «Lavoro remoto» (13/12/2026, ore 15:22) che mostra CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100, totale 160 annunci caricati e 20 visualizzati; la prima scheda Jobicy mostra una posizione «Da remoto · Europa». Questo conferma il comportamento Jobicy atteso nella pagina live. Lo screenshot non mostra footer o numero di versione, quindi non consente da solo di attribuire con certezza il test alla release 5.0.23. Restano da verificare la versione pubblicata e gli altri test live. Il rollback ripristina la baseline 5.0.22 + 5.0.17 senza sovrascrivere config.php o quota-state.php.
+L'utente ha successivamente confermato che la 5.0.23 sembra funzionare correttamente e ha fornito uno screenshot live della pagina «Lavoro remoto» (13/12/2026, ore 15:22): CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100, totale 160 annunci caricati e 20 visualizzati; la prima scheda Jobicy mostra «Da remoto · Europa». Questo costituisce una conferma funzionale utente del fix Jobicy nella baseline 5.0.23. Il rollback resta disponibile per ripristinare frontend 5.0.22 + backend 5.0.17 senza sovrascrivere config.php o quota-state.php.
