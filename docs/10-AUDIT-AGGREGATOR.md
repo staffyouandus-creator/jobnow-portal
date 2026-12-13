@@ -136,3 +136,20 @@ Riferimenti ufficiali:
 - https://docs.indeed.com/job-sync-api
 
 Per sbloccare l'integrazione, verificare la scheda APIs and Services e confermare il servizio di ricerca/lettura annunci. Non condividere client secret, token o account ID.
+
+
+## 7. Collaudo live dopo installazione dichiarata 5.0.16 — 13/12/2026
+
+L'utente conferma di aver installato la patch backend 5.0.16 su AlterVista. Il browser pubblico ha caricato la pagina risultati Milano, ma la ricerca non ha restituito annunci.
+
+Messaggio visibile: «Non è stato possibile completare la ricerca. Il limite di richieste configurato per tutte le fonti pubbliche è stato raggiunto. Verifica i contatori e i limiti impostati.»
+
+CareerJet, Jooble e Adzuna sono tutte segnalate non disponibili. La pagina e i controlli di ricerca sono visibili. Il messaggio persiste dopo il tentativo Cerca/Riprova.
+
+Questo prova un blocco di quota nel percorso pubblico, ma non identifica da solo quale valore/contatore lo causi. La patch 5.0.16 sostituisce l'orchestratore e non il runtime o la configurazione: la diagnosi deve confrontare i file runtime/aggregatore/config effettivamente presenti su AlterVista e i contatori persistenti. Non riutilizzare l'istantanea standalone più vecchia di runtime.php caricata nel Project.
+
+Dettaglio QA: docs/12-QA-LIVE-5.0.16.md.
+
+## 8. Requisito prossima release: versione footer
+
+Aggiungere la versione Job Now vX.Y.Z in piccolo e con colore secondario nella riga inferiore del footer, accanto al copyright, senza introdurre nuove righe o colonne. Il dato deve provenire da una sola costante/fonte di versione condivisa, così da evitare discrepanze tra file e release installata.
