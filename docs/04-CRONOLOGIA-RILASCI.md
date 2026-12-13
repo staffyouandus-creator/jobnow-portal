@@ -9,7 +9,7 @@
 | 5.0.13 | Job Alert spostato nella riga filtri; rimozione summary-side; compattazione spazi; link Iubenda resi link esterni standard. | Pacchetto preparato; installazione non confermata |
 | 5.0.14 | Ulteriori interventi su toolbar Fonte, stato ricerca, spaziature, navbar e limite giornaliero locale. | Ultima versione confermata osservata in produzione |
 | 5.0.15 | Conteggio provider nella stessa riga con wrap naturale; filtro Fonte multi-select checkbox. | Pacchetto frontend preparato dalla 5.0.14; installazione live non confermata |
-| 5.0.16 | Hotfix backend-only: deduplicazione cross-provider conservativa, conteggi raw/valid/invalid/unique/duplicate, messaggio quota neutro. Un solo file: `api/jn-private/aggregate.php`. | Patch, rollback, manifest e QA locale preparati; installazione live non confermata |
+| 5.0.16 | Hotfix backend-only: deduplicazione cross-provider conservativa, metriche e messaggio quota. Un solo file: `api/jn-private/aggregate.php`. | Installazione confermata dall'utente; QA live del 13/12/2026 fallito per blocco quota su tutte le fonti. Causa da diagnosticare |
 
 ## Requisiti di ogni rilascio
 - Baseline effettiva identificata e verificata.
@@ -27,3 +27,7 @@ La patch frontend è stata generata dalla baseline dichiarata 5.0.14. Non esiste
 
 ## Nota sulla versione 5.0.16
 È un hotfix backend-only compatibile con il contratto runtime 5.0.14 e con le UI 5.0.14/5.0.15. Non sostituisce `runtime.php` e non cambia i parametri cache-busting del frontend. Il pacchetto contiene solo `api/jn-private/aggregate.php`; il rollback ripristina il file originale ricevuto per l'audit. Prima di installare, scaricare comunque una copia aggiornata del file live.
+
+
+## Requisito prossimo rilascio
+Dalla prossima release aggiungere nel footer la dicitura discreta Job Now vX.Y.Z, accanto al copyright, con stile secondario e senza nuova riga/colonna. La versione deve provenire da un'unica fonte e coincidere con quella effettivamente rilasciata.
