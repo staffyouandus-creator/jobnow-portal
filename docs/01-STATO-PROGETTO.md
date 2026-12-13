@@ -136,9 +136,9 @@ La 5.0.22 parte dalla baseline frontend 5.0.21 confermata dall'utente. Intervien
 - Le icone gialle della data e del compenso/RAL restano invariate.
 - `JN_VERSION` passa a 5.0.22 e aggiorna il cache-busting CSS/JS e la versione discreta nel footer.
 - QA locale: PHP lint, Node syntax check e test deterministici di pulizia descrizione e riferimenti icone PASS.
-- QA visivo dell'asset SVG e collaudo live su AlterVista: pendenti fino all'installazione.
+- La 5.0.23 è stata installata dall'utente e riferita come funzionante; resta utile un controllo visivo dedicato dell'icona azienda sulle card live.
 
-Il backend resta 5.0.16. Nessuna modifica ad API, provider, quote, pacing, token, database, Cron o worker email. Dettaglio: `docs/17-RELEASE-5.0.22.md`.
+La 5.0.22 è stata assorbita nella release full-site 5.0.23; il backend cumulativo include i fix successivi per quote e Jobicy. Dettaglio storico: `docs/17-RELEASE-5.0.22.md`.
 
 
 ## Aggiornamento roadmap fonti — 13 dicembre 2026
@@ -147,7 +147,7 @@ Il backend resta 5.0.16. Nessuna modifica ad API, provider, quote, pacing, token
 - **ATS:** registro iniziale con endpoint pubblici verificati per Datadog, Airbnb, Sysdig ed Everience. Non sono ancora integrati nel motore live; occorre completare la revisione dei diritti per Greenhouse e SmartRecruiters e implementare un fan-out con cache controllata.
 - **Indeed:** accesso alla Partner Console non disponibile per l'account attuale; il messaggio indica che il company lead deve richiedere l'aggiunta dell'utente. `job-retrieval-service` non verificato.
 - **Remote OK:** RSS endpoint 410; API JSON raggiungibile ma nessuna località italiana nei primi 100 record del test. Non promosso a pilot.
-- **Icona azienda:** SVG allegato dall'utente accodato alla prossima release frontend successiva alla 5.0.22 (target 5.0.23).
+- **Icona azienda:** SVG dell'utente integrato nei metadati delle card nella release full-site 5.0.23; verifica visiva live dedicata ancora utile.
 
 ## Backend 5.0.18 — API Recovery & Search Relevance (13 dicembre 2026)
 
@@ -160,7 +160,7 @@ La patch backend 5.0.18 è stata preparata dalla baseline backend 5.0.17, verifi
 - Jobicy viene escluso dalle ricerche per città fisica, incluso per query esplicitamente remote, ricerche generiche senza località e ricerche nazionali Italia.
 - 43 test deterministici PASS; PHP lint PASS.
 - Patch, rollback 5.0.17, istruzioni, QA, manifest e checksum preparati.
-- Nessuna chiamata API reale e nessun deploy AlterVista ancora eseguiti. La 5.0.18 è quindi preparata, non installata.
+- Nessun deploy autonomo della patch backend-only 5.0.18 è stato eseguito: le correzioni sono confluite nella 5.0.23 installata dall'utente.
 
 Dettaglio: `docs/20-BACKEND-5.0.18-API-RECOVERY.md`.
 
