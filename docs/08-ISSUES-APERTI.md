@@ -32,14 +32,14 @@ Priorità: media. Stato: da sviluppare.
 Pulsante "Carica altri 20 annunci", conteggio caricati/visualizzati, deduplicazione e ordinamento globale. Evitare nuove richieste ai provider a ogni click.
 
 ## JN-006 — QA live 5.0.15 e 5.0.16
-Priorità: alta. Stato: pacchetti preparati; installazione non confermata.
+Priorità: alta. Stato: 5.0.16 installata secondo l'utente; QA live fallito per errore quota su tutte le fonti. Installazione frontend 5.0.15 ancora non confermata.
 
-Verificare versione CSS/JS e markup live per 5.0.15; installare il solo aggregatore 5.0.16 e testare risultati, fonti, deduplicazione e messaggi quota.
+Verificare versione CSS/JS e markup live per 5.0.15; diagnosticare il blocco quota 5.0.16 e ripetere il test di risultati, fonti, deduplicazione e messaggi quota.
 
 ## JN-007 — Quote locali e runtime aggregatore
 Priorità: alta. Stato: verifica end-to-end ancora da completare.
 
-Il runtime contenuto nella patch 5.0.14 disattiva il limite giornaliero locale e conserva il limite totale e il pacing. La patch 5.0.16 corregge il messaggio aggregato per `quota_limit`, ma il flusso live deve ancora essere verificato. Il runtime standalone caricato separatamente è più vecchio e ha logica diversa: non usarlo come base.
+La baseline documentata 5.0.14 disattiva il limite giornaliero locale e conserva il limite totale e il pacing. La patch 5.0.16 è stata installata secondo l'utente. Il test live del 13/12/2026 restituisce un errore di quota per tutte le fonti. Distinguere limite giornaliero, totale, contatori persistenti e versione runtime effettivamente installata prima di intervenire. Il runtime standalone caricato separatamente è più vecchio e ha logica diversa: non usarlo come base.
 
 ## JN-008 — Job Alert e notifiche
 Priorità: media. Stato: UI presente, QA end-to-end incompleto.
@@ -109,3 +109,16 @@ Priorità: media-alta. Stato: valutazione documentale completata; nessun feed at
 Architettura proposta: feed registry con status autorizzativo, fetcher server-side sicuro, parser RSS/Atom/XML, normalizer e deduplicator comuni, cache/expiry per fonte e preset registry SEO. Nessun feed pending deve essere attivato.
 
 Dettagli: `docs/11-RSS-FEEDS-AND-PRESET-PAGES.md`.
+
+
+## JN-020 — Versione discreta nel footer
+Priorità: bassa, pianificata per la prossima release. Stato: requisito UX/UI approvato dall'utente.
+
+Aggiungere Job Now vX.Y.Z nella riga inferiore del footer, accanto al copyright; testo secondario di 11–12 px, colore tenue, nessuna nuova riga o colonna. Il valore deve provenire da un'unica fonte/version constant e coincidere con la release realmente installata. Non applicare come modifica separata alla 5.0.16.
+
+## JN-021 — Blocco quota pubblico dopo 5.0.16
+Priorità: bloccante. Stato: riprodotto nel QA browser pubblico del 13/12/2026.
+
+La pagina risultati Milano mostra il messaggio di limite richieste per tutte le fonti pubbliche; CareerJet, Jooble e Adzuna risultano non disponibili e non vengono restituiti annunci. Il test pubblico non identifica da solo se siano saturi daily_limit, total_limit o contatori persistenti, né esclude una differenza tra runtime/config installati e baseline attesa. Richiedere e confrontare copie live di runtime.php, aggregate.php, config.php con soli segreti oscurati e quota-state.php con i soli contatori. Non azzerare contatori né disattivare limiti totali o pacing alla cieca.
+
+Dettaglio: docs/12-QA-LIVE-5.0.16.md.
