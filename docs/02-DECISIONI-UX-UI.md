@@ -64,3 +64,26 @@
 - Menu fonte con focus management, Escape, click esterno e aria-expanded.
 - Barra provider e conteggio con wrap naturale.
 - Mobile: controlli impilati senza sovrapposizioni.
+
+  
+## Decisioni approvate per la release UI 5.0.17
+
+### Card annunci
+- Rimuovere i link correlati «Offerte simili per…» e «Altre offerte a…» e la classe `jn5-job-card-links`.
+- Mantenere il controllo di espansione descrizione «Altro… / Mostra meno» con wrapper dedicato.
+- La CTA primaria `jn5-job-open` deve mostrare «Vai all'offerta di lavoro ↗» e continuare ad aprire l'URL originale.
+- Conservare badge e link delle fonti.
+
+### Sidebar destra
+- `jn5-saved-rail-heading` deve usare lo stesso stile di `jn5-alert-rail-heading`: colore, tipografia, spaziatura, allineamento e proporzioni icona.
+- Non modificare contenuto, contatore o pulsante annunci salvati.
+
+### Breadcrumb località
+- Spostare `jn5-location-hierarchy` dalla sidebar sinistra all'inizio della colonna centrale risultati.
+- Renderla come breadcrumb semantica, con link navigabili e località corrente indicata con `aria-current=page`.
+- Non duplicarla nella sidebar e non mostrarla se la ricerca non specifica una località.
+
+### Versione release
+- Mostrare nel footer la dicitura discreta `Job Now vX.Y.Z`, accanto al copyright, senza nuova riga o colonna.
+- La versione e i parametri cache-busting CSS/JS devono derivare da un'unica costante.
+- La 5.0.17 implementa il requisito; installazione live ancora da verificare.
