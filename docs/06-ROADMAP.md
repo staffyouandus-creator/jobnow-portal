@@ -137,7 +137,7 @@ L'utente conferma che 5.0.16 backend e 5.0.17 frontend sono installate e sembran
 - [x] Installazione su AlterVista confermata dall'utente; riferisce che sembra funzionare correttamente.
 - [ ] QA live indipendente desktop/mobile e verifica dei casi geografici.
 
-La 5.0.18 è preparata dalla baseline installata 5.0.17; non è ancora installata. La distanza è indicativa tra coordinate comunali, non distanza stradale né indirizzo esatto. Dettaglio: docs/14-GEO-DISTANCE-5.0.18.md.
+La 5.0.18 è installata e mantenuta nella baseline 5.0.21 secondo conferma dell'utente. La distanza è indicativa tra coordinate comunali, non distanza stradale né indirizzo esatto. Dettaglio: docs/14-GEO-DISTANCE-5.0.18.md.
 
 
 ## P1.3 — Caricamento progressivo 5.0.19
