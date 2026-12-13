@@ -11,15 +11,17 @@ Portale: https://jobnow.altervista.org/
 | 5.0.12 | Installazione confermata | Correzioni layout risultati: form sopra il riepilogo, rimozione sort selector, provider status compatto, toolbar Distanza/Data, preservazione Job Alert e saved jobs. |
 | 5.0.13 | Pacchetto preparato | Ulteriore compattezza, Job Alert spostato nella riga dei filtri, modifica link Iubenda. |
 | 5.0.14 | Ultima versione confermata osservata in produzione | Interventi su toolbar Fonte, stato ricerca, spaziature, navbar e limite giornaliero locale. |
-| 5.0.15 | Pacchetto frontend preparato dalla 5.0.14 | Conteggio accanto ai badge provider e selezione multipla delle fonti. Installazione live non confermata. |
-| 5.0.16 | Hotfix backend-only installato secondo conferma dell'utente | Sostituisce soltanto `api/jn-private/aggregate.php`. QA locale superato; collaudo live pubblico del 13/12/2026 fallito per blocco quota su tutte le fonti. Causa radice da determinare. |
-| 5.0.17 | Patch frontend cumulativa preparata | Include le modifiche 5.0.15 e la pulizia UI: card semplificate, heading rail uniformati, breadcrumb centralizzata e versione discreta footer. QA locale superato; installazione live non confermata. |
+| 5.0.15 | Inclusa cumulativamente nella 5.0.17 | Conteggio accanto ai badge provider e selezione multipla delle fonti; non richiede installazione separata. |
+| 5.0.16 | Installata; funzionamento confermato dall'utente come apparentemente corretto | Hotfix backend-only su `api/jn-private/aggregate.php`. Un precedente test browser aveva rilevato un errore quota su tutte le fonti; l'utente riferisce ora che il sistema sembra funzionare. Causa radice del precedente errore non isolata. |
+| 5.0.17 | Installata; funzionamento confermato dall'utente come apparentemente corretto | Include le modifiche 5.0.15 e la pulizia UI: card semplificate, heading rail uniformati, breadcrumb centralizzata e versione discreta footer. QA locale superato; retest browser indipendente post-installazione non eseguito. |
 
 ## Stato funzionale osservato
 
+**Aggiornamento 13/12/2026:** l'utente riferisce che le versioni backend 5.0.16 e frontend 5.0.17 installate su AlterVista sembrano funzionare correttamente. Il precedente errore quota osservato nel test browser è quindi mantenuto come evento storico, ma non è più considerato un blocco attuale confermato. Non è stato eseguito un nuovo test browser indipendente dopo questa conferma.
+
 - Nell'ultimo screenshot fornito si vedono 60 annunci visualizzati e 60 caricati, con 20 annunci per ciascuna fonte CareerJet, Jooble e Adzuna.
 - Il layout mostra sidebar filtri, colonna centrale risultati e sidebar destra per annunci salvati e avvisi email.
-- Il filtro Fonte multiplo è stato implementato nel pacchetto 5.0.15, ma non è ancora confermato live.
+- Il filtro Fonte multiplo è incluso nella 5.0.17 cumulativa; l'utente riferisce che la release sembra funzionare correttamente.
 - Il filtro Distanza non esegue un calcolo geografico affidabile: le opzioni a raggio erano disabilitate e la logica precedente si basava sulla località testuale.
 - La geolocalizzazione browser ricava la città da coordinate GPS via reverse geocoding; le coordinate non vengono mantenute nel payload finale della ricerca.
 - Il Job Alert è presente nell'interfaccia; la verifica end-to-end di sottoscrizione, conferma email e invio worker resta da completare.
@@ -87,9 +89,9 @@ Nessun feed è stato attivato e nessuna nuova pagina preset è stata pubblicata.
 
 L'utente conferma l'installazione della patch backend 5.0.16 su AlterVista. Il collaudo browser pubblico sulla pagina /IT/Milano/#jobresults ha però rilevato un errore di quota per tutte le fonti pubbliche. CareerJet, Jooble e Adzuna risultano non disponibili e non vengono caricati annunci. Il form e la toolbar sono visibili.
 
-La verifica pubblica non distingue la causa tra limite giornaliero, limite totale, contatori persistenti o runtime/configurazione installata. Non dichiarare la 5.0.16 live QA superata. Vedere docs/12-QA-LIVE-5.0.16.md.
+La verifica pubblica iniziale non distingueva la causa tra limite giornaliero, limite totale, contatori persistenti o runtime/configurazione installata. Successivamente l'utente ha riferito che 5.0.16 e 5.0.17 sembrano funzionare correttamente; non è stato ripetuto un test browser indipendente. Vedere docs/12-QA-LIVE-5.0.16.md.
 
-## Requisito footer per la prossima release
+## Requisito footer
 
 Aggiungere nella riga inferiore del footer la dicitura discreta Job Now vX.Y.Z, accanto al copyright, in carattere piccolo e colore secondario, senza nuova riga/colonna. Il valore deve derivare da un'unica fonte/version constant e corrispondere alla release effettivamente installata.
 
