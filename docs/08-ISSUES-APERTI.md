@@ -233,3 +233,19 @@ L'utente ha disposto che non vengano più separate release backend e frontend. T
 I pacchetti backend 5.0.18, 5.0.18.1 e 5.0.18.2 già preparati non devono essere installati singolarmente: i loro interventi sono work package interni da integrare nella prossima release **Job Now 5.0.23**.
 
 La 5.0.23 deve comprendere anche le modifiche frontend approvate e pendenti (inclusa l'icona azienda). La release resta non installabile finché il QA full-site non è superato.
+
+## JN-031 — Jobicy zero risultati per «Lavoro remoto» — diagnosi confermata
+
+Priorità: alta. Stato: causa primaria riprodotta; fix locale testato; integrazione nella release unica 5.0.23 e QA live pendenti.
+
+Screenshot utente del 13/12 ore 14:52: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 0.
+
+Prova API:
+- `count=100&geo=italy`: HTTP 200 e 100 annunci;
+- `count=100&geo=italy&tag=lavoro%20remoto`: HTTP 200 e 0 annunci.
+
+Il runtime backend 5.0.17 fornito dall'utente genera il secondo URL. Il runtime candidato 5.0.18.2 omette il tag sintetico remoto e genera il primo URL. La cache namespace v2 evita il riuso della precedente risposta vuota.
+
+QA locale 5.0.18.2 rieseguito: 55/55 PASS e PHP lint PASS. Nessun deploy della patch o della 5.0.23 eseguito.
+
+Azione: integrare i fix nella sola release full-site 5.0.23. Per aggiornare in sicurezza versione/footer e icona azienda serve il pacchetto sorgente frontend 5.0.22 installato; il repository contiene documentazione e asset pending, non i sorgenti frontend completi.
