@@ -186,6 +186,6 @@ Priorità: alta. Stato: patch preparata e QA locale superato; installazione su A
 Dettagli: `docs/19-BACKEND-5.0.17-JOBICY.md`.
 
 ## JN-028 — Nuova icona azienda nei metadati
-Priorità: bassa-media. Stato: SVG ricevuto e accodato alla prossima release frontend (target 5.0.23).
+Priorità: bassa-media. Stato: SVG ricevuto, validato come XML e versionato in [assets/pending/jn-company-v5.0.23.svg](../assets/pending/jn-company-v5.0.23.svg); accodato alla prossima release frontend (target 5.0.23).
 
 L'asset `factory.svg` è 18×18 px, colore originale `#74737E`, SHA-256 `f1ec5eaa872a032100b2cc7c8ae4c310744c757bec126aa4664d77a5bbc398e8`. Va inserito accanto al nome azienda nelle card, mantenendo allineamento e dimensioni coerenti. Non modificare la 5.0.22 già preparata; includere nella prossima release frontend dopo il suo collaudo.
