@@ -85,3 +85,10 @@ Il numero mostrato deve corrispondere alla versione effettivamente rilasciata/in
 - Causa radice: non ancora determinata.
 - Nuova patch: non preparata.
 - Deploy aggiuntivo: non eseguito.
+
+
+## 8. Aggiornamento successivo — conferma utente 13/12/2026
+
+Dopo il collaudo browser che aveva rilevato il blocco quota, l'utente ha confermato che la patch backend 5.0.16 e la patch frontend 5.0.17 sono installate su AlterVista e «sembra funzioni tutto correttamente». Il precedente messaggio quota non è stato riferito nelle verifiche successive dell'utente.
+
+Questo aggiornamento registra una conferma funzionale dell'utente e supera lo stato operativo di blocco attuale, ma non identifica la causa radice del precedente errore e non equivale a un nuovo retest browser indipendente. Se il problema ricompare, riprendere la diagnosi indicata nella sezione 4 e 5. Nessun contatore o limite è stato azzerato o modificato da questa sessione.
