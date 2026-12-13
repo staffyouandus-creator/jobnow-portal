@@ -1,5 +1,7 @@
 # 03 — Architettura e confini tecnici
 
+**Stato produzione confermato dall'utente:** backend 5.0.16 + frontend 5.0.21. Frontend 5.0.22 e backend 5.0.17 sono pacchetti preparati, non installati.
+
 ## Architettura funzionale nota
 
 - Frontend PHP/CSS/JavaScript ospitato su AlterVista.
@@ -15,7 +17,7 @@
 
 Il runtime incluso nella patch 5.0.14 implementa:
 - `jn_config()`: unione dei default con configurazione privata tramite `array_replace_recursive`;
-- `jn_registry()`: registro statico CareerJet, Jooble e Adzuna;
+- `jn_registry()`: registro statico CareerJet, Jooble e Adzuna nella baseline; il backend 5.0.17 aggiunge Jobicy;
 - `jn_ready()`: verifica credenziali per provider;
 - `jn_request()`: costruzione della richiesta API;
 - `jn_normalize()`: conversione della risposta provider nello schema comune;
@@ -41,12 +43,13 @@ L'aggregatore non richiede una riscrittura completa per aggiungere una fonte glo
 
 ## Baseline e configurazione privata
 
-- Ultima baseline confermata osservata in produzione: 5.0.14.
-- La patch 5.0.15 è stata preparata ma la sua installazione live non è confermata.
-- Il runtime standalone caricato separatamente è più vecchio del runtime contenuto nella patch 5.0.14; non usarlo come baseline.
+- Baseline produzione: backend 5.0.16 + frontend 5.0.21, secondo conferma utente.
+- Backend 5.0.16 ha aggiornato l'aggregatore; runtime/configurazione privata restano fuori dal pacchetto pubblico.
+- Backend 5.0.17 è una patch preparata che aggiorna runtime e aggregatore per aggiungere Jobicy; installazione live pendente.
+- Frontend 5.0.22 è preparato ma non installato.
 - La configurazione privata `api/jn-private/config.php` contiene credenziali e non deve essere pubblicata o sovrascritta.
 
-Nel runtime 5.0.14 il limite giornaliero locale è disabilitato, ma il limite totale configurato e il pacing restano attivi. Non ripristinare per errore la logica del runtime standalone precedente.
+I valori effettivi di quote, limiti locali e pacing dei provider esistenti sono definiti nella configurazione privata e non vanno dedotti dai default pubblici. Il backend 5.0.17 applica a Jobicy un pacing specifico di almeno un secondo e non impone un cap locale daily/total a quel provider; le impostazioni degli altri provider restano invariate.
 
 ## Confini obbligatori
 
@@ -122,3 +125,14 @@ La località testuale di ciascun annuncio è risolta sul dataset usando nome com
 Il dataset è servito da jsDelivr tramite commit immutabile del repository pubblico Job Now; se non è raggiungibile, i raggi restano disabilitati senza interrompere la ricerca ordinaria. Non sono stati aggiunti endpoint, richieste provider, contatori, tabelle DB, Cron o worker. Il Job Alert email non riceve il raggio: la UI blocca l'invio quando il raggio è attivo per evitare un alert con criteri diversi da quelli visualizzati.
 
 Fonte e licenza: `data/README.md`.
+
+
+## Jobicy JSON adapter — backend 5.0.17 (preparato, non installato)
+
+Il backend 5.0.17 aggiunge Jobicy al registro provider tramite l'API JSON pubblica con filtro `geo=italy` e filtro `tag` per keyword. La fonte è remota: la località normalizzata viene resa come «Da remoto · Italia/Europa/Ovunque/…», senza inventare coordinate fisiche. Il normalizer converte tipologie contrattuali comuni, salario e data, mantiene il link originale Jobicy, respinge URL non HTTPS/non appartenenti a Jobicy e scarta record scaduti.
+
+Per ridurre le chiamate, il backend salva risultati normalizzati in `api/jn-private/jobicy-cache.php`, cache per keyword con TTL di un'ora, lock e scrittura atomica. Il file è protetto da guard PHP 404; `.jobicy-cache.lock` è un lock file vuoto. Il file cache viene creato al primo risultato valido. La cache è una persistenza file privata, non un DB e non richiede Cron. La scrittura può essere verificata solo dopo l'installazione su AlterVista; se non è disponibile, la ricerca live può comunque restituire risultati, ma il riuso cache non sarà garantito.
+
+Jobicy restituisce al massimo 100 record nella prima richiesta; il frontend continua a mostrarli 20 per volta. Il cursore opaco `nextCursor` non è ancora attraversato. La patch non modifica il contratto degli endpoint pubblici e non cambia i limiti/pacing dei provider esistenti. QA locale: 30 test PASS; QA live pendente.
+
+Dettagli: `docs/19-BACKEND-5.0.17-JOBICY.md`.
