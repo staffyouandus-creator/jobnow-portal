@@ -250,3 +250,22 @@ Il fix rimuove un filtro improprio, ma non garantisce un numero minimo di offert
 - [ ] Confermare che le località Jobicy restino etichette remote e non vengano scambiate per città fisiche.
 
 L'API Jobicy restituisce già remote listings; `jobGeo` rappresenta la loro area di eleggibilità geografica. Non aggiungere filtri che escludano Europe/Anywhere/EMEA o Italia solo perché differenti dalla città fisica cercata.
+
+## Regola trasversale — release unificata full-site
+
+Dal 13 dicembre 2026 non si pianificano più release separate frontend/backend. Tutte le attività confluiscono in una sola release pubblica del sito. La prossima release è **Job Now 5.0.23**.
+
+### 5.0.23 — unico rilascio full-site
+
+- [ ] Integrare la correzione quote del work package backend 5.0.18.
+- [ ] Integrare la correzione keyword remota Jobicy del work package 5.0.18.1.
+- [ ] Integrare il namespace cache v2 del work package 5.0.18.2.
+- [ ] Verificare che CareerJet, Jooble e Adzuna funzionino con la policy locale autorizzata e senza azzeramento contatori.
+- [ ] Verificare Jobicy per query generica remota, keyword ruolo + remoto, ricerca nazionale e ricerca per città (esclusione prevista).
+- [ ] Integrare le modifiche frontend pendenti, inclusa l'icona azienda accanto al nome e le correzioni UI già approvate.
+- [ ] Allineare footer, dashboard, manifest e documentazione a un'unica versione pubblica 5.0.23.
+- [ ] Eseguire QA integrato frontend/backend, test regressione e collaudo su AlterVista.
+- [ ] Produrre un solo ZIP full-site, un solo manifest SHA-256, un solo QA report, istruzioni uniche e rollback coordinato.
+- [ ] Installare e verificare la 5.0.23 come singola operazione.
+
+**Blocco installazione:** non installare separatamente i pacchetti backend 5.0.18, 5.0.18.1 o 5.0.18.2. Sono riferimenti tecnici interni e i relativi fix confluiranno nel pacchetto unico 5.0.23.
