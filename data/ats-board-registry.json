@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-13",
-  "status": "research_registry_not_activated",
-  "note": "Endpoint availability and point-in-time counts are not a blanket grant to republish third-party content. Each provider has a separate rights status.",
+  "status": "5.0.24_candidate_prepared_not_installed",
+  "note": "Public endpoint availability and point-in-time counts are not a blanket grant to republish third-party content. Lever's published-postings documentation permits third-party collection; the 5.0.24 candidate enables only the allowlisted Sysdig board. Other ATS records remain disabled pending rights review.",
   "records": [
     {
       "id": "greenhouse-datadog",
@@ -48,15 +48,19 @@
       "ats": "lever",
       "company": "Sysdig",
       "site": "sysdig",
-      "endpoint": "https://api.lever.co/v0/postings/sysdig?mode=json",
+      "endpoint": "https://api.lever.co/v0/postings/sysdig?mode=json&limit=100",
       "probe": {
         "http": 200,
         "total_openings": 37,
         "italy_eligible_openings": 6,
+        "remote_openings": 33,
         "checked_at": "2026-12-13"
       },
       "rights_status": "lever_public_postings_documentation_allows_third_party_scraping_preserve_original_link",
-      "production_enabled": false
+      "production_enabled": false,
+      "release_candidate_enabled": true,
+      "candidate_release": "5.0.24",
+      "scope": "published_postings_only_italy_eligible"
     },
     {
       "id": "smartrecruiters-everience",
