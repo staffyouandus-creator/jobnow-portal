@@ -87,12 +87,12 @@ Priorità: bloccante per attivazione Indeed. Stato: prova incompleta.
 La schermata dell'app `JobNow Publisher` mostra `Review Status: Approved`, ma non mostra la scheda APIs and Services. La documentazione Indeed distingue l'approvazione/credenziali dell'app dal provisioning dei singoli servizi. Acquisire schermata della scheda APIs and Services e verificare esplicitamente `job-retrieval-service` o un'API di ricerca/lettura annunci equivalente.
 
 ## JN-017 — Deduplicazione cross-provider con URL differenti
-Priorità: alta. Stato: correzione implementata nella patch 5.0.16; installazione live pendente.
+Priorità: alta. Stato: patch 5.0.16 installata secondo l'utente; funzionamento apparentemente corretto riferito dall'utente. Retest indipendente ancora pendente.
 
 La patch mantiene URL normalizzato come chiave primaria e aggiunge un fingerprint titolo/azienda/località con controllo conservativo su descrizione/data. Due fonti possono essere unite solo se la descrizione è identica o sufficientemente sovrapposta; se manca una descrizione è richiesta la stessa data. Non vengono fuse tramite fingerprint due offerte dello stesso provider. I link originali delle fonti vengono conservati. Test fixture superati; serve collaudo live dopo l'installazione.
 
 ## JN-018 — Metriche duplicati e messaggio quota aggregatore
-Priorità: media. Stato: correzione implementata nella patch 5.0.16; installazione live pendente.
+Priorità: media. Stato: patch 5.0.16 installata secondo l'utente; funzionamento apparentemente corretto riferito dall'utente. Retest indipendente ancora pendente.
 
 La patch distingue `raw_count`, `valid_count`, `invalid_count`, `unique_count` e `duplicates_removed`, con invarianti verificate tramite fixture. Il messaggio per il limite di richieste non attribuisce più il blocco al limite giornaliero. Serve confermare il comportamento live dopo l'installazione.
 
@@ -112,7 +112,7 @@ Dettagli: `docs/11-RSS-FEEDS-AND-PRESET-PAGES.md`.
 
 
 ## JN-020 — Versione discreta nel footer
-Priorità: bassa. Stato: implementata nel pacchetto frontend 5.0.17; installazione live pendente.
+Priorità: bassa. Stato: implementata nella 5.0.17 e installazione confermata dall'utente; retest indipendente della dicitura non eseguito.
 
 La 5.0.17 aggiunge Job Now v5.0.17 nella riga inferiore del footer, accanto al copyright, in testo secondario di circa 11 px. La versione è definita una sola volta in JN_VERSION e riutilizzata per cache-busting CSS/JS. Verificare la dicitura dopo l'installazione. Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
 
@@ -132,7 +132,7 @@ Priorità: media. Stato: inclusa nella 5.0.17; installazione confermata dall'ute
 - CTA primaria jn5-job-open: «Vai all'offerta di lavoro», mantenendo URL originale e apertura in nuova scheda.
 - Uniformare jn5-saved-rail-heading a jn5-alert-rail-heading.
 - Spostare jn5-location-hierarchy dalla sidebar alla colonna centrale come breadcrumb semantica.
-- QA locale superato. QA live delle card non eseguibile mentre la ricerca è bloccata dalla quota per tutte le fonti.
+- QA locale superato. L'utente ha successivamente confermato l'installazione della 5.0.17 e riferisce che il portale sembra funzionare correttamente; retest visivo indipendente post-installazione ancora da eseguire.
 
 Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
 
