@@ -14,7 +14,8 @@
 | 5.0.18 | Filtro geografico Distanza con Haversine, origine da comune o GPS esplicito, dataset comuni italiani, disambiguazione provincia/regione, conteggio annunci senza località risolvibile. Solo frontend; 5 file (4 sostituzioni + 1 nuovo JS). | Installazione confermata dall'utente; riferisce che sembra funzionare. QA locale PASS; retest indipendente live non eseguito |
 | 5.0.19 | Caricamento progressivo manuale di 20 annunci, buffer client-side, nessuno scroll infinito, conteggio visualizzati/caricati, deduplicazione e ordinamento globale prima dello slice. | Funzionalità inclusa cumulativamente nella 5.0.21; utente conferma il funzionamento live |
 | 5.0.20 | Aggiornamento collegamenti Privacy/Cookie Iubenda con identificativo 67725681 e loader `iubenda.js` condiviso; correzioni intermedie footer/versione. | Assorbita nella baseline frontend 5.0.21 |
-| 5.0.21 | Correzione evento click che bloccava la navigazione dei link directory nel footer; nuove icone SVG gialle per data di pubblicazione e compenso/RAL; mantenimento versioning e funzionalità progressive. | Installazione su AlterVista confermata dall'utente; riferisce che ora tutto funziona correttamente. QA locale PASS; retest browser indipendente non dichiarato |
+| 5.0.21 frontend | Correzione evento click che bloccava la navigazione dei link directory nel footer; nuove icone SVG gialle per data di pubblicazione e compenso/RAL; mantenimento versioning e funzionalità progressive. | Installazione su AlterVista confermata dall'utente; riferisce che ora tutto funziona correttamente. QA locale PASS; retest browser indipendente non dichiarato |
+| 5.0.17 backend | Nuovo provider Jobicy per annunci remote eleggibili in Italia; cache 1h, pacing 1 req/sec, normalizzazione e link/attribuzione Jobicy. Due file privati backend. | Pacchetto preparato; 30 test locali PASS; installazione su AlterVista pendente |
 
 ## Requisiti di ogni rilascio
 - Baseline effettiva identificata e verificata.
@@ -64,3 +65,10 @@ L'utente ha confermato che dopo l'installazione della 5.0.21 tutto funziona corr
 Baseline: frontend 5.0.21; backend 5.0.16 invariato.
 
 La patch sostituisce tre file frontend: `index.php`, `assets/js/jn-aggregate-search.js`, `assets/css/jn-home-v5.css`. Rimuove i placeholder di template non risolti dalle descrizioni in ingresso e al rendering, non mostra il paragrafo quando resta soltanto un token, e usa l'asset già presente `assets/img/ico/jn-time.svg` per il metadato `job.contract`. Le icone gialle di data e RAL restano separate e invariate. QA locale PASS; installazione e QA live pendenti. Pacchetto completo con rollback 5.0.21, manifest e checksum SHA-256. Dettaglio: `docs/17-RELEASE-5.0.22.md`.
+
+
+## Nota backend 5.0.17 — pilot Jobicy
+
+La patch backend 5.0.17 parte dal backend 5.0.16 e sostituisce `api/jn-private/runtime.php` e `api/jn-private/aggregate.php`. Aggiunge Jobicy come provider pubblico senza credenziali, con `geo=italy`, filtro keyword, cache privata TTL 1h, pacing 1 req/sec e fino a 100 record per query. La UI esistente continua a mostrare i record 20 alla volta dal buffer client-side. Il cursore opaco oltre i primi 100 non è ancora implementato. I provider CareerJet, Jooble e Adzuna mantengono configurazioni, quote e pacing precedenti. QA locale 30 test PASS; probe API esterno PASS; installazione/QA live pendenti. Il pacchetto contiene rollback 5.0.16, manifest e checksum. Dettaglio: `docs/19-BACKEND-5.0.17-JOBICY.md`.
+
+La release backend 5.0.17 non è da confondere con la storica release frontend 5.0.17.
