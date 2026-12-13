@@ -90,7 +90,7 @@ Fonti:
 
 **Decisione:** non importare Jobfeed in pagine pubbliche sulla base di un accesso per uso interno. Richiedere una licenza specifica di distribuzione pubblica e feed/API in uscita.
 
-### 2.6 Jobicy — API JSON pubblica; pilot selezionato
+### 2.5 Jobicy — API JSON pubblica; pilot selezionato
 
 Jobicy documenta una API JSON pubblica per job board e aggregatori. La documentazione aggiornata consultata dichiara che è consentito costruire job board/aggregatori, anche per uso commerciale, a condizione di attribuire Jobicy e mantenere il link-back. La risposta pubblica senza API key usa la scheda Jobicy come URL dell'annuncio; Job Now non deve sostituirla con un URL ATS non fornito.
 
@@ -103,7 +103,7 @@ Condizioni tecniche documentate: massimo 100 record per richiesta, cursore opaco
 
 **Decisione:** Jobicy è il primo pilot JSON per Job Now. Il backend 5.0.17 è preparato con normalizzazione, cache, pacing, attribuzione e link originale; QA locale PASS, installazione live pendente. Dettaglio: [docs/19-BACKEND-5.0.17-JOBICY.md](19-BACKEND-5.0.17-JOBICY.md).
 
-### 2.5 Arbeitnow — API JSON, non RSS; condizioni da chiarire
+### 2.6 Arbeitnow — API JSON, non RSS; condizioni da chiarire
 
 Arbeitnow pubblica una Job Board API JSON con annunci provenienti da ATS e indica l'obbligo di link-back al proprio sito. I termini generali del sito contengono però restrizioni su uso commerciale e visualizzazione pubblica dei materiali, mentre la sezione API prevede condizioni specifiche e possibilità di revoca.
 
