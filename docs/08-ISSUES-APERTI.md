@@ -114,7 +114,7 @@ Dettagli: `docs/11-RSS-FEEDS-AND-PRESET-PAGES.md`.
 ## JN-020 — Versione discreta nel footer
 Priorità: bassa. Stato: implementata nella 5.0.17 e installazione confermata dall'utente; retest indipendente della dicitura non eseguito.
 
-La 5.0.17 aggiunge Job Now v5.0.17 nella riga inferiore del footer, accanto al copyright, in testo secondario di circa 11 px. La versione è definita una sola volta in JN_VERSION e riutilizzata per cache-busting CSS/JS. Verificare la dicitura dopo l'installazione. Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
+La 5.0.17 aggiunge Job Now v5.0.17 nella riga inferiore del footer, accanto al copyright, in testo secondario di circa 11 px. La versione è definita una sola volta in JN_VERSION e riutilizzata per cache-busting CSS/JS. Installazione confermata dall'utente; resta soltanto il retest visivo indipendente della dicitura. Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
 
 ## JN-021 — Blocco quota pubblico dopo 5.0.16
 Priorità: alta. Stato: evento storico del QA browser del 13/12/2026; non più riportato dall'utente dopo l'installazione della 5.0.17. L'utente riferisce che 5.0.16 e 5.0.17 sembrano funzionare correttamente. Causa radice non isolata e retest indipendente non eseguito.
