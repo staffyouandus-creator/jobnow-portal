@@ -175,9 +175,9 @@ La patch 5.0.19 sostituisce soltanto `index.php`, `inc/jn-search-results-v5.php`
 - [x] Rimuovere il prefisso testuale «Aggiornato:» dai metadati della data, anche durante il refresh dei tempi relativi.
 - [x] Aggiungere dimensionamento CSS e aggiornare JN_VERSION a 5.0.22.
 - [x] QA locale, manifest, checksum e rollback 5.0.21.
-- [ ] Installare 5.0.22 su AlterVista e verificare le card reali (in particolare annunci Jooble/CareerJet), la resa dell'icona contratto e le icone data/RAL.
+- [x] 5.0.22 assorbita nella release full-site 5.0.23 e installata dall'utente; la pulizia descrizioni e le icone metadati restano nella baseline.
 
-La baseline di produzione resta 5.0.21 + backend 5.0.16 fino alla conferma dell'installazione 5.0.22.
+La baseline di produzione è ora la release unificata 5.0.23, installata e riferita come funzionante dall'utente.
 
 
 ## P3.2 — Registro ATS e pilot Jobicy (13 dicembre 2026)
@@ -187,10 +187,10 @@ La baseline di produzione resta 5.0.21 + backend 5.0.16 fino alla conferma dell'
 - [x] Verificare endpoint SmartRecruiters Everience: 25 annunci pubblici con country=it e destination=PUBLIC.
 - [x] Pubblicare il registro di ricerca senza credenziali: `data/ats-board-registry.json` e `docs/18-ATS-BOARD-REGISTRY.md`.
 - [ ] Completare la revisione dei termini di redistribuzione Greenhouse e SmartRecruiters prima di attivare i board.
-- [ ] Implementare il fan-out ATS con cache/refresh controllato e health status per singolo board; non effettuare chiamate sincrone incontrollate a ogni ricerca.
-- [x] Implementare il pilot Jobicy nel backend 5.0.17: API JSON geo=italy, tag keyword, normalizzazione, cache TTL 1h, pacing 1 req/sec, link/attribuzione.
+- [x] Implementare il primo fan-out ATS Lever/Sysdig con cache/refresh controllato e isolamento errori nel candidato 5.0.24; [ ] installazione e health check live.
+- [x] Implementare il pilot Jobicy nel backend storico 5.0.17 e mantenerlo nella baseline full-site 5.0.23: API JSON geo=italy, tag keyword, normalizzazione, cache TTL 1h, pacing 1 req/sec, link/attribuzione.
 - [x] QA locale Jobicy: 30 test deterministici PASS, regressione CareerJet/Jooble/Adzuna PASS.
-- [ ] Installare backend 5.0.17 su AlterVista e verificare Jobicy live.
+- [x] Jobicy installato nella release full-site 5.0.23; screenshot live utente con 100 annunci per «Lavoro remoto».
 - [ ] Implementare cursor pagination oltre i primi 100 annunci Jobicy.
 - [ ] Valutare landing preset «Lavoro da remoto» dopo il QA live e una soglia minima di qualità/volume.
 
@@ -203,9 +203,9 @@ La baseline di produzione resta 5.0.21 + backend 5.0.16 fino alla conferma dell'
 
 ## P1.6 — Prossima release frontend: icona azienda
 - [x] Ricevuto e versionato SVG azienda dell'utente ([asset pending 5.0.23](../assets/pending/jn-company-v5.0.23.svg), viewBox 18×18, colore originale).
-- [ ] Integrare l'asset versionato accanto al nome azienda nei metadati delle card.
-- [ ] Mantenere allineamento/dimensioni coerenti con le altre icone.
-- [ ] Includere la modifica nella prossima release frontend dopo la 5.0.22 (target 5.0.23), con QA e rollback.
+- [x] Integrare l'asset versionato accanto al nome azienda nei metadati delle card nella release unificata 5.0.23.
+- [x] Mantenere allineamento/dimensioni 14×14 coerenti con le altre icone.
+- [x] QA locale, manifest e rollback inclusi nella release 5.0.23; [ ] verifica visiva live dedicata ancora utile.
 
 ## P0.2 — Ripristino backend 5.0.18 (13 dicembre 2026)
 
@@ -216,9 +216,9 @@ La baseline di produzione resta 5.0.21 + backend 5.0.16 fino alla conferma dell'
 - [x] Correggere pertinenza Jobicy: esclusione dalle ricerche per città fisica; inclusione per ricerche remote, generiche e nazionali Italia.
 - [x] QA locale 43 test deterministici PASS e PHP lint PASS.
 - [x] Preparare patch backend-only, rollback 5.0.17, istruzioni, manifest e SHA-256.
-- [ ] Installare backend 5.0.18 su AlterVista.
-- [ ] Collaudare live CareerJet, Jooble, Adzuna e Jobicy; verificare i contatori senza reset.
-- [ ] Verificare ricerche città, remote e Italia-wide e assenza di regressioni frontend 5.0.22.
+- [x] Assorbire le correzioni 5.0.18 nel backend della release unificata 5.0.23 senza installare patch separate.
+- [x] Collaudare la ricerca remota Jobicy live: 100 annunci Jobicy e 20 per ciascuna delle altre fonti nello screenshot utente.
+- [ ] Completare retest indipendente live di ricerche città, Italia-wide, contatori e quote senza reset.
 
 La patch non contiene config.php o quota-state.php. La policy 5.0.18 viene applicata dal runtime senza sovrascrivere credenziali o azzerare persistenze. Dettaglio: docs/20-BACKEND-5.0.18-API-RECOVERY.md.
 
@@ -293,13 +293,13 @@ I work package backend 5.0.18.x non vanno installati separatamente.
 - [x] QA locale: backend 55/55, frontend PASS, PHP lint 3/3, Node syntax PASS, checksum/ZIP PASS.
 - [x] Collaudo live parziale Jobicy remoto: screenshot utente 100 annunci Jobicy, totale 160 caricati; [ ] verificare footer/versione 5.0.23 e completare regressione live.
 
-Il pacchetto 5.0.23 è preparato ma non installato. Dettaglio: docs/25-RELEASE-5.0.23.md.
+La release 5.0.23 è installata e riferita come funzionante dall'utente. Dettaglio: docs/25-RELEASE-5.0.23.md.
 
 ### QA live parziale — 13 dicembre 2026, ore 15:22
 
 - [x] La pagina pubblica «Lavoro remoto» mostra 100 annunci Jobicy (CareerJet 20, Jooble 20, Adzuna 20; totale 160 caricati).
 - [x] Una scheda Jobicy mostra una località remota «Europa».
-- [ ] Verificare dal footer/metadati la versione esatta attualmente pubblicata.
+- [x] L'utente conferma la 5.0.23 come release funzionante; verifica visiva dedicata del footer resta utile.
 - [ ] Completare test live di ricerche città, keyword reali, contratto/metadati, icona azienda, footer e directory.
 
 ## Aggiornamento roadmap — baseline 5.0.23 e candidato 5.0.24 (13 dicembre 2026)
