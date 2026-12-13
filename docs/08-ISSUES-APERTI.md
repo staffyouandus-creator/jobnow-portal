@@ -213,3 +213,15 @@ Gli screenshot del 13/12 mostrano Jobicy presente nella toolbar della ricerca «
 La 5.0.18.1 omette il tag per le sole etichette sintetiche remote e conserva keyword reali in query miste. QA 49 test PASS. Non dichiarare risolto live finché non viene installato e verificato su AlterVista.
 
 Riferimento: `docs/21-BACKEND-5.0.18.1-JOBICY-REMOTE-QUERY.md`.
+
+## JN-031 — Risposta Jobicy vuota persistita nella cache
+
+Priorità: alta. Stato: correzione preparata in backend 5.0.18.2; installazione e QA live pendenti.
+
+La pagina pubblica «Lavoro remoto» mostrava Jobicy 0 mentre «Field account» mostrava 19. Il runtime 5.0.18.1 omette il tag sintetico, ma l'aggregatore mantiene la chiave cache precedente e memorizza anche risposte valide vuote. È quindi possibile che una risposta vuota generata dal vecchio filtro sia riutilizzata per un'ora. Il comportamento è riprodotto con fixture, ma la cache live non è stata ispezionata; causa altamente probabile, non ancora confermata sul file server.
+
+La 5.0.18.2 cambia namespace in `jobicy-cache-v2` e include cumulativamente il runtime 5.0.18.1. Non cancella la cache e non modifica quote, contatori o configurazione privata. QA 55 test PASS.
+
+Jobicy è già una fonte di remote listings; `jobGeo` è area geografica di eleggibilità, non una modalità presenza/remote. Conservare tutte le località remote e visualizzarle correttamente.
+
+Riferimento: `docs/22-BACKEND-5.0.18.2-JOBICY-CACHE.md`.
