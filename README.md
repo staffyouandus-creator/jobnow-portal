@@ -6,9 +6,9 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 
 ## Stato sintetico — 13 dicembre 2026
 
-- **Produzione:** la versione 5.0.14 è l'ultima baseline confermata osservata su AlterVista.
+- **Produzione:** l'utente conferma l'installazione backend della 5.0.16; il collaudo live pubblico del 13/12/2026 è fallito per un errore di quota che blocca tutte le fonti. La baseline frontend 5.0.15 non è ancora confermata installata.
 - **5.0.15:** pacchetto incrementale frontend preparato dalla 5.0.14; installazione live non confermata.
-- **5.0.16:** hotfix backend-only preparato per `api/jn-private/aggregate.php`; installazione live non confermata. È compatibile con il runtime 5.0.14 e non modifica il frontend.
+- **5.0.16:** hotfix backend-only installato secondo conferma dell'utente; il QA live ha rilevato un blocco quota per CareerJet, Jooble e Adzuna. Causa radice da diagnosticare; nessun ulteriore deploy.
 - **Ricerca geografica:** filtro chilometrico reale non completato.
 - **Provider:** CareerJet, Jooble e Adzuna sono le fonti attuali osservate.
 - **Aggregatore:** file privato recuperato e sottoposto a audit. La patch 5.0.16 corregge deduplicazione cross-provider, metriche e messaggio quota; QA locale superato.
@@ -28,6 +28,7 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 - [Blueprint tecnico integrazione provider](docs/09-IMPLEMENTATION-BLUEPRINT.md)
 - [Audit dell'aggregatore](docs/10-AUDIT-AGGREGATOR.md)
 - [RSS/XML feeds e pagine preset](docs/11-RSS-FEEDS-AND-PRESET-PAGES.md)
+- [Collaudo live 5.0.16](docs/12-QA-LIVE-5.0.16.md)
 - [Sicurezza e gestione segreti](SECURITY.md)
 
 ## Principi di rilascio
