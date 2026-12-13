@@ -6,11 +6,11 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 
 ## Stato sintetico — 13 dicembre 2026
 
-- **Produzione:** l'utente conferma che backend 5.0.16 e frontend 5.0.17 sono installati e sembrano funzionare correttamente. Il precedente errore quota del 13/12/2026 non è stato riferito nelle verifiche successive; causa radice non isolata e nuovo retest browser indipendente non eseguito.
+- **Produzione:** baseline confermata dall'utente: backend 5.0.16 + frontend 5.0.17, entrambe apparentemente funzionanti. La 5.0.18 è una patch frontend incrementale preparata per il filtro geografico Distanza; non installata.
 - **5.0.15:** modifiche frontend incluse cumulativamente nella 5.0.17; non richiede installazione separata.
 - **5.0.16:** hotfix backend-only installato; l'utente riferisce che sembra funzionare correttamente. Il blocco quota rilevato in un precedente test resta registrato come evento storico.
 - **5.0.17:** patch frontend cumulativa installata secondo conferma dell'utente; l'utente riferisce che sembra funzionare correttamente. QA locale superato; conferma live utente registrata, retest indipendente non eseguito.
-- **Ricerca geografica:** filtro chilometrico reale non completato.
+- **Ricerca geografica:** filtro Haversine a livello comunale implementato localmente nella 5.0.18; installazione e QA live ancora da eseguire. Le coordinate sono indicative, non indirizzi esatti.
 - **Provider:** CareerJet, Jooble e Adzuna sono le fonti attuali osservate.
 - **Aggregatore:** file privato recuperato e sottoposto a audit. La patch 5.0.16 corregge deduplicazione cross-provider, metriche e messaggio quota; QA locale superato.
 - **Indeed:** screenshot dell'app `JobNow Publisher` con Review Status Approved ricevuto; non mostra però la scheda APIs and Services né prova l'accesso a `job-retrieval-service`.
@@ -31,6 +31,8 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 - [RSS/XML feeds e pagine preset](docs/11-RSS-FEEDS-AND-PRESET-PAGES.md)
 - [Collaudo live 5.0.16](docs/12-QA-LIVE-5.0.16.md)
 - [Release UI 5.0.17](docs/13-UI-RELEASE-5.0.17.md)
+- [Filtro geografico e release 5.0.18](docs/14-GEO-DISTANCE-5.0.18.md)
+- [Dataset coordinate comunali](data/README.md)
 - [Sicurezza e gestione segreti](SECURITY.md)
 
 ## Principi di rilascio
@@ -42,6 +44,10 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 5. Nessun segreto deve essere committato nel repository pubblico.
 6. Non modificare API, provider, quote, pacing, token, database, Cron o worker email per risolvere problemi esclusivamente presentazionali.
 7. La release frontend 5.0.17 introduce la versione discreta nel footer, alimentata da un'unica costante; installazione confermata dall'utente.
+
+## Dati geografici
+
+Il dataset compatto dei comuni italiani è pubblicato in `data/it-comuni-geo.json`, con fonte, licenza CC BY 4.0 e trasformazioni documentate in [data/README.md](data/README.md).
 
 ## Portale
 
