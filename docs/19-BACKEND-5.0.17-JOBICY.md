@@ -2,7 +2,7 @@
 
 **Data:** 13 dicembre 2026  
 **Componente:** backend-only  
-**Baseline:** backend 5.0.16; frontend produzione 5.0.21  
+**Baseline storica:** backend 5.0.16; frontend 5.0.21. **Stato attuale:** Job Now 5.0.23 full-site installata e funzionante secondo conferma utente.  
 **Stato:** pacchetto preparato e QA locale superato; installazione su AlterVista pendente.
 
 ## Perché Jobicy
@@ -114,3 +114,7 @@ L'audit dei file scaricati da AlterVista ha confermato che runtime.php e aggrega
 Inoltre Jobicy non viene più interrogato nelle ricerche per città fisica; resta incluso per query esplicitamente remote, ricerche senza località e ricerche nazionali Italia. Il pilot 5.0.17 resta la base dell'integrazione Jobicy; la 5.0.18 ne corregge la pertinenza e non modifica il contratto di normalizzazione.
 
 QA locale: 43 test deterministici PASS. Installazione e QA live pendenti. Vedere `docs/20-BACKEND-5.0.18-API-RECOVERY.md`.
+
+## Stato live aggiornato — 13 dicembre 2026
+
+Il pilot Jobicy è incluso nella release unificata 5.0.23 installata dall'utente. Lo screenshot della pagina «Lavoro remoto» mostra 100 annunci Jobicy e la card remota «Da remoto · Europa». La correzione del filtro sintetico remoto è quindi confermata funzionalmente dall'utente. La cursor pagination oltre i primi 100 record resta rinviata.
