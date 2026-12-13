@@ -3,12 +3,36 @@
 ## Architettura funzionale nota
 
 - Frontend PHP/CSS/JavaScript ospitato su AlterVista.
-- Endpoint aggregato per coordinare provider di offerte.
+- Endpoint aggregato `api/jn-aggregate-search.php` per coordinare provider di offerte.
+- Endpoint singolo provider `api/jn-search.php`.
+- Runtime privato `api/jn-private/runtime.php` con configurazione provider e stato quote/contatori.
 - Normalizzazione dei record provider in uno schema comune.
-- Deduplicazione e ordinamento dei risultati.
+- Deduplicazione e ordinamento dei risultati nell'orchestratore privato.
 - Componenti frontend per form ricerca, geolocalizzazione, filtri, annunci salvati e Job Alert.
-- Runtime privato con configurazione provider e stato quote/contatori.
 - Servizi separati per email/worker/Cron e Web Push, da mantenere isolati dagli interventi puramente UI.
+
+## Audit del runtime 5.0.14
+
+Il runtime incluso nella patch 5.0.14 implementa:
+- `jn_config()`: unione dei default con configurazione privata tramite `array_replace_recursive`;
+- `jn_registry()`: registro statico CareerJet, Jooble e Adzuna;
+- `jn_ready()`: verifica credenziali per provider;
+- `jn_request()`: costruzione della richiesta API;
+- `jn_normalize()`: conversione della risposta provider nello schema comune;
+- `jn_search()`: attivazione, validazione, quota/pacing, trasporto e normalizzazione.
+
+Il formato normalizzato comprende provider, id, title, company, location, description, date, date_type, contract e url; alcuni provider possono restituire anche salary.
+
+L'endpoint aggregato carica `api/jn-private/aggregate.php` e chiama `jn_aggregate_search()`. Questo file non è presente nei sorgenti disponibili e costituisce un blocco per qualsiasi modifica sicura all'orchestrazione.
+
+## Baseline e configurazione privata
+
+- Ultima baseline confermata osservata in produzione: 5.0.14.
+- La patch 5.0.15 è stata preparata ma la sua installazione live non è confermata.
+- Il runtime standalone caricato separatamente è più vecchio del runtime contenuto nella patch 5.0.14; non usarlo come baseline.
+- La configurazione privata `api/jn-private/config.php` contiene credenziali e non deve essere pubblicata o sovrascritta.
+
+Nel runtime 5.0.14 il limite giornaliero locale è disabilitato, ma il limite totale configurato e il pacing restano attivi. Non ripristinare per errore la logica del runtime standalone precedente.
 
 ## Confini obbligatori
 
@@ -18,7 +42,7 @@ Ogni modifica backend deve avere una motivazione funzionale precisa, audit del f
 
 ## Contratto dati normalizzato proposto
 
-Ogni provider adapter dovrebbe restituire un record normalizzato con campi equivalenti a:
+Ogni provider adapter dovrebbe restituire un record con campi equivalenti a:
 - provider/source ID;
 - external job ID;
 - titolo;
@@ -36,19 +60,23 @@ Ogni provider adapter dovrebbe restituire un record normalizzato con campi equiv
 
 Non introdurre coordinate derivate da testo senza un livello di confidenza e una provenienza tracciabile.
 
-## Provider adapter
+## Provider adapter e registry
 
-Ogni provider deve essere isolato in un adapter:
-1. configurazione e credenziali fuori dal repository pubblico;
-2. validazione input;
-3. chiamata API con timeout e pacing;
-4. normalizzazione schema;
-5. gestione errori/rate limit;
-6. attribuzione e link originale;
-7. contatori e logging senza segreti;
-8. test fixture senza chiamate live.
+Ogni provider deve essere isolato e avere:
+1. identificativo stabile e label;
+2. modalità off/test/public;
+3. capability dichiarate (ricerca globale o per board, paginazione, filtri);
+4. configurazione e credenziali fuori dal repository pubblico;
+5. verifica readiness e permessi;
+6. validazione input;
+7. chiamata API con timeout e pacing;
+8. normalizzazione schema;
+9. gestione errori/rate limit;
+10. attribuzione e link originale;
+11. contatori e logging senza segreti;
+12. test fixture senza chiamate live.
 
-Un provider non deve poter bloccare gli altri in caso di errore.
+La refactorizzazione del runtime deve preservare il contratto dei tre provider esistenti e attendere la disponibilità di `aggregate.php`.
 
 ## Quote e pacing
 - Distinguere quota locale applicativa da quota imposta dal provider.
