@@ -140,7 +140,3 @@ Dettagli: `docs/19-BACKEND-5.0.17-JOBICY.md`.
 ## Lever ATS pilot — candidato 5.0.24
 
 Il runtime registra Lever come provider separato e ammette soltanto il site `sysdig`. La richiesta è server-side, HTTPS, JSON, limit 100 e skip per pagine successive. L'API non offre ricerca full-text globale: Job Now filtra localmente i posting normalizzati per ruolo/località e conserva soltanto quelli esplicitamente eleggibili per l'Italia. La cache privata `lever-cache.php` ha TTL di un'ora, lock dedicato e guard 404; non richiede DB o Cron. Il provider è abilitato nel candidato 5.0.24 ma resta non attivo in produzione finché la release non viene installata. Greenhouse e SmartRecruiters restano disabilitati in attesa della verifica dei diritti di redistribuzione.
-
-## Lever ATS pilot — candidato 5.0.24
-
-Il runtime registra Lever come provider separato e ammette soltanto il site `sysdig`. La richiesta è server-side, HTTPS, JSON, limit 100 e skip per pagine successive. L'API non offre ricerca full-text globale: Job Now filtra localmente i posting normalizzati per ruolo/località e conserva soltanto quelli esplicitamente eleggibili per l'Italia. La cache privata `lever-cache.php` ha TTL di un'ora, lock dedicato e guard 404; non richiede DB o Cron. Il provider è abilitato nel candidato 5.0.24 ma resta non attivo in produzione finché la release non viene installata. Greenhouse e SmartRecruiters restano disabilitati in attesa della verifica dei diritti di redistribuzione.
