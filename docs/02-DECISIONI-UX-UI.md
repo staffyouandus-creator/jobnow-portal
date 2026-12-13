@@ -87,3 +87,15 @@
 - Mostrare nel footer la dicitura discreta `Job Now vX.Y.Z`, accanto al copyright, senza nuova riga o colonna.
 - La versione e i parametri cache-busting CSS/JS devono derivare da un'unica costante.
 - La 5.0.17 implementa il requisito; installazione live ancora da verificare.
+
+
+## Filtro Distanza — decisione e comportamento 5.0.18
+
+- Mantenere le opzioni 4, 8, 16, 26, 40 e 80 km; attivarle soltanto dopo aver caricato il dataset geografico e risolto l'origine.
+- Origine predefinita: comune indicato nella ricerca, se riconosciuto senza ambiguità. In alternativa l'utente può cliccare «Usa la mia posizione» per usare le coordinate GPS del dispositivo.
+- Il permesso GPS non viene richiesto automaticamente: solo su clic esplicito.
+- Le coordinate GPS restano in memoria nel browser e non vengono inviate al server Job Now o ai provider.
+- Distanza Haversine in linea d'aria tra coordinate comunali indicative; non rappresenta distanza stradale né distanza esatta dall'indirizzo di lavoro.
+- Le località degli annunci non riconosciute, generiche o ambigue vengono escluse dal raggio e conteggiate; non assegnare coordinate arbitrarie.
+- Il menu mostra fonte dati e attribuzione CC BY 4.0 in modo discreto.
+- Il Job Alert email non supporta ancora il raggio geografico: se è attivo un raggio, la UI impedisce l'invio dell'alert e spiega il motivo.
