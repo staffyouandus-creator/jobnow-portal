@@ -6,14 +6,14 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [x] Aggregazione di CareerJet, Jooble e Adzuna (funzionamento osservato).
 - [x] Normalizzazione e deduplicazione URL.
 - [x] Baseline 5.0.14 confermata osservata in produzione.
-- [ ] Confermare la baseline frontend live (5.0.14/5.0.15) e installare/collaudare la patch cumulativa 5.0.17.
+- [x] Installazione frontend cumulativa 5.0.17 confermata dall'utente; riferisce funzionamento apparentemente corretto.
 - [x] Recuperare e revisionare il file originale `api/jn-private/aggregate.php`.
 - [x] Eseguire lint PHP e test deterministici dell'orchestrazione con fixture.
 - [x] Preparare hotfix 5.0.16 per deduplicazione cross-provider conservativa e metriche raw/valid/invalid/unique/duplicate.
 - [x] Preparare correzione del messaggio quota incoerente con il runtime 5.0.14.
 - [x] Installazione backend 5.0.16 confermata dall'utente.
-- [ ] Superare il collaudo live 5.0.16: ricerca pubblica bloccata da errore quota su tutte le fonti; causa da diagnosticare.
-- [ ] Verifica end-to-end dei limiti locali, totali e dei contatori persistenti per provider.
+- [x] L'utente riferisce che il backend 5.0.16 sembra funzionare correttamente; il precedente errore quota non è stato riferito nelle verifiche successive. Causa radice non isolata.
+- [ ] Retest indipendente dei limiti locali, totali e dei contatori persistenti per provider; mantenere il precedente errore quota nel registro storico.
 - [ ] QA live su errori provider, timeout e rate limit.
 - [ ] Audit sicurezza credenziali e rotazione chiavi esposte.
 - [ ] Collaudo mobile/tablet.
@@ -26,7 +26,8 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [x] Toolbar Distanza/Data/Fonte nel pacchetto 5.0.14.
 - [x] Job Alert in riga toolbar nel pacchetto 5.0.13/5.0.14.
 - [x] Preparare la 5.0.17 cumulativa con conteggio provider e multi-select 5.0.15.
-- [ ] Collaudare live conteggio provider, multi-select e nuove modifiche UI 5.0.17.
+- [x] Conferma utente: installazione 5.0.17 e funzionamento apparentemente corretto.
+- [ ] Retest visivo indipendente di conteggio provider, multi-select, card/CTA e breadcrumb.
 - [ ] Filtro distanza reale con coordinate e Haversine.
 - [ ] Gestione località non risolvibili e disambiguazione.
 - [ ] Caricamento progressivo 20 annunci.
@@ -41,7 +42,8 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [ ] Verificare destinazioni, canonical URL, breadcrumb e SEO.
 - [ ] QA responsive del footer a quattro colonne.
 - [x] Preparare versione discreta nel footer da costante unica nella 5.0.17.
-- [ ] Verificare live la versione footer dopo l'installazione 5.0.17.
+- [x] Versione footer inclusa nella 5.0.17 installata secondo conferma utente.
+- [ ] Verificare indipendentemente resa responsive del footer.
 
 ## P3 — Ecosistema fonti lavoro
 - [x] Recuperare e sottoporre ad audit l'orchestratore aggregato.
@@ -113,6 +115,11 @@ Il test del 13/12/2026 è fallito per errore quota pubblico. Non segnare il back
 - [x] Spostare jn5-location-hierarchy nella colonna centrale come breadcrumb.
 - [x] Aggiungere la versione footer da costante unica e riusarla per cache-busting CSS/JS.
 - [x] QA locale e pacchetti rollback/manifest/checksum.
-- [ ] Verificare la baseline frontend live, installare la patch e completare QA desktop/mobile e card.
+- [x] Installazione della patch 5.0.17 confermata dall'utente; riferisce che sembra funzionare.
+- [ ] Completare retest indipendente desktop/mobile e delle card quando disponibile.
 
-La 5.0.17 non è ancora installata. Il test live delle card resta bloccato dall'errore quota sulle fonti pubbliche. Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
+La 5.0.17 risulta installata secondo conferma dell'utente e sembra funzionare. Il precedente test browser con errore quota è storico; retest indipendente post-installazione non ancora eseguito. Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
+
+
+## Aggiornamento stato — 13 dicembre 2026
+L'utente conferma che 5.0.16 backend e 5.0.17 frontend sono installate e sembrano funzionare correttamente. Il precedente blocco quota non è attualmente riportato dall'utente. Non considerare completato il retest indipendente desktop/mobile, né attribuire una causa radice al precedente errore quota.
