@@ -130,6 +130,7 @@ La conferma chiude sul piano operativo utente le segnalazioni relative a:
 - Descrizione composta soltanto da placeholder: restituisce stringa vuota e non genera un paragrafo: PASS.
 - Test di preservazione di descrizioni normali e stringhe legittime `${HOME}` / `{codice}`: PASS.
 - Verifica statica dell'uso di `jn-time.svg` per `job.contract`: PASS.
+- Verifica rimozione «Aggiornato:» al rendering iniziale e al refresh dei tempi relativi: PASS.
 - Verifica che le icone gialle data e RAL restino invariate: PASS.
 - Verifica regola CSS 14×14 per l'icona contratto: PASS.
 - Verifica versione `JN_VERSION=5.0.22`: PASS.
