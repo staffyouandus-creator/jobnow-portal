@@ -45,3 +45,23 @@ Verificare jn_reserve() e ogni eventuale secondo controllo nell'orchestratore. D
 Priorità: media. Stato: UI presente, QA end-to-end incompleto.
 
 Verificare double opt-in, invio worker, Cron, disiscrizione e Web Push separatamente.
+
+## JN-009 — Accesso LinkedIn
+Priorità: media. Stato: non idoneo all'aggregazione ordinaria sulla base dei termini/API consultati.
+
+Le API ufficiali individuate sono orientate alla pubblicazione/gestione annunci verso LinkedIn, non al recupero del catalogo per un aggregatore esterno. I termini API vietano scraping e commistione non autorizzata con dati di terze parti. Nessuno sviluppo scraping. Rivalutare solo con accordo scritto esplicito che autorizzi ricerca e aggregazione in Job Now.
+
+## JN-010 — Accesso Monster
+Priorità: media. Stato: partnership da esplorare.
+
+Le guide API pubbliche sono orientate a job posting verso Monster, Easy Apply e candidate search; non è stata individuata una API pubblica per estrarre annunci Monster. I termini vietano data mining e aggregazione/copia salvo autorizzazione. Contattare platformpartners@monster.com per verificare eventuale feed in uscita/licenza per job board terzi.
+
+## JN-011 — InfoJobs Italia
+Priorità: chiusa/esclusa. Stato: piattaforma italiana cessata il 31/12/2025.
+
+Non pianificare integrazione come fonte italiana. L'API documentata per InfoJobs Spagna è distinta e non fornisce il catalogo italiano.
+
+## JN-012 — Glassdoor
+Priorità: bassa. Stato: non disponibile per nuova integrazione API sulla base delle informazioni attuali.
+
+Non usare endpoint legacy o scraping. Rivalutare solo con feed/licenza autorizzata e conferma contrattuale.
