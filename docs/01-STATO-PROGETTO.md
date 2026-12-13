@@ -18,7 +18,8 @@ Portale: https://jobnow.altervista.org/
 | 5.0.19 | Inclusa cumulativamente nelle release successive | Caricamento progressivo manuale di 20 annunci per clic, buffer client-side, deduplicazione e ordinamento globale. L'utente conferma il funzionamento nella baseline 5.0.21. |
 | 5.0.20 | Release cumulativa intermedia | Correzioni footer, collegamenti Iubenda con nuovo identificativo 67725681 e loader condiviso singolo; assorbita nella baseline successiva. |
 | 5.0.21 | Installata e funzionante secondo conferma utente | Correzione del blocco click sui link footer, navigazione directory, nuove icone SVG gialle per data di pubblicazione e compenso/RAL, versione footer aggiornata e mantenimento del caricamento progressivo. QA locale PASS; conferma funzionale live dell'utente. |
-| 5.0.22 | Preparata; installazione pendente | Pulizia dei placeholder non risolti nelle descrizioni, in ingresso/merge/salvataggio/render; omissione del paragrafo se resta solo un placeholder; icona esistente `jn-time.svg` per la tipologia contrattuale; icone data e RAL preservate. QA locale PASS; QA live pendente.
+| 5.0.22 frontend | Preparata; installazione pendente | Pulizia placeholder descrizioni; icona `jn-time.svg` per tipologia contrattuale; rimozione della dicitura «Aggiornato:»; icone data e RAL preservate. QA locale PASS.
+| 5.0.17 backend | Preparata; installazione pendente | Nuovo provider Jobicy per annunci da remoto eleggibili in Italia; cache 1h, pacing 1 req/sec, normalizzazione e attribuzione. 30 test locali PASS.
 
 ## Stato funzionale osservato
 
@@ -35,21 +36,23 @@ Portale: https://jobnow.altervista.org/
 
 ## Provider
 
-Provider attualmente osservati: CareerJet, Jooble, Adzuna.
+Provider attualmente in produzione: CareerJet, Jooble, Adzuna. Jobicy è implementato nella patch backend 5.0.17 preparata, ma non ancora installata.
 
 ### Indeed
 
-È stato ricevuto uno screenshot dell'app denominata `JobNow Publisher`, con Client ID e Client URI oscurati e dicitura `Review Status: Approved`. Lo screenshot prova che la schermata delle credenziali/app mostra uno stato Approved, ma non contiene la lista dei servizi API provisionati.
+È stato ricevuto uno screenshot dell'app denominata `JobNow Publisher`, con Client ID e Client URI oscurati e dicitura `Review Status: Approved`. Lo screenshot prova che la schermata delle credenziali/app mostra uno stato Approved, ma non contiene la lista dei servizi API provisionati. Un successivo screenshot della home Partner Integrations mostra il messaggio «Console is only available for approved partners» e indica che, se l'azienda è già approvata, il company lead deve accedere e richiedere l'aggiunta dell'utente. L'accesso APIs and Services è quindi bloccato per l'account attuale.
 
-La documentazione Indeed distingue la scheda Credentials dalla scheda APIs and Services, dove vengono mostrati i singoli servizi e i rispettivi stati. La guida ufficiale `jobSearch` mostra un errore esplicito quando il client non dispone di `job-retrieval-service`. Quindi non è ancora possibile dichiarare autorizzata la lettura/ricerca di annunci pubblici.
+La documentazione Indeed distingue la scheda Credentials dalla scheda APIs and Services, dove vengono mostrati i singoli servizi e i rispettivi stati. La guida ufficiale `jobSearch` mostra un errore esplicito quando il client non dispone di `job-retrieval-service`. Quindi non è ancora possibile dichiarare autorizzata la lettura/ricerca di annunci pubblici. Occorre che il company lead Indeed richieda l'aggiunta dell'utente alla console oppure che Indeed Partner Support chiarisca il ruolo necessario.
 
 Il prodotto Indeed Job Sync API documentato pubblicamente è invece orientato a creare, aggiornare e scadere annunci su Indeed: è un flusso di pubblicazione in uscita, non un motore per leggere annunci da aggregare.
 
-### ATS candidati
+### ATS candidati e registro iniziale verificato
 
-- Greenhouse Job Board API: annunci pubblici per singolo board token.
-- Lever Postings API: annunci pubblicati per singolo site/azienda; non offre ricerca full-text globale.
-- SmartRecruiters Posting API: ricerca di annunci pubblici per singolo company identifier.
+- Greenhouse: Datadog (405 annunci, 2 Italia) e Airbnb (179 annunci, 3 Italia) con board token verificati.
+- Lever: Sysdig (37 annunci, 6 Italia) con endpoint pubblico verificato.
+- SmartRecruiters: Everience (25 annunci pubblici con country=it e destination=PUBLIC).
+
+I conteggi sono snapshot del 13/12/2026. Nessuno dei board è ancora attivato in produzione; per Greenhouse e SmartRecruiters resta la verifica dei diritti di redistribuzione. Dettaglio: `docs/18-ATS-BOARD-REGISTRY.md`.
 
 Questi ATS non forniscono, con le API esaminate, un catalogo universale di tutte le aziende. Serve un registro curato di board/tenant verificati. LinkedIn e Monster non sono da integrare tramite scraping; eventuale accesso richiede un accordo scritto che autorizzi espressamente la redistribuzione/aggregazione.
 
@@ -87,7 +90,7 @@ Sono stati esaminati gli endpoint `api/jn-aggregate-search.php`, `api/jn-search.
 - CareerBuilder: Jobfeed è indicato per uso interno; serve licenza per pubblicazione pubblica.
 - Arbeitnow: API JSON, non RSS; chiarire le condizioni di uso pubblico/commerciale.
 
-Nessun feed è stato attivato e nessuna nuova pagina preset è stata pubblicata.
+Nessun feed Jobicy è ancora attivo in produzione: il backend 5.0.17 è preparato ma non installato. La prova Remote OK RSS ha restituito HTTP 410 e il JSON non ha mostrato annunci con località Italia nei primi 100 record. Nessuna nuova pagina preset è stata pubblicata.
 
 
 ## Collaudo live 5.0.16 — 13 dicembre 2026
@@ -134,3 +137,12 @@ La 5.0.22 parte dalla baseline frontend 5.0.21 confermata dall'utente. Intervien
 - QA visivo dell'asset SVG e collaudo live su AlterVista: pendenti fino all'installazione.
 
 Il backend resta 5.0.16. Nessuna modifica ad API, provider, quote, pacing, token, database, Cron o worker email. Dettaglio: `docs/17-RELEASE-5.0.22.md`.
+
+
+## Aggiornamento roadmap fonti — 13 dicembre 2026
+
+- **Jobicy:** backend 5.0.17 preparato, 30 test locali PASS; installazione live pendente. Usa l'API JSON pubblica `geo=italy`, mostra esplicitamente le località remote e conserva link/attribuzione Jobicy.
+- **ATS:** registro iniziale con endpoint pubblici verificati per Datadog, Airbnb, Sysdig ed Everience. Non sono ancora integrati nel motore live; occorre completare la revisione dei diritti per Greenhouse e SmartRecruiters e implementare un fan-out con cache controllata.
+- **Indeed:** accesso alla Partner Console non disponibile per l'account attuale; il messaggio indica che il company lead deve richiedere l'aggiunta dell'utente. `job-retrieval-service` non verificato.
+- **Remote OK:** RSS endpoint 410; API JSON raggiungibile ma nessuna località italiana nei primi 100 record del test. Non promosso a pilot.
+- **Icona azienda:** SVG allegato dall'utente accodato alla prossima release frontend successiva alla 5.0.22 (target 5.0.23).
