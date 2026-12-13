@@ -40,10 +40,15 @@ Aggiornata al 13 dicembre 2026. Le percentuali precedentemente comunicate erano 
 - [ ] Audit tecnico e policy delle API Indeed approvate.
 - [ ] Implementare adapter Indeed dopo acquisizione documentazione/credenziali in storage privato.
 - [ ] Verificare campi, paginazione, quote, attribution, link originale e uso consentito.
-- [ ] Ricerca e valutazione di ulteriori provider con API/feed autorizzati.
-- [ ] Implementare un provider registry/capabilities per abilitare/disabilitare fonti senza cambiare il core.
+- [ ] Valutare e, previa autorizzazione, integrare feed ATS Greenhouse, Lever e SmartRecruiters per career page aziendali.
+- [ ] Valutare feed pubblici autorizzati Arbeitnow e Remote OK; misurare copertura italiana.
+- [ ] Implementare provider registry/capabilities per abilitare/disabilitare fonti senza cambiare il core.
 - [ ] Test di resilienza: una fonte guasta non deve impedire risultati delle altre.
 - [ ] Deduplicazione cross-provider con regole e test specifici.
+- [ ] Contattare Monster per verificare disponibilità di un accordo dati in uscita per job board terzi.
+- [ ] LinkedIn: non implementare scraping né adapter ordinario; riaprire solo con autorizzazione scritta che consenta espressamente ricerca e aggregazione nel portale.
+- [ ] Glassdoor: non usare vecchi endpoint o scraping; rivalutare solo con feed/licenza autorizzata.
+- [x] Esclusa InfoJobs Italia come fonte attiva: servizio chiuso il 31/12/2025. L'API InfoJobs Spagna non è una fonte per il catalogo italiano.
 
 ## P4 — Notifiche e funzioni avanzate
 - [ ] Verifica end-to-end Job Alert email e worker.
@@ -55,7 +60,8 @@ Aggiornata al 13 dicembre 2026. Le percentuali precedentemente comunicate erano 
 2. Chiudere problema footer con riproduzione sulla sessione utente.
 3. Ricevere aggregate.php e completare audit quote e coordinate.
 4. Implementare filtro geografico reale.
-5. Integrare Indeed con adapter separato.
-6. Valutare e integrare ulteriori fonti.
-7. Implementare caricamento progressivo e paginazione.
-8. QA complessivo e rilascio stabile.
+5. Integrare Indeed con adapter separato, dopo verifica degli scope autorizzati.
+6. Valutare Greenhouse, Lever, SmartRecruiters, Arbeitnow e Remote OK.
+7. Contattare Monster per eventuale partnership dati.
+8. Implementare caricamento progressivo e paginazione.
+9. QA complessivo e rilascio stabile.
