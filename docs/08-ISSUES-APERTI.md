@@ -189,3 +189,17 @@ Dettagli: `docs/19-BACKEND-5.0.17-JOBICY.md`.
 Priorità: bassa-media. Stato: SVG ricevuto, validato come XML e versionato in [assets/pending/jn-company-v5.0.23.svg](../assets/pending/jn-company-v5.0.23.svg); accodato alla prossima release frontend (target 5.0.23).
 
 L'asset `factory.svg` è 18×18 px, colore originale `#74737E`, SHA-256 `f1ec5eaa872a032100b2cc7c8ae4c310744c757bec126aa4664d77a5bbc398e8`. Va inserito accanto al nome azienda nelle card, mantenendo allineamento e dimensioni coerenti. Non modificare la 5.0.22 già preparata; includere nella prossima release frontend dopo il suo collaudo.
+
+## JN-029 — Regressione quote locali e pertinenza Jobicy — backend 5.0.18
+
+Priorità: alta. Stato: correzione preparata, QA locale superato; installazione e QA live pendenti.
+
+L'audit dei sorgenti backend 5.0.17 ha rilevato che `jn_reserve()` considerava `daily_limit <= 0` una condizione di blocco. Questo contraddiceva la decisione precedente: zero deve disattivare soltanto il tetto giornaliero locale. Inoltre i contatori persistenti forniti superavano i vecchi limiti totali locali (CareerJet 446/250, Jooble 507/500, Adzuna 255/250).
+
+La 5.0.18 applica una policy locale effettiva di 1.000 chiamate totali per ciascuno dei tre provider, nessun tetto giornaliero locale e pacing 3 secondi. I contatori non vengono azzerati e le quote/risposte dei provider esterni non vengono aggirate. Il runtime applica la policy senza sostituire config.php.
+
+La 5.0.18 corregge anche la pertinenza Jobicy: esclusa dalle ricerche con città fisica; inclusa quando la query richiede esplicitamente remoto, non specifica una località o cerca in tutta Italia.
+
+43 test deterministici PASS; nessuna chiamata API reale e nessun deploy eseguiti. Non dichiarare risolto live finché non viene installata e verificata su AlterVista.
+
+Dettaglio: docs/20-BACKEND-5.0.18-API-RECOVERY.md.
