@@ -90,9 +90,10 @@ Job Now utilizza una sola numerazione pubblica e una sola release per l'intero s
 - Ogni deploy deve essere atomico a livello di release: backup completo dei file interessati, installazione del kit unico, verifica integrata di frontend/backend e rollback coordinato.
 - Il footer e tutti i riferimenti UI devono mostrare unicamente la versione pubblica unificata del sito.
 
-Prossima release pianificata: **Job Now 5.0.23**, da costruire come unico pacchetto full-site.
+**Job Now 5.0.23:** release unificata full-site preparata, QA locale superato; installazione e QA live su AlterVista ancora pendenti.
 
 
 - [Politica release unificata e piano Job Now 5.0.23](docs/23-UNIFIED-RELEASE-POLICY-5.0.23.md)
 
 - [Verifica API Jobicy e riproduzione live del problema remoto](docs/24-JOBICY-LIVE-API-REPRO.md)
+- [Release unificata 5.0.23: baseline, manifest, QA e deploy](docs/25-RELEASE-5.0.23.md)
