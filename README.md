@@ -6,10 +6,10 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 
 ## Stato sintetico — 13 dicembre 2026
 
-- **Produzione:** l'utente conferma l'installazione backend della 5.0.16; il collaudo live pubblico del 13/12/2026 è fallito per un errore di quota che blocca tutte le fonti. La baseline frontend 5.0.15 non è ancora confermata installata.
-- **5.0.15:** pacchetto incrementale frontend preparato dalla 5.0.14; installazione live non confermata.
-- **5.0.16:** hotfix backend-only installato secondo conferma dell'utente; il QA live ha rilevato un blocco quota per CareerJet, Jooble e Adzuna. Causa radice da diagnosticare.
-- **5.0.17:** patch frontend cumulativa preparata (include le modifiche 5.0.15 e la pulizia UI richiesta); QA locale superato, installazione live non confermata.
+- **Produzione:** l'utente conferma che backend 5.0.16 e frontend 5.0.17 sono installati e sembrano funzionare correttamente. Il precedente errore quota del 13/12/2026 non è stato riferito nelle verifiche successive; causa radice non isolata e nuovo retest browser indipendente non eseguito.
+- **5.0.15:** modifiche frontend incluse cumulativamente nella 5.0.17; non richiede installazione separata.
+- **5.0.16:** hotfix backend-only installato; l'utente riferisce che sembra funzionare correttamente. Il blocco quota rilevato in un precedente test resta registrato come evento storico.
+- **5.0.17:** patch frontend cumulativa installata secondo conferma dell'utente; l'utente riferisce che sembra funzionare correttamente. QA locale superato; conferma live utente registrata, retest indipendente non eseguito.
 - **Ricerca geografica:** filtro chilometrico reale non completato.
 - **Provider:** CareerJet, Jooble e Adzuna sono le fonti attuali osservate.
 - **Aggregatore:** file privato recuperato e sottoposto a audit. La patch 5.0.16 corregge deduplicazione cross-provider, metriche e messaggio quota; QA locale superato.
@@ -41,7 +41,7 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 4. Distinguere sempre QA locale, test live e deploy effettivamente eseguito.
 5. Nessun segreto deve essere committato nel repository pubblico.
 6. Non modificare API, provider, quote, pacing, token, database, Cron o worker email per risolvere problemi esclusivamente presentazionali.
-7. La release frontend 5.0.17 introduce la versione discreta nel footer, alimentata da un'unica costante; installazione live ancora pendente.
+7. La release frontend 5.0.17 introduce la versione discreta nel footer, alimentata da un'unica costante; installazione confermata dall'utente.
 
 ## Portale
 
