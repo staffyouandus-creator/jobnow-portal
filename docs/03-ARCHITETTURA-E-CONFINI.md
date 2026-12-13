@@ -1,6 +1,6 @@
 # 03 — Architettura e confini tecnici
 
-**Stato produzione confermato dall'utente:** backend 5.0.16 + frontend 5.0.21. Frontend 5.0.22 e backend 5.0.17 sono pacchetti preparati, non installati.
+**Stato produzione confermato dall'utente:** Job Now 5.0.23, release full-site unica, installata e riferita come funzionante. Il candidato 5.0.24 aggiunge il pilot Lever/Sysdig; non è ancora installato.
 
 ## Architettura funzionale nota
 
@@ -43,10 +43,10 @@ L'aggregatore non richiede una riscrittura completa per aggiungere una fonte glo
 
 ## Baseline e configurazione privata
 
-- Baseline produzione: backend 5.0.16 + frontend 5.0.21, secondo conferma utente.
+- Baseline produzione: Job Now 5.0.23 full-site, secondo conferma utente.
 - Backend 5.0.16 ha aggiornato l'aggregatore; runtime/configurazione privata restano fuori dal pacchetto pubblico.
-- Backend 5.0.17 è una patch preparata che aggiorna runtime e aggregatore per aggiungere Jobicy; installazione live pendente.
-- Frontend 5.0.22 è preparato ma non installato.
+- Il backend 5.0.17 è la baseline storica che ha introdotto Jobicy; il fix del filtro remoto è incluso nella 5.0.23 installata.
+- Il frontend 5.0.22 è assorbito nella baseline full-site 5.0.23.
 - La configurazione privata `api/jn-private/config.php` contiene credenziali e non deve essere pubblicata o sovrascritta.
 
 I valori effettivi di quote, limiti locali e pacing dei provider esistenti sono definiti nella configurazione privata e non vanno dedotti dai default pubblici. Il backend 5.0.17 applica a Jobicy un pacing specifico di almeno un secondo e non impone un cap locale daily/total a quel provider; le impostazioni degli altri provider restano invariate.
@@ -136,3 +136,7 @@ Per ridurre le chiamate, il backend salva risultati normalizzati in `api/jn-priv
 Jobicy restituisce al massimo 100 record nella prima richiesta; il frontend continua a mostrarli 20 per volta. Il cursore opaco `nextCursor` non è ancora attraversato. La patch non modifica il contratto degli endpoint pubblici e non cambia i limiti/pacing dei provider esistenti. QA locale: 30 test PASS; QA live pendente.
 
 Dettagli: `docs/19-BACKEND-5.0.17-JOBICY.md`.
+
+## Lever ATS pilot — candidato 5.0.24
+
+Il runtime registra Lever come provider separato e ammette soltanto il site `sysdig`. La richiesta è server-side, HTTPS, JSON, limit 100 e skip per pagine successive. L'API non offre ricerca full-text globale: Job Now filtra localmente i posting normalizzati per ruolo/località e conserva soltanto quelli esplicitamente eleggibili per l'Italia. La cache privata `lever-cache.php` ha TTL di un'ora, lock dedicato e guard 404; non richiede DB o Cron. Il provider è abilitato nel candidato 5.0.24 ma resta non attivo in produzione finché la release non viene installata. Greenhouse e SmartRecruiters restano disabilitati in attesa della verifica dei diritti di redistribuzione.
