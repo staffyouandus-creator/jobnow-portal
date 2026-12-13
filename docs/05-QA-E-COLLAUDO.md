@@ -68,3 +68,19 @@ L'utente ha confermato l'installazione su AlterVista. È stata eseguita una sess
 **Esito: FAIL.** La pagina si apre e form/toolbar sono visibili, ma la ricerca mostra: «Non è stato possibile completare la ricerca. Il limite di richieste configurato per tutte le fonti pubbliche è stato raggiunto. Verifica i contatori e i limiti impostati.» CareerJet, Jooble e Adzuna sono tutte non disponibili; nessun annuncio o conteggio viene restituito. Il pulsante Cerca e Riprova non risolve il problema. I moduli Saved Jobs e Job Alert sono presenti; Job Alert non è stato attivato.
 
 Il test browser non permette di identificare da solo la causa esatta della quota. Non è stato eseguito alcun intervento su configurazione, contatori, runtime, credenziali o provider. Dettaglio: docs/12-QA-LIVE-5.0.16.md.
+
+  
+## QA locale release frontend 5.0.17 — 13 dicembre 2026
+
+- PHP lint su index.php, inc/footer.php e inc/jn-search-results-v5.php: PASS.
+- Node.js syntax check su assets/js/jn-aggregate-search.js: PASS.
+- Parsing CSS con tinycss2 e parentesi graffe bilanciate: PASS.
+- Rendering PHP fixture Milano: breadcrumb nella colonna centrale, link gerarchici e aria-current=page; sezione percorso rimossa dalla sidebar: PASS.
+- Rendering PHP footer: «Job Now v5.0.17» presente: PASS.
+- Controlli statici: jn5-job-card-links assente da JS/CSS; link correlati rimossi; toggle descrizione conservato: PASS.
+- Cache-busting CSS/JS e footer alimentati dalla stessa costante JN_VERSION: PASS.
+- ZIP patch e rollback verificati; manifest e SHA-256 generati: PASS.
+
+**QA live parziale/bloccato:** il controllo browser del 13/12/2026 mostra la ricerca bloccata dall'errore quota per tutte le fonti. La lista è vuota e non sono presenti card nel DOM; la nuova CTA e la card non possono essere collaudate live finché il blocco quota non viene risolto. La versione frontend attualmente installata non è stata identificata con certezza dal markup osservato. La 5.0.17 è preparata, non installata.
+
+Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
