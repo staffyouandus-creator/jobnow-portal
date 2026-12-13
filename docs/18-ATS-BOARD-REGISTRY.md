@@ -60,3 +60,7 @@ Il pilot Lever/Sysdig è stato implementato nel candidato unificato 5.0.24 con c
 ## Stato del pilot Lever nella 5.0.24
 
 Il probe live del 13/12/2026 ha restituito 37 posting Sysdig, di cui 6 con località esplicita «Flexible - Italy» e 33 con `workplaceType=remote` nel totale globale. La release 5.0.24 conserva soltanto posting eleggibili per l'Italia, il link originale Lever e la cache per board. La documentazione Lever afferma che i posting pubblicati sono pubblici e possono essere raccolti da terze parti; riferimento: [Lever Postings API](https://github.com/lever/postings-api). Il board non è ancora attivo in produzione perché la 5.0.24 non è stata installata.
+
+## Stato del pilot Lever nella 5.0.24
+
+Il probe live del 13/12/2026 ha restituito 37 posting Sysdig, di cui 6 con località esplicita «Flexible - Italy» e 33 con `workplaceType=remote` nel totale globale. La release 5.0.24 conserva soltanto posting eleggibili per l'Italia, il link originale Lever e la cache per board. La documentazione Lever afferma che i posting pubblicati sono pubblici e possono essere raccolti da terze parti; riferimento: [Lever Postings API](https://github.com/lever/postings-api). Il board non è ancora attivo in produzione perché la 5.0.24 non è stata installata.
