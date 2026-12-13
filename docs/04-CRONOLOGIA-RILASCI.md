@@ -80,3 +80,23 @@ La release backend 5.0.18 parte dai sorgenti 5.0.17 scaricati da AlterVista e ve
 L'aggregatore esclude Jobicy dalle ricerche per città fisica e lo include per query remote esplicite, ricerche senza località e ricerche nazionali Italia. Patch backend-only con due file, rollback 5.0.17, QA 43 test PASS, manifest e checksum. Installazione e QA live su AlterVista pendenti.
 
 Dettaglio: `docs/20-BACKEND-5.0.18-API-RECOVERY.md`.
+
+## Nuova politica dal 13 dicembre 2026 — release full-site unificata
+
+L'utente ha richiesto di non separare più release backend e frontend. Da questa decisione:
+- esiste una sola numerazione pubblica per Job Now;
+- ogni consegna è un unico release kit full-site, con tutti i file modificati lato UI, API e backend;
+- un solo manifest, SHA-256, QA integrato, istruzioni e rollback coordinato;
+- nessuna installazione di patch backend/frontend indipendenti;
+- le etichette 5.0.18, 5.0.18.1 e 5.0.18.2 restano riferimenti storici interni alle lavorazioni backend, non versioni da distribuire separatamente.
+
+## Prossima release unica — Job Now 5.0.23
+
+La 5.0.23 è la prossima release pubblica full-site. Dovrà integrare:
+- fix backend per semantica quote e limiti locali autorizzati (daily_limit=0, total_limit=1000 per CareerJet/Jooble/Adzuna, pacing 3 secondi), senza reset contatori;
+- correzione Jobicy della query remota e invalidazione della cache legacy tramite namespace v2;
+- regole di pertinenza geografica per ricerca città, remote e nazionale;
+- modifiche frontend già pianificate, inclusa l'icona azienda accanto al nome nelle card e ogni correzione visuale approvata;
+- un'unica versione visibile nel footer e nei punti UI pertinenti.
+
+La 5.0.23 non è ancora pronta né installabile. I work package backend 5.0.18.x non devono essere installati autonomamente. Serve QA integrato completo e un solo pacchetto di deploy/rollback.
