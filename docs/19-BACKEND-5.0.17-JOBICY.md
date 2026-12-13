@@ -51,7 +51,7 @@ Gli URL annuncio sono accettati soltanto su HTTPS e sugli host `jobicy.com` / `w
 - nessun cap locale daily/total per Jobicy; i contatori tentativi continuano a essere registrati;
 - quote/pacing dei provider già esistenti non vengono modificati.
 
-La cache viene creata al primo risultato valido in `api/jn-private/jobicy-cache.php`. Non vengono introdotti DB o Cron.
+La cache viene creata al primo risultato valido in `api/jn-private/jobicy-cache.php` e usa `.jobicy-cache.lock`. La scrittura è best-effort: se il filesystem AlterVista non consente la scrittura, la risposta live può comunque essere mostrata ma il riuso cache non è garantito; va verificata via FTP/File Manager dopo la prima ricerca. Non vengono introdotti DB o Cron.
 
 ### Paginazione
 L'API restituisce un cursore opaco `nextCursor`. Il primo pilot espone i primi 100 record e lascia al frontend il caricamento progressivo di 20 annunci per clic. Non dichiara una pagina successiva quando il cursore non viene ancora gestito. La traversata del cursore persistente è un passaggio successivo.
