@@ -56,6 +56,6 @@ La causa primaria è confermata: il runtime 5.0.17 invia «Lavoro remoto» come 
 
 ## Stato distribuzione
 
-Nessun deploy della 5.0.18.2 o della 5.0.23 è stato eseguito su AlterVista. La correzione deve confluire nella sola release full-site **Job Now 5.0.23**.
+Nessun deploy della 5.0.18.2 o della 5.0.23 è stato eseguito su AlterVista. Il kit frontend 5.0.22 è stato successivamente ricevuto, verificato e usato per costruire la release unificata **Job Now 5.0.23**. La correzione Jobicy è integrata nel solo pacchetto full-site; nessuna patch backend autonoma deve essere installata.
 
-Per completare il pacchetto full-site senza regressioni serve il release kit frontend 5.0.22 effettivamente installato (o un backup ROOT aggiornato), perché il repository contiene documentazione e asset pending ma non il sorgente completo `index.php`, JavaScript e CSS.
+Dettagli della build, baseline, QA e rollback: `docs/25-RELEASE-5.0.23.md`.
