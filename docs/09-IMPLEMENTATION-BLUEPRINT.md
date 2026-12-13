@@ -2,7 +2,8 @@
 
 **Aggiornato:** 13 dicembre 2026  
 **Baseline di produzione da usare per lo sviluppo:** 5.0.14  
-**5.0.15:** pacchetto preparato, installazione live non confermata.
+**5.0.15:** pacchetto frontend preparato, installazione live non confermata.  
+**5.0.16:** hotfix backend-only preparato, installazione live non confermata.
 
 ## 1. Audit dei sorgenti disponibili
 
@@ -26,19 +27,25 @@ Il file `api/jn-aggregate-search.php`:
 - normalizza i record e ordina gli annunci per data;
 - aggiorna un indice privato limitato a 1200 nomi di aziende osservati negli annunci. Questo indice non contiene board token e non è un registro ATS verificato.
 
-### Difetti verificati prima di estendere le fonti
-1. **Fingerprint non raggiungibile:** i record privi di URL valido vengono scartati prima di chiamare `jn_aggregate_job_key()`; quindi il fallback titolo/azienda/località non può deduplicare annunci validi con URL diversi.
-2. **Metriche:** `duplicates_removed = raw_count - unique_count` può conteggiare anche record scartati per dati non validi.
-3. **Messaggio quota:** l'aggregatore comunica limite giornaliero per `quota_limit`, mentre il runtime 5.0.14 ha disabilitato il limite giornaliero locale e mantiene il limite totale.
-4. **Registro runtime hard-coded:** `jn_registry()`, `jn_ready()`, `jn_request()` e `jn_normalize()` hanno rami specifici per i provider attuali. L'orchestratore è abbastanza dinamico, ma l'adapter layer va esteso con cautela.
-5. **ATS fan-out:** Greenhouse, Lever e SmartRecruiters sono board-based; occorre una strategia controllata per interrogare più aziende senza chiamate sincrone incontrollate a ogni ricerca.
+### Difetti e correzioni della patch 5.0.16
+1. **Fingerprint cross-provider:** la versione originale non deduplicava annunci equivalenti con URL differenti. La patch mantiene l'URL come chiave primaria e aggiunge una corrispondenza secondaria conservativa su titolo/azienda/località, corroborata da descrizioni coerenti oppure, se una descrizione manca, dalla stessa data.
+2. **Protezione da falsi merge:** il fingerprint non fonde due record dello stesso provider; descrizioni incompatibili mantengono annunci separati. I link originali di ciascuna fonte vengono conservati.
+3. **Metriche:** la patch distingue `raw_count`, `valid_count`, `invalid_count`, `unique_count` e `duplicates_removed`.
+4. **Messaggio quota:** il messaggio aggregato non dichiara più un limite giornaliero quando il blocco può derivare dal limite totale.
+5. **Registro runtime hard-coded:** `jn_registry()`, `jn_ready()`, `jn_request()` e `jn_normalize()` hanno rami specifici per i provider attuali. L'orchestratore è abbastanza dinamico, ma l'adapter layer va esteso con cautela.
+6. **ATS fan-out:** Greenhouse, Lever e SmartRecruiters sono board-based; occorre una strategia controllata per interrogare più aziende senza chiamate sincrone incontrollate a ogni ricerca.
 
-### Verifiche eseguite
-- `php -l` sul file originale: nessun errore di sintassi.
-- Test deterministico con fixture: provider riusciti, un provider HTTP 503 isolato, flag `partial`, `has_next` e conteggi.
-- Test con URL equivalenti dopo rimozione dei parametri di tracking: il duplicato viene riconosciuto.
-- Test con URL differenti ma titolo/azienda/località identici: il duplicato non viene riconosciuto, confermando il difetto.
-- Nessun test live Indeed e nessuna modifica alle credenziali/configurazione sono stati eseguiti.
+### QA 5.0.16
+- `php -l` su aggregatore e runtime 5.0.14: PASS.
+- fixture con tre provider tutti funzionanti: PASS.
+- fixture con provider HTTP 503 isolato: PASS.
+- deduplicazione URL equivalenti e fingerprint cross-provider: PASS.
+- descrizioni incompatibili e annunci distinti dello stesso provider non fusi: PASS.
+- conteggi raw/valid/invalid/unique/duplicate: PASS.
+- messaggio limite totale: PASS.
+- ZIP patch/rollback, manifest e SHA-256: PASS.
+
+Nessun test live Indeed e nessun deploy AlterVista sono stati eseguiti. La patch 5.0.16 sostituisce soltanto `api/jn-private/aggregate.php`; non modifica runtime, config o frontend.
 
 ## 2. Contratto adapter proposto
 
@@ -54,7 +61,7 @@ Ogni provider deve avere una responsabilità isolata e un identificativo stabile
 - `health/error`: esito senza segreti;
 - `attribution` e URL originale.
 
-La prima fase deve mantenere la compatibilità con le funzioni esistenti. Correggere e testare la deduplicazione prima di introdurre nuove fonti.
+La prima fase deve mantenere la compatibilità con le funzioni esistenti. La correzione della deduplicazione va testata prima di introdurre nuove fonti.
 
 ## 3. Indeed — integrazione prioritaria
 
@@ -151,15 +158,14 @@ Il catalogo va popolato soltanto dopo aver verificato il board ID/tenant dalla c
 
 ## 6. Ordine di implementazione
 
-1. Correggere deduplicazione, metriche e messaggio quota dell'aggregatore.
-2. Aggiungere test di regressione per CareerJet, Jooble e Adzuna.
-3. Confermare il servizio Indeed effettivamente provisionato e i campi autorizzati.
-4. Definire adapter Indeed e fixture; eseguire test simulati.
-5. Collegare Indeed all'orchestratore con feature flag off di default.
-6. Costruire il catalogo iniziale di aziende/board ATS verificati.
-7. Implementare Greenhouse, Lever e SmartRecruiters come connettori board-based separati.
-8. Misurare copertura Italia, volume, freschezza, duplicati e latenza prima dell'attivazione pubblica.
-9. Rilasciare patch incrementale con rollback, manifest, SHA-256 e QA; nessun deploy live viene presunto.
+1. Installare e collaudare backend hotfix 5.0.16.
+2. Confermare il servizio Indeed effettivamente provisionato e i campi autorizzati.
+3. Definire adapter Indeed e fixture; eseguire test simulati.
+4. Collegare Indeed all'orchestratore con feature flag off di default.
+5. Costruire il catalogo iniziale di aziende/board ATS verificati.
+6. Implementare Greenhouse, Lever e SmartRecruiters come connettori board-based separati.
+7. Misurare copertura Italia, volume, freschezza, duplicati e latenza prima dell'attivazione pubblica.
+8. Rilasciare patch incrementale con rollback, manifest, SHA-256 e QA; nessun deploy live viene presunto.
 
 ## 7. Materiale richiesto per sbloccare Indeed
 
