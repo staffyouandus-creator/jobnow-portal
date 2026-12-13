@@ -10,8 +10,10 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 - **5.0.15:** pacchetto incrementale preparato dalla 5.0.14; installazione live non confermata.
 - **Ricerca geografica:** filtro chilometrico reale non completato.
 - **Provider:** CareerJet, Jooble e Adzuna sono le fonti attuali osservate.
-- **Indeed:** l'utente riferisce che le API sono state approvate; serve verificare che l'app includa il servizio di ricerca/recupero annunci (`job-retrieval-service`).
-- **ATS:** Greenhouse, Lever e SmartRecruiters sono candidati board-based; richiedono l'identificativo delle singole aziende e non equivalgono a un aggregatore globale.
+- **Aggregatore:** il file privato `aggregate.php` è stato recuperato e sottoposto a audit statico e test con fixture; nessuna modifica al codice live è stata eseguita.
+- **Deduplicazione:** rilevata una lacuna sui duplicati cross-provider con URL differenti; correzione e test sono in roadmap.
+- **Indeed:** screenshot dell'app `JobNow Publisher` con Review Status Approved ricevuto; non mostra però la scheda APIs and Services né prova l'accesso a `job-retrieval-service`.
+- **ATS:** Greenhouse, Lever e SmartRecruiters sono candidati board-based; richiedono gli identificativi delle singole aziende e non equivalgono a un aggregatore globale.
 
 ## Documenti
 
@@ -24,6 +26,7 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 - [Strategia provider e integrazione Indeed](docs/07-PROVIDER-AND-INDEED.md)
 - [Registro problemi aperti](docs/08-ISSUES-APERTI.md)
 - [Blueprint tecnico integrazione provider](docs/09-IMPLEMENTATION-BLUEPRINT.md)
+- [Audit dell'aggregatore](docs/10-AUDIT-AGGREGATOR.md)
 - [Sicurezza e gestione segreti](SECURITY.md)
 
 ## Principi di rilascio
