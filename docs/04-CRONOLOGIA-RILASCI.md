@@ -100,3 +100,11 @@ La 5.0.23 è la prossima release pubblica full-site. Dovrà integrare:
 - un'unica versione visibile nel footer e nei punti UI pertinenti.
 
 La 5.0.23 non è ancora pronta né installabile. I work package backend 5.0.18.x non devono essere installati autonomamente. Serve QA integrato completo e un solo pacchetto di deploy/rollback.
+
+## Job Now 5.0.23 — release unificata (13 dicembre 2026)
+
+La release full-site 5.0.23 è stata installata dall'utente e riferita come funzionante. Integra la correzione Jobicy per le ricerche remote generiche, cache v2, icona azienda nei metadati e mantenimento delle modifiche UI precedenti. Screenshot live: 20 CareerJet, 20 Jooble, 20 Adzuna, 100 Jobicy; 160 caricati, 20 visualizzati.
+
+## Job Now 5.0.24 — candidato unificato (13 dicembre 2026)
+
+Preparato un unico kit full-site che aggiunge il pilot ATS Lever/Sysdig. Include allowlist rigida del board, filtro Italy-only, cache privata TTL 1h, URL originale, guardrail locali e rollback a 5.0.23. QA: 55 regressione backend + 22 Lever + 7 frontend PASS; PHP lint 3/3 e Node syntax PASS. Stato: preparato, non installato.
