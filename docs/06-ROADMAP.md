@@ -6,7 +6,7 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [x] Aggregazione di CareerJet, Jooble e Adzuna (funzionamento osservato).
 - [x] Normalizzazione e deduplicazione URL.
 - [x] Baseline 5.0.14 confermata osservata in produzione.
-- [ ] Confermare live installazione 5.0.15.
+- [ ] Confermare la baseline frontend live (5.0.14/5.0.15) e installare/collaudare la patch cumulativa 5.0.17.
 - [x] Recuperare e revisionare il file originale `api/jn-private/aggregate.php`.
 - [x] Eseguire lint PHP e test deterministici dell'orchestrazione con fixture.
 - [x] Preparare hotfix 5.0.16 per deduplicazione cross-provider conservativa e metriche raw/valid/invalid/unique/duplicate.
@@ -25,7 +25,8 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [x] Provider status compatto.
 - [x] Toolbar Distanza/Data/Fonte nel pacchetto 5.0.14.
 - [x] Job Alert in riga toolbar nel pacchetto 5.0.13/5.0.14.
-- [ ] Collaudare live conteggio provider e multi-select 5.0.15.
+- [x] Preparare la 5.0.17 cumulativa con conteggio provider e multi-select 5.0.15.
+- [ ] Collaudare live conteggio provider, multi-select e nuove modifiche UI 5.0.17.
 - [ ] Filtro distanza reale con coordinate e Haversine.
 - [ ] Gestione località non risolvibili e disambiguazione.
 - [ ] Caricamento progressivo 20 annunci.
@@ -39,6 +40,8 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [ ] Uniformare directory Ricerche frequenti, Parole chiave, Località, Aziende.
 - [ ] Verificare destinazioni, canonical URL, breadcrumb e SEO.
 - [ ] QA responsive del footer a quattro colonne.
+- [x] Preparare versione discreta nel footer da costante unica nella 5.0.17.
+- [ ] Verificare live la versione footer dopo l'installazione 5.0.17.
 
 ## P3 — Ecosistema fonti lavoro
 - [x] Recuperare e sottoporre ad audit l'orchestratore aggregato.
@@ -101,3 +104,15 @@ Il test del 13/12/2026 è fallito per errore quota pubblico. Non segnare il back
 
 ## Requisito UX/UI prossima release
 - [ ] Aggiungere Job Now vX.Y.Z in modo discreto nella riga copyright del footer (11–12 px, colore secondario, nessuna nuova riga/colonna), alimentato da un'unica fonte di versione e coerente con il pacchetto installato.
+
+  
+## P1.1 — Release UI 5.0.17
+- [x] Rimuovere i link correlati dalle card e aggiornare la CTA a «Vai all'offerta di lavoro».
+- [x] Conservare il toggle di espansione delle descrizioni lunghe con wrapper dedicato.
+- [x] Uniformare lo stile di jn5-saved-rail-heading a jn5-alert-rail-heading.
+- [x] Spostare jn5-location-hierarchy nella colonna centrale come breadcrumb.
+- [x] Aggiungere la versione footer da costante unica e riusarla per cache-busting CSS/JS.
+- [x] QA locale e pacchetti rollback/manifest/checksum.
+- [ ] Verificare la baseline frontend live, installare la patch e completare QA desktop/mobile e card.
+
+La 5.0.17 non è ancora installata. Il test live delle card resta bloccato dall'errore quota sulle fonti pubbliche. Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
