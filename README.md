@@ -6,11 +6,12 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 
 ## Stato sintetico — 13 dicembre 2026
 
-- Produzione: la baseline 5.0.12 è stata confermata installata. In seguito è stato fornito uno screenshot live con 60 annunci visualizzati e i provider CareerJet, Jooble e Adzuna; l'esatta versione installata in quel momento non è stata riconfermata esplicitamente.
-- 5.0.13 e 5.0.14: pacchetti incrementali preparati in conversazione; la 5.0.14 ha introdotto interventi su UI, toolbar, footer e limite giornaliero locale. La verifica live completa non è documentata.
-- 5.0.15: pacchetto incrementale generato dalla baseline 5.0.14, con conteggio accanto ai provider e selezione multipla delle fonti. Installazione su AlterVista non confermata.
-- Ricerca geografica: filtro chilometrico reale non completato; le coordinate GPS vengono convertite in località e non risultano conservate nel flusso di ricerca.
-- Nuove fonti: l'utente riferisce che le API Indeed sono state approvate. Occorre acquisire documentazione, credenziali e condizioni tecniche ufficiali prima dell'integrazione.
+- **Produzione:** la versione 5.0.14 è l'ultima baseline confermata osservata su AlterVista.
+- **5.0.15:** pacchetto incrementale preparato dalla 5.0.14; installazione live non confermata.
+- **Ricerca geografica:** filtro chilometrico reale non completato.
+- **Provider:** CareerJet, Jooble e Adzuna sono le fonti attuali osservate.
+- **Indeed:** l'utente riferisce che le API sono state approvate; serve verificare che l'app includa il servizio di ricerca/recupero annunci (`job-retrieval-service`).
+- **ATS:** Greenhouse, Lever e SmartRecruiters sono candidati board-based; richiedono l'identificativo delle singole aziende e non equivalgono a un aggregatore globale.
 
 ## Documenti
 
@@ -22,6 +23,7 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 - [Roadmap e prossimi passi](docs/06-ROADMAP.md)
 - [Strategia provider e integrazione Indeed](docs/07-PROVIDER-AND-INDEED.md)
 - [Registro problemi aperti](docs/08-ISSUES-APERTI.md)
+- [Blueprint tecnico integrazione provider](docs/09-IMPLEMENTATION-BLUEPRINT.md)
 - [Sicurezza e gestione segreti](SECURITY.md)
 
 ## Principi di rilascio
