@@ -89,3 +89,19 @@ Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
 ## Aggiornamento QA utente — 13 dicembre 2026
 
 L'utente comunica che la 5.0.16 backend e la 5.0.17 frontend sono installate su AlterVista e «sembra funzioni tutto correttamente». Registrare come conferma funzionale dell'utente, non come esito di un nuovo collaudo browser autonomo. Il precedente errore quota resta nel log storico; non è stata determinata la sua causa radice. Da completare quando utile: retest indipendente post-installazione, verifica card/CTA, breadcrumb, footer versione e responsive desktop/mobile.
+
+
+## QA locale release frontend 5.0.18 — 13 dicembre 2026
+
+- PHP lint su `index.php` e `inc/jn-search-results-v5.php`: PASS.
+- Node syntax check su `assets/js/jn-distance-core.js` e `assets/js/jn-aggregate-search.js`: PASS.
+- Test unitari core: risoluzione comuni, disambiguazione provincia/regione, località generiche/ambigue, coordinate invalide e Haversine: PASS.
+- Fixture Milano: Sesto San Giovanni 8,27 km; Monza 14,60 km; Bergamo 44,97 km. Verificate le soglie 8/16, 26 e 40/80 km: PASS.
+- PHP fixture: sei raggi, pulsante GPS, stato accessibile e caricamento del core prima dell'aggregatore: PASS.
+- Parsing CSS con tinycss2, parentesi bilanciate e regola mobile: PASS.
+- Dataset CDN fissato al commit `29b70c017f63f9f101606befb88bb6e1996bb7ec`: fetch verificato; JSON valido, 7.893 record, licenza CC BY 4.0 e metadati trasformazione: PASS.
+- Nessun file backend, provider, API, quote, pacing, token, DB, Cron o worker email modificato: PASS.
+
+**QA live:** non eseguito; la 5.0.18 è preparata ma non installata su AlterVista. Il retest live deve verificare il caricamento dataset nel browser, i sei raggi, GPS esplicito, annunci con località ambigue, Job Alert e responsive desktop/mobile.
+
+Dettaglio: `docs/14-GEO-DISTANCE-5.0.18.md`.
