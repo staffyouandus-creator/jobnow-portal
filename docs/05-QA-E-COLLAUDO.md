@@ -137,3 +137,37 @@ La conferma chiude sul piano operativo utente le segnalazioni relative a:
 **Limiti del QA:** il browser di verifica non ha restituito il contenuto SVG né le dimensioni naturali della URL fornita per `jn-time.svg`; il riferimento viene usato tramite `iconBase`, ma la resa visiva va verificata dopo l'installazione. QA live su AlterVista: PENDING.
 
 Il pacchetto include patch ROOT, rollback 5.0.21, istruzioni, manifest, checksum e test deterministico. La patch è frontend-only e non modifica il backend 5.0.16.
+
+
+## QA locale backend 5.0.17 — pilot Jobicy — 13 dicembre 2026
+
+### Probe esterno API
+- Endpoint: `https://jobicy.com/api/jobs?count=100&geo=italy`.
+- Risposta JSON valida, `success=true`, 100 record.
+- Dimensione risposta campione: circa 759 KB, inferiore al limite di 2 MB dell'aggregatore.
+- Campi verificati: `id`, `url`, `jobTitle`, `companyName`, `jobType`, `jobGeo`, `jobExcerpt`, `jobDescription`, `pubDate`, `expiryDate`, `salaryMin`, `salaryMax`, `salaryCurrency`, `salaryPeriod`.
+- Distribuzione campione: 13 `Italy`, 26 `Anywhere`, 25 `Europe`, altri multi-paese.
+
+### Test deterministici
+- 30 test PHP PASS.
+- Jobicy attivato dal default pubblico senza modificare la configurazione privata; nessuna credenziale richiesta.
+- Normalizzazione titolo, azienda, descrizione, data, tipologia, località remota, salario e URL originale: PASS.
+- Host allowlist HTTPS e rifiuto URL esterni/non HTTPS: PASS.
+- Esclusione annunci con `expiryDate` trascorsa: PASS.
+- `Full-Time` → `Tempo pieno`, `Part-Time` → `Part time`, `Internship` → `Tirocinio`: PASS.
+- Cache TTL 3600 secondi, condivisa tra ricerche di comuni diversi per la stessa keyword, chiave che preserva punteggiatura C#/C++: PASS.
+- Cache file PHP con guard 404, lock e scrittura atomica: PASS.
+- Pacing Jobicy 1 secondo; limiti locali daily/total non applicati a Jobicy: PASS.
+- Limiti esistenti di Jooble ancora applicati: PASS.
+- Normalizzazione CareerJet, Jooble e Adzuna invariata: PASS.
+- Transport injection e contratto aggregatore: PASS.
+- Provider Jobicy presente dinamicamente nello status: PASS.
+- Buffer massimo 100 record; `nextCursor` non viene simulato: PASS.
+- PHP lint su runtime, aggregatore e test: PASS.
+
+### Limiti e stato
+Il PHP locale non dispone dell'estensione cURL; l'integrazione è stata verificata con transport injection. L'endpoint Jobicy è stato verificato esternamente, ma non tramite PHP/AlterVista.
+
+**QA live:** PENDING installazione backend 5.0.17 su AlterVista. Verificare badge Jobicy, offerte remote, link originale, filtro Distanza, cache e caricamento progressivo 20-per-clic.
+
+Il sorgente backend privato non viene pubblicato su GitHub. Dettagli: `docs/19-BACKEND-5.0.17-JOBICY.md`.
