@@ -160,3 +160,14 @@ Priorità: chiusa. Stato: integrazione aggiornata nella sequenza 5.0.20–5.0.21
 
 ## Aggiornamento baseline — 13 dicembre 2026
 L'utente conferma che la 5.0.21 è installata e che ora tutto funziona correttamente. I problemi footer, Iubenda e icone metadati sono chiusi sul piano funzionale utente. Non si dichiara un retest browser autonomo post-installazione.
+
+
+## JN-026 — Placeholder non risolti nelle descrizioni e icona tipologia contratto
+Priorità: media. Stato: correzione inclusa nella 5.0.22; installazione live pendente.
+
+- Il frontend elimina token come `$[dsDettaglio]`, `$[TitleCorpo]` e varianti comuni `{{campo}}` / `[[campo]]` da descrizioni ricevute dai provider.
+- La pulizia è applicata all'ingresso nel buffer, durante merge duplicati, al salvataggio locale e al rendering.
+- Se la descrizione resta vuota dopo la pulizia, il paragrafo viene omesso; non viene inventato un testo sostitutivo.
+- Il metadato `job.contract` usa l'asset esistente `assets/img/ico/jn-time.svg`.
+- Le icone di data e compenso/RAL restano invariate.
+- QA locale PASS; la verifica visuale della risorsa SVG e il QA live restano da eseguire dopo l'installazione.
