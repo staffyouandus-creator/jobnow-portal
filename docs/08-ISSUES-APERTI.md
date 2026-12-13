@@ -225,3 +225,11 @@ La 5.0.18.2 cambia namespace in `jobicy-cache-v2` e include cumulativamente il r
 Jobicy è già una fonte di remote listings; `jobGeo` è area geografica di eleggibilità, non una modalità presenza/remote. Conservare tutte le località remote e visualizzarle correttamente.
 
 Riferimento: `docs/22-BACKEND-5.0.18.2-JOBICY-CACHE.md`.
+
+## Regola di rilascio — un solo pacchetto full-site
+
+L'utente ha disposto che non vengano più separate release backend e frontend. Tutti gli issue e i fix pronti confluiscono in un'unica versione pubblica del sito, con un unico release kit, manifest, QA, istruzioni e rollback coordinato.
+
+I pacchetti backend 5.0.18, 5.0.18.1 e 5.0.18.2 già preparati non devono essere installati singolarmente: i loro interventi sono work package interni da integrare nella prossima release **Job Now 5.0.23**.
+
+La 5.0.23 deve comprendere anche le modifiche frontend approvate e pendenti (inclusa l'icona azienda). La release resta non installabile finché il QA full-site non è superato.
