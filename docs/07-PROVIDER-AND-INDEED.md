@@ -156,3 +156,17 @@ Non effettuare scraping di siti che lo vietano o aggirare login, CAPTCHA, rate l
 
 ## Principio di prodotto
 L'obiettivo non è aggiungere fonti indiscriminatamente, ma aumentare copertura e qualità senza duplicati, violazioni contrattuali, dati obsoleti o rallentamenti. Ogni fonte deve poter essere attivata/disattivata in modo indipendente.
+
+
+## RSS/XML e pagine preset — valutazione del 13/12/2026
+
+È stata aggiunta una valutazione documentata in [11-RSS-FEEDS-AND-PRESET-PAGES.md](11-RSS-FEEDS-AND-PRESET-PAGES.md).
+
+Esito sintetico:
+- Careerjet Publisher dichiara XML Feeds for Jobs; richiedere condizioni specifiche. I termini della Job Search API gratuita limitano la creazione di database/search index o job search service indipendenti e la memorizzazione dei dati; la Job Data API è il prodotto commerciale licenziato da valutare. Verificare per iscritto che il modello multi-provider di Job Now sia coperto.
+- Remote OK pubblica RSS/JSON e autorizza l'uso da parte di aggregatori con credito e link a ogni annuncio originale: candidato per pilot "Lavoro da remoto".
+- Monster non ha un feed pubblico outbound verificato; i termini pubblici vietano scraping e aggregazione/copia senza autorizzazione.
+- CareerBuilder Jobfeed è descritto come informazione per uso interno; nessuna pubblicazione pubblica senza licenza aggiuntiva.
+- Arbeitnow espone API JSON, non RSS; le condizioni generali e API vanno chiarite prima dell'uso pubblico/commerciale.
+
+I feed devono passare da un Feed Adapter Registry server-side, normalizer e deduplicator comuni. Le pagine preset devono essere landing page curate (remote, stage, full-time, categorie, località), non copie integrali dei portali esterni. Nessun feed con stato autorizzativo pending può essere attivato.
