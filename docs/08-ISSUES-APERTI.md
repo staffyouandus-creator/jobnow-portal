@@ -95,3 +95,17 @@ La patch mantiene URL normalizzato come chiave primaria e aggiunge un fingerprin
 Priorità: media. Stato: correzione implementata nella patch 5.0.16; installazione live pendente.
 
 La patch distingue `raw_count`, `valid_count`, `invalid_count`, `unique_count` e `duplicates_removed`, con invarianti verificate tramite fixture. Il messaggio per il limite di richieste non attribuisce più il blocco al limite giornaliero. Serve confermare il comportamento live dopo l'installazione.
+
+
+## JN-019 — RSS/XML feeds e pagine preset
+Priorità: media-alta. Stato: valutazione documentale completata; nessun feed attivato.
+
+- Careerjet Publisher dichiara XML Feeds for Jobs; servono condizioni specifiche per Job Now e autorizzazione alla pubblicazione/cache. I termini Job Search API gratuita vietano la creazione di un database/search index o servizio indipendente con i dati e non consentono di conservare link/dati; chiarire anche la conformità dell'integrazione corrente.
+- Remote OK fornisce RSS/JSON pubblici e consente aggregazione pubblica con credito e link a ogni annuncio originale: candidato per pilot.
+- Monster: nessun RSS outbound pubblico verificato; termini restrittivi, serve licenza.
+- CareerBuilder Jobfeed: uso interno dichiarato; non pubblicare senza licenza aggiuntiva.
+- Arbeitnow: API JSON, non RSS; chiarire i diritti di visualizzazione pubblica/commerciale.
+
+Architettura proposta: feed registry con status autorizzativo, fetcher server-side sicuro, parser RSS/Atom/XML, normalizer e deduplicator comuni, cache/expiry per fonte e preset registry SEO. Nessun feed pending deve essere attivato.
+
+Dettagli: `docs/11-RSS-FEEDS-AND-PRESET-PAGES.md`.
