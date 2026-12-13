@@ -11,43 +11,46 @@ L'ultimo screenshot fornito mostrava 20 annunci per fonte, 60 complessivi. È un
 
 ## Indeed — stato
 
-L'utente comunica che le API Indeed sono state approvate. Questa informazione è registrata come dichiarazione del proprietario del progetto; non abbiamo ancora acquisito i dettagli dell'app approvata, degli scope e dei servizi abilitati.
+È stato ricevuto uno screenshot della pagina credenziali dell'app `JobNow Publisher`. Client ID e Client URI sono oscurati; la schermata mostra `Review Status: Approved` e `The application has been approved.`.
+
+Questo è un avanzamento concreto: la schermata dell'app/credenziali risulta approvata. Tuttavia, non mostra il contenuto della scheda `APIs and Services`, né il provisioning del servizio specifico necessario per leggere annunci. Non possiamo dedurre il permesso dal nome scelto per l'app (`JobNow Publisher`) o dal solo stato Approved mostrato nella schermata Credentials.
+
+### Distinzione fondamentale tra API Indeed
+
+1. **Job retrieval / jobSearch:** la guida ufficiale Indeed mostra una query GraphQL `jobSearch` e riporta esplicitamente l'errore che si verifica quando il client non dispone del servizio `job-retrieval-service`. Questo è il servizio da confermare per usare Indeed come fonte di annunci in Job Now.
+2. **Job Sync API:** la documentazione ufficiale la descrive come API GraphQL per creare, aggiornare, scadere e verificare annunci pubblicati su Indeed. È un flusso di pubblicazione in uscita e non equivale a un'API per scaricare il catalogo pubblico di annunci.
+3. **Credentials / Review Status:** il Partner Console documenta separatamente le credenziali dell'app e la scheda `APIs and Services`, che elenca i servizi provisionati e lo stato di ciascuno.
+
+### Prossima verifica richiesta
+
+Aprire Partner Console e selezionare:
+- Dashboard → Apps → `JobNow Publisher`;
+- scheda **APIs and Services** (non Credentials);
+- mostrare l'elenco dei servizi e i relativi stati.
+
+Condividere uno screenshot con Client ID, Client Secret, token, account ID e qualsiasi dato personale oscurato. È sufficiente vedere il nome del servizio e il suo stato. Se non compare `job-retrieval-service` o una specifica API di ricerca/lettura annunci, chiedere al referente Indeed di confermare per iscritto se l'app è autorizzata a recuperare annunci pubblici da usare in un portale aggregatore terzo.
 
 ### Documentazione ufficiale esaminata
-- [Indeed Partner Docs — Integrate with Indeed and call APIs](https://docs.indeed.com/getstarted/integrate-and-call-apis)
-- [Indeed Partner Docs — Frequently asked questions](https://docs.indeed.com/support/faq)
-- [Indeed Partner Docs — Additional API Terms and Guidelines](https://docs.indeed.com/legal-terms/additional-api-terms-and-guidelines)
+- [Indeed Partner Console — API e servizi](https://docs.indeed.com/getstarted/partner-console): la scheda APIs and Services elenca i servizi dell'app e i relativi stati; Credentials è una scheda distinta.
+- [Integrate with Indeed and call APIs](https://docs.indeed.com/getstarted/integrate-and-call-apis): documenta OAuth client credentials, token server-side, GraphQL `jobSearch` e l'esempio di errore `job-retrieval-service`.
+- [Job Sync API](https://docs.indeed.com/job-sync-api): descrive creazione e gestione degli annunci pubblicati su Indeed.
+- [Additional API Terms and Guidelines](https://docs.indeed.com/legal-terms/additional-api-terms-and-guidelines).
 
-La documentazione ufficiale descrive un ecosistema Partner con app create/abilitate da Indeed, credenziali OAuth client ID/client secret in Partner Console, scambio server-side per token e chiamate GraphQL all'endpoint API Indeed. I token documentati hanno durata di un'ora. La guida di integrazione mostra anche un esempio di query jobSearch, ma l'accesso a uno specifico servizio/API è subordinato ai permessi effettivamente assegnati all'app: la documentazione riporta un esempio di errore quando il client non ha accesso al servizio job-retrieval-service.
+La guida OAuth mostra `employer_access` come scope di esempio per operazioni employer. Non assumere che questo scope, da solo, abiliti `jobSearch`.
 
-**Conseguenza per Job Now:** l'approvazione comunicata dall'utente è un prerequisito importante, ma prima di sviluppare il connettore dobbiamo identificare esattamente il prodotto Indeed abilitato e verificare che includa il servizio di ricerca/recupero annunci, non soltanto API per pubblicazione/gestione offerte, candidate sync o employer workflows.
-
-### Materiale necessario prima dello sviluppo
-- Nome esatto del prodotto/API approvato e versione.
-- Conferma che l'app disponga del servizio job retrieval/job search necessario a leggere annunci pubblici.
-- Documentazione ufficiale e schema GraphQL autorizzato.
-- Scope OAuth e modalità di autenticazione.
-- Ambiente sandbox/test e credenziali di test.
-- Quote, rate limit, timeout e limiti di paginazione.
-- Campi risposta e identificativo univoco annuncio.
-- Regole di caching e retention.
-- Requisiti di attribuzione, logo e link all'annuncio originale.
-- Condizioni di visualizzazione, redistribuzione e deep link.
-- Eventuali restrizioni geografiche o di categoria.
-
-Non inserire mai chiavi, client secret, token o account ID riservati in issue, README, commit o repository pubblico.
-
-### Implementazione prevista
+### Implementazione prevista se il permesso è confermato
 1. Creare adapter Indeed indipendente.
 2. Inserire credenziali solo in configurazione privata server-side.
-3. Gestire token OAuth server-side, scadenza e rinnovo secondo la documentazione ufficiale.
-4. Normalizzare i risultati allo schema comune.
-5. Applicare timeout, pacing e gestione rate-limit conformi alla documentazione.
-6. Conservare attribuzione e URL originale.
-7. Aggiungere fixture di test con risposte anonimizzate.
-8. Testare deduplicazione e ordinamento cross-provider.
-9. Attivare il provider con feature flag/configurazione solo dopo QA e verifica dei permessi reali.
-10. Monitorare errori e consumo senza registrare segreti.
+3. Gestire token OAuth server-side, scadenza e rinnovo secondo la documentazione autorizzata.
+4. Usare soltanto campi e query consentiti dall'app.
+5. Normalizzare i risultati allo schema comune.
+6. Applicare timeout, pacing e gestione rate-limit conformi alla documentazione.
+7. Conservare attribuzione e URL originale.
+8. Aggiungere fixture di test con risposte anonimizzate.
+9. Testare deduplicazione e ordinamento cross-provider.
+10. Attivare il provider con feature flag/configurazione solo dopo QA e verifica dei permessi reali.
+
+Non inserire mai chiavi, client secret, token o account ID riservati in issue, README, commit o repository pubblico.
 
 ## LinkedIn — stato: non integrabile come normale fonte aggregata senza accordo scritto specifico
 
