@@ -18,12 +18,14 @@ Portale: https://jobnow.altervista.org/
 | 5.0.19 | Inclusa cumulativamente nelle release successive | Caricamento progressivo manuale di 20 annunci per clic, buffer client-side, deduplicazione e ordinamento globale. L'utente conferma il funzionamento nella baseline 5.0.21. |
 | 5.0.20 | Release cumulativa intermedia | Correzioni footer, collegamenti Iubenda con nuovo identificativo 67725681 e loader condiviso singolo; assorbita nella baseline successiva. |
 | 5.0.21 | Installata e funzionante secondo conferma utente | Correzione del blocco click sui link footer, navigazione directory, nuove icone SVG gialle per data di pubblicazione e compenso/RAL, versione footer aggiornata e mantenimento del caricamento progressivo. QA locale PASS; conferma funzionale live dell'utente. |
-| 5.0.22 frontend | Installata e osservata in produzione | Baseline frontend corrente; pulizia placeholder descrizioni, icona jn-time.svg per contratto, rimozione «Aggiornato:», icone data e RAL preservate.
-| 5.0.17 backend | Installata secondo conferma utente; sorgenti live forniti e confrontati | Jobicy attivo; una ricerca «Field account» aveva restituito 19 annunci. Il preset generico «Lavoro remoto» evidenzia un bug del tag full-text, corretto nel candidato 5.0.23.
+| 5.0.22 frontend | Assorbita nella 5.0.23 | Pulizia placeholder descrizioni, icona jn-time.svg per contratto, rimozione «Aggiornato:», icone data e RAL preservate.
+| 5.0.17 backend | Baseline storica | Ha introdotto Jobicy; il filtro sintetico remoto è stato corretto nella 5.0.23.
+| 5.0.23 | Installata e riferita come funzionante dall'utente | Release full-site unica; fix Jobicy remoto, icona azienda, metadati e footer versione unificata.
+| 5.0.24 | Candidato preparato, non installato | Pilot Lever/Sysdig, solo posting Italia, cache privata 1h; QA locale 55+22 backend e 7 frontend PASS.
 
 ## Stato funzionale osservato
 
-**Aggiornamento 13/12/2026:** l'utente conferma backend 5.0.17 e frontend 5.0.22 installati. Il footer e i metadati pubblici mostrano 5.0.22. L'ultimo screenshot della ricerca «Lavoro remoto» mostra 20 annunci da CareerJet, Jooble e Adzuna e zero da Jobicy; la causa è stata riprodotta direttamente sull'API.
+**Aggiornamento 13/12/2026:** l'utente conferma che la 5.0.23 sembra funzionare correttamente. Lo screenshot della ricerca «Lavoro remoto» mostra CareerJet 20, Jooble 20, Adzuna 20 e Jobicy 100; 160 caricati e 20 visualizzati. Il comportamento Jobicy è quindi confermato nella baseline di produzione dall'utente.
 
 - Nell'ultimo screenshot fornito si vedono 60 annunci visualizzati e 60 caricati, con 20 annunci per ciascuna fonte CareerJet, Jooble e Adzuna.
 - Il layout mostra sidebar filtri, colonna centrale risultati e sidebar destra per annunci salvati e avvisi email.
@@ -36,7 +38,7 @@ Portale: https://jobnow.altervista.org/
 
 ## Provider
 
-Provider attualmente presenti in produzione: CareerJet, Jooble, Adzuna e Jobicy. Jobicy funziona per keyword reali, ma il preset generico remoto inviava impropriamente «Lavoro remoto» come tag full-text; fix incluso nel candidato unificato 5.0.23.
+Provider attualmente presenti in produzione nella 5.0.23: CareerJet, Jooble, Adzuna e Jobicy. Il fix del preset remoto Jobicy è incluso e riferito come funzionante dall'utente. Lever/Sysdig è implementato soltanto nel candidato 5.0.24, non ancora installato.
 
 ### Indeed
 
@@ -224,3 +226,7 @@ QA locale: 55/55 test backend PASS, test frontend PASS, PHP lint 3/3 PASS, Node 
 ### Evidenza live successiva — 13 dicembre 2026, ore 15:22
 
 Screenshot utente della pagina /IT/+/Lavoro-remoto: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100; 160 annunci caricati e 20 visualizzati. La prima card Jobicy riporta «Da remoto · Europa». Il test conferma che Jobicy sta fornendo risultati per il preset remoto sulla pagina pubblica. Lo screenshot non include il footer o i metadati di versione: non attribuire questo esito alla 5.0.23 finché la versione live non è verificata.
+
+## Release 5.0.24 — stato operativo
+
+Il candidato unificato 5.0.24 aggiunge il board Lever Sysdig con allowlist rigida, filtro Italy-only, link originale e cache privata TTL 1h. Il probe live ha restituito 37 posting, 6 Italy-eligible e 33 remote nel totale globale. QA locale: backend regressione 55/55, Lever 22/22, frontend 7/7, PHP lint 3/3 e Node syntax PASS. Nessun deploy remoto è stato eseguito; installazione e QA live restano pendenti. Dettaglio: docs/26-RELEASE-5.0.24-LEVER-PILOT.md.
