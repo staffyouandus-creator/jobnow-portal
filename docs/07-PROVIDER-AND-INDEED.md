@@ -180,7 +180,7 @@ L'obiettivo non è aggiungere fonti indiscriminatamente, ma aumentare copertura 
 
 Esito sintetico:
 - Careerjet Publisher dichiara XML Feeds for Jobs; richiedere condizioni specifiche. I termini della Job Search API gratuita limitano la creazione di database/search index o job search service indipendenti e la memorizzazione dei dati; la Job Data API è il prodotto commerciale licenziato da valutare. Verificare per iscritto che il modello multi-provider di Job Now sia coperto.
-- Remote OK pubblica RSS/JSON e autorizza l'uso da parte di aggregatori con credito e link a ogni annuncio originale: candidato per pilot "Lavoro da remoto".
+- Remote OK documenta l'uso aggregatore con credito/link-back, ma il probe del 13/12/2026 ha restituito HTTP 410 dall'RSS e 0 località italiane nei primi 100 record JSON: non promosso a pilot Italia.
 - Monster non ha un feed pubblico outbound verificato; i termini pubblici vietano scraping e aggregazione/copia senza autorizzazione.
 - CareerBuilder Jobfeed è descritto come informazione per uso interno; nessuna pubblicazione pubblica senza licenza aggiuntiva.
 - Arbeitnow espone API JSON, non RSS; le condizioni generali e API vanno chiarite prima dell'uso pubblico/commerciale.
