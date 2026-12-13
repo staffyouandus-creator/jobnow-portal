@@ -206,3 +206,18 @@ La baseline di produzione resta 5.0.21 + backend 5.0.16 fino alla conferma dell'
 - [ ] Integrare l'asset versionato accanto al nome azienda nei metadati delle card.
 - [ ] Mantenere allineamento/dimensioni coerenti con le altre icone.
 - [ ] Includere la modifica nella prossima release frontend dopo la 5.0.22 (target 5.0.23), con QA e rollback.
+
+## P0.2 — Ripristino backend 5.0.18 (13 dicembre 2026)
+
+- [x] Verificare che runtime.php e aggregate.php scaricati da AlterVista corrispondano alla baseline backend 5.0.17.
+- [x] Correggere la semantica di daily_limit=0: nessun limite giornaliero locale, contatori sempre registrati.
+- [x] Applicare il limite totale locale di 1.000 chiamate a CareerJet, Jooble e Adzuna.
+- [x] Conservare pacing 3 secondi, contatori e gestione delle risposte HTTP dei provider esterni.
+- [x] Correggere pertinenza Jobicy: esclusione dalle ricerche per città fisica; inclusione per ricerche remote, generiche e nazionali Italia.
+- [x] QA locale 43 test deterministici PASS e PHP lint PASS.
+- [x] Preparare patch backend-only, rollback 5.0.17, istruzioni, manifest e SHA-256.
+- [ ] Installare backend 5.0.18 su AlterVista.
+- [ ] Collaudare live CareerJet, Jooble, Adzuna e Jobicy; verificare i contatori senza reset.
+- [ ] Verificare ricerche città, remote e Italia-wide e assenza di regressioni frontend 5.0.22.
+
+La patch non contiene config.php o quota-state.php. La policy 5.0.18 viene applicata dal runtime senza sovrascrivere credenziali o azzerare persistenze. Dettaglio: docs/20-BACKEND-5.0.18-API-RECOVERY.md.
