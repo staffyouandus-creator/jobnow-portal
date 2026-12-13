@@ -1,7 +1,7 @@
 # 08 — Registro problemi aperti
 
 ## JN-001 — Link footer "Cerca lavoro" non cliccabili
-Priorità: alta. Stato: non riprodotto nell'automazione; segnalazione utente aperta.
+Priorità: chiusa. Stato: risolto nella release 5.0.21; l'utente conferma che ora tutte e quattro le directory si aprono correttamente.
 
 Il 13/12/2026 un browser automatizzato ha cliccato correttamente tutti e quattro i link:
 - Ricerche frequenti → /ricerche-frequenti/
@@ -9,12 +9,12 @@ Il 13/12/2026 un browser automatizzato ha cliccato correttamente tutti e quattro
 - Offerte per luogo → /localita/
 - Offerte per azienda → /aziende/
 
-L'utente continua a riferire che non riesce a cliccarli. Non dichiarare il problema risolto. Riprodurre nella sessione e viewport utente, controllare overlay, pseudo-elementi, stacking context, pointer events, dimensioni hitbox, scroll container e touch. Verificare se il click è impedito da estensioni o zoom/browser.
+La causa individuata era un listener delegato in `assets/js/app.js` che intercettava indiscriminatamente i link del footer e chiamava `preventDefault()` quando era disponibile il plugin `scrollTo`. La 5.0.21 introduce una correzione mirata alla navigazione; l'utente conferma che ora funziona. Il test browser indipendente post-installazione non è stato ripetuto.
 
 ## JN-002 — Filtro distanza
-Priorità: alta. Stato: installazione 5.0.18 confermata dall'utente; riferisce che sembra funzionare. Retest indipendente live pendente.
+Priorità: chiusa sul piano funzionale utente. Stato: filtro introdotto nella 5.0.18 e mantenuto nella 5.0.21; l'utente conferma che tutto funziona correttamente.
 
-La 5.0.18 usa un dataset di 7.893 coordinate comunali indicative, risolve l'origine dalla località cercata o dal GPS esplicito e calcola Haversine per 4/8/16/26/40/80 km. Le località non risolvibili o ambigue sono escluse e conteggiate. La distanza è in linea d'aria e non corrisponde alla distanza stradale o all'indirizzo esatto dell'annuncio. Il Job Alert email viene bloccato lato UI se un raggio è attivo, perché il backend non supporta ancora il criterio. QA locale PASS; utente conferma l'installazione e riferisce che il filtro sembra funzionare. Verifica live indipendente ancora da eseguire.
+La 5.0.18 usa un dataset di 7.893 coordinate comunali indicative, risolve l'origine dalla località cercata o dal GPS esplicito e calcola Haversine per 4/8/16/26/40/80 km. Le località non risolvibili o ambigue sono escluse e conteggiate. La distanza è in linea d'aria e non corrisponde alla distanza stradale o all'indirizzo esatto dell'annuncio. Il Job Alert email viene bloccato lato UI se un raggio è attivo, perché il backend non supporta ancora il criterio. QA locale PASS; l'utente conferma il corretto funzionamento in produzione dopo la release 5.0.21. Resta come limite intrinseco la precisione comunale indicativa.
 
 ## JN-003 — Indeed API
 Priorità: alta. Stato: schermata Credentials dell'app mostra Review Status Approved; servizio di ricerca annunci non verificato.
@@ -27,9 +27,9 @@ Priorità: media. Stato: ricerca e valutazione.
 Candidati: feed autorizzati e ATS board-based. Valutare copertura Italia, licenza, costo, quota, qualità e attribution.
 
 ## JN-005 — Caricamento progressivo 20 annunci
-Priorità: media. Stato: implementato localmente nella 5.0.19; installazione e QA live pendenti.
+Priorità: chiusa sul piano funzionale utente. Stato: implementato nella 5.0.19 e incluso nella baseline 5.0.21; installazione e funzionamento confermati dall'utente.
 
-La patch mostra 20 annunci iniziali e usa il pulsante «Carica altri 20 annunci», senza scroll infinito. Prima rivela il buffer già ricevuto, evitando richieste aggiuntive ai provider; soltanto dopo l'esaurimento del buffer richiede la pagina successiva. Deduplicazione e ordinamento globale per data precedono la paginazione visuale. Il conteggio distingue annunci visualizzati e caricati finora. QA locale PASS; installazione live non ancora confermata. Dettaglio: docs/15-PROGRESSIVE-RESULTS-5.0.19.md.
+La patch mostra 20 annunci iniziali e usa il pulsante «Carica altri 20 annunci», senza scroll infinito. Prima rivela il buffer già ricevuto, evitando richieste aggiuntive ai provider; soltanto dopo l'esaurimento del buffer richiede la pagina successiva. Deduplicazione e ordinamento globale per data precedono la paginazione visuale. Il conteggio distingue annunci visualizzati e caricati finora. QA locale PASS; l'utente conferma che ora funziona correttamente su AlterVista. Dettaglio: docs/15-PROGRESSIVE-RESULTS-5.0.19.md.
 
 ## JN-006 — QA live 5.0.16 e 5.0.17
 Priorità: alta. Stato: backend 5.0.16 e frontend 5.0.18 installati secondo l'utente e apparentemente funzionanti. Il precedente QA browser aveva rilevato un errore quota; dopo tale test l'utente riferisce che il sistema sembra funzionare. Retest browser indipendente post-installazione ancora da eseguire.
@@ -112,9 +112,9 @@ Dettagli: `docs/11-RSS-FEEDS-AND-PRESET-PAGES.md`.
 
 
 ## JN-020 — Versione discreta nel footer
-Priorità: bassa. Stato: implementata nella 5.0.17 e installazione confermata dall'utente; retest indipendente della dicitura non eseguito.
+Priorità: chiusa. Stato: implementata e mantenuta nelle release successive; 5.0.21 installata secondo conferma utente.
 
-La 5.0.17 aggiunge Job Now v5.0.17 nella riga inferiore del footer, accanto al copyright, in testo secondario di circa 11 px. La versione è definita una sola volta in JN_VERSION e riutilizzata per cache-busting CSS/JS. Installazione confermata dall'utente; resta soltanto il retest visivo indipendente della dicitura. Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
+La 5.0.17 aggiunge Job Now v5.0.17 nella riga inferiore del footer, accanto al copyright, in testo secondario di circa 11 px. La versione è definita una sola volta in JN_VERSION e riutilizzata per cache-busting CSS/JS. L'utente conferma che ora tutto funziona correttamente. Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
 
 ## JN-021 — Blocco quota pubblico dopo 5.0.16
 Priorità: alta. Stato: evento storico del QA browser del 13/12/2026; non più riportato dall'utente dopo l'installazione della 5.0.17. L'utente riferisce che 5.0.16 e 5.0.17 sembrano funzionare correttamente. Causa radice non isolata e retest indipendente non eseguito.
@@ -125,14 +125,14 @@ Dettaglio: docs/12-QA-LIVE-5.0.16.md.
 
   
 ## JN-022 — Pulizia card, breadcrumb e heading rail
-Priorità: media. Stato: inclusa nella 5.0.17; installazione confermata dall'utente e funzionamento apparentemente corretto. Retest visivo indipendente ancora pendente.
+Priorità: chiusa sul piano funzionale utente. Stato: inclusa nella 5.0.17 e mantenuta nella baseline 5.0.21; l'utente conferma che tutto funziona correttamente.
 
 - Rimuovere i link correlati «Offerte simili per…» e «Altre offerte a…» dalle card e la classe jn5-job-card-links.
 - Conservare l'espansione delle descrizioni lunghe con wrapper jn5-job-description-more.
 - CTA primaria jn5-job-open: «Vai all'offerta di lavoro», mantenendo URL originale e apertura in nuova scheda.
 - Uniformare jn5-saved-rail-heading a jn5-alert-rail-heading.
 - Spostare jn5-location-hierarchy dalla sidebar alla colonna centrale come breadcrumb semantica.
-- QA locale superato. L'utente ha successivamente confermato l'installazione della 5.0.17 e riferisce che il portale sembra funzionare correttamente; retest visivo indipendente post-installazione ancora da eseguire.
+- QA locale superato. L'utente conferma il corretto funzionamento della baseline 5.0.21.
 
 Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
 
@@ -150,3 +150,15 @@ Il filtro a raggio è client-side e non è incluso nel contratto del Job Alert e
 Priorità: media. Stato: limitazione nota del filtro geografico 5.0.18.
 
 La distanza viene calcolata tra coordinate comunali indicative, non coordinate esatte del luogo di lavoro. Annunci localizzati solo a livello comunale possono essere classificati con una stima. Per una precisione maggiore occorre usare coordinate specifiche fornite dai provider o un geocoder autorizzato, con licenze, caching e limiti verificati. Non usare scraping o geocoding massivo non autorizzato.
+
+
+## JN-025 — Iubenda e icone metadati
+Priorità: chiusa. Stato: integrazione aggiornata nella sequenza 5.0.20–5.0.21; l'utente conferma che ora tutto funziona correttamente.
+
+- Privacy Policy e Cookie Policy usano il nuovo identificativo Iubenda `67725681`.
+- Loader `iubenda.js` condiviso e inserito una sola volta.
+- Nuove icone SVG gialle per data di pubblicazione e compenso/RAL, fornite dall'utente.
+- Le icone sono asset versionati distinti per evitare riuso della cache delle vecchie icone.
+
+## Aggiornamento baseline — 13 dicembre 2026
+L'utente conferma che la 5.0.21 è installata e che ora tutto funziona correttamente. I problemi footer, Iubenda e icone metadati sono chiusi sul piano funzionale utente. Non si dichiara un retest browser autonomo post-installazione.
