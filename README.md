@@ -8,7 +8,8 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 
 - **Produzione:** l'utente conferma l'installazione backend della 5.0.16; il collaudo live pubblico del 13/12/2026 è fallito per un errore di quota che blocca tutte le fonti. La baseline frontend 5.0.15 non è ancora confermata installata.
 - **5.0.15:** pacchetto incrementale frontend preparato dalla 5.0.14; installazione live non confermata.
-- **5.0.16:** hotfix backend-only installato secondo conferma dell'utente; il QA live ha rilevato un blocco quota per CareerJet, Jooble e Adzuna. Causa radice da diagnosticare; nessun ulteriore deploy.
+- **5.0.16:** hotfix backend-only installato secondo conferma dell'utente; il QA live ha rilevato un blocco quota per CareerJet, Jooble e Adzuna. Causa radice da diagnosticare.
+- **5.0.17:** patch frontend cumulativa preparata (include le modifiche 5.0.15 e la pulizia UI richiesta); QA locale superato, installazione live non confermata.
 - **Ricerca geografica:** filtro chilometrico reale non completato.
 - **Provider:** CareerJet, Jooble e Adzuna sono le fonti attuali osservate.
 - **Aggregatore:** file privato recuperato e sottoposto a audit. La patch 5.0.16 corregge deduplicazione cross-provider, metriche e messaggio quota; QA locale superato.
@@ -29,6 +30,7 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 - [Audit dell'aggregatore](docs/10-AUDIT-AGGREGATOR.md)
 - [RSS/XML feeds e pagine preset](docs/11-RSS-FEEDS-AND-PRESET-PAGES.md)
 - [Collaudo live 5.0.16](docs/12-QA-LIVE-5.0.16.md)
+- [Release UI 5.0.17](docs/13-UI-RELEASE-5.0.17.md)
 - [Sicurezza e gestione segreti](SECURITY.md)
 
 ## Principi di rilascio
@@ -39,7 +41,7 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 4. Distinguere sempre QA locale, test live e deploy effettivamente eseguito.
 5. Nessun segreto deve essere committato nel repository pubblico.
 6. Non modificare API, provider, quote, pacing, token, database, Cron o worker email per risolvere problemi esclusivamente presentazionali.
-7. Dalla prossima release mostrare nel footer la versione Job Now in modo discreto, alimentata da un'unica fonte/version constant.
+7. La release frontend 5.0.17 introduce la versione discreta nel footer, alimentata da un'unica costante; installazione live ancora pendente.
 
 ## Portale
 
