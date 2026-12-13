@@ -1,7 +1,7 @@
 # 18 — Registro iniziale ATS board verificati
 
 **Aggiornato:** 13 dicembre 2026  
-**Stato:** endpoint pubblici verificati; nessun board ATS ancora attivato in produzione.
+**Stato:** endpoint pubblici verificati; pilot Lever/Sysdig implementato nel candidato 5.0.24, non ancora installato. Greenhouse e SmartRecruiters restano disabilitati.
 
 ## Scopo e distinzione
 
@@ -15,7 +15,7 @@ Questo registro raccoglie soltanto identificativi verificati interrogando endpoi
 |---|---|---|---:|---:|---|
 | Greenhouse | Datadog | `datadog` | 405 | 2 | Endpoint verificato; termini di redistribuzione da verificare |
 | Greenhouse | Airbnb | `airbnb` | 179 | 3 | Endpoint verificato; termini di redistribuzione da verificare |
-| Lever | Sysdig | `sysdig` | 37 | 6 | API pubblica verificata; documentazione Lever consente scraping dei posting pubblicati da terzi |
+| Lever | Sysdig | `sysdig` | 37 | 6 | API pubblica verificata; pilot integrato nel candidato 5.0.24, installazione live pendente |
 | SmartRecruiters | Everience | `EVERIENCE` | 25 | 25 | Solo posting pubblici con `destination=PUBLIC`; termini di redistribuzione da verificare |
 
 I conteggi sono fotografie del momento della verifica, non valori garantiti. I dettagli tecnici e gli ID dei posting campione sono nel file `data/ats-board-registry.json`.
@@ -24,7 +24,7 @@ I conteggi sono fotografie del momento della verifica, non valori garantiti. I d
 
 - Greenhouse Datadog: `https://boards-api.greenhouse.io/v1/boards/datadog/jobs`
 - Greenhouse Airbnb: `https://boards-api.greenhouse.io/v1/boards/airbnb/jobs`
-- Lever Sysdig: `https://api.lever.co/v0/postings/sysdig?mode=json`
+- Lever Sysdig: `https://api.lever.co/v0/postings/sysdig?mode=json&limit=100`
 - SmartRecruiters Everience: `https://api.smartrecruiters.com/v1/companies/EVERIENCE/postings?limit=100&q=Italy&country=it&destination=PUBLIC`
 
 ## Diritti e condizioni
@@ -55,4 +55,8 @@ Fonti ufficiali:
 
 ## Prossimo sviluppo
 
-Il registro iniziale è pronto. Il passo successivo è implementare il fan-out ATS con cache/refresh controllato e health status per board, dopo aver chiuso il gate sui termini di redistribuzione. Il pilot Jobicy è separato e documentato in `docs/19-BACKEND-5.0.17-JOBICY.md`.
+Il pilot Lever/Sysdig è stato implementato nel candidato unificato 5.0.24 con cache/refresh controllato, filtro Italia e isolamento errori; l'installazione e il collaudo live sono pendenti. Il runtime consente soltanto il board Sysdig. Greenhouse e SmartRecruiters non devono essere attivati finché non è completata la verifica dei diritti di redistribuzione. Il pilot Jobicy è documentato in `docs/19-BACKEND-5.0.17-JOBICY.md`.
+
+## Stato del pilot Lever nella 5.0.24
+
+Il probe live del 13/12/2026 ha restituito 37 posting Sysdig, di cui 6 con località esplicita «Flexible - Italy» e 33 con `workplaceType=remote` nel totale globale. La release 5.0.24 conserva soltanto posting eleggibili per l'Italia, il link originale Lever e la cache per board. La documentazione Lever afferma che i posting pubblicati sono pubblici e possono essere raccolti da terze parti; riferimento: [Lever Postings API](https://github.com/lever/postings-api). Il board non è ancora attivo in produzione perché la 5.0.24 non è stata installata.
