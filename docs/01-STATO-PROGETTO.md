@@ -11,7 +11,8 @@ Portale: https://jobnow.altervista.org/
 | 5.0.12 | Installazione confermata | Correzioni layout risultati: form sopra il riepilogo, rimozione sort selector, provider status compatto, toolbar Distanza/Data, preservazione Job Alert e saved jobs. |
 | 5.0.13 | Pacchetto preparato | Ulteriore compattezza, Job Alert spostato nella riga dei filtri, modifica link Iubenda. |
 | 5.0.14 | Ultima versione confermata osservata in produzione | Interventi su toolbar Fonte, stato ricerca, spaziature, navbar e limite giornaliero locale. |
-| 5.0.15 | Pacchetto preparato dalla 5.0.14 | Conteggio accanto ai badge provider e selezione multipla delle fonti. Installazione live non confermata. |
+| 5.0.15 | Pacchetto frontend preparato dalla 5.0.14 | Conteggio accanto ai badge provider e selezione multipla delle fonti. Installazione live non confermata. |
+| 5.0.16 | Hotfix backend-only preparato | Sostituisce soltanto `api/jn-private/aggregate.php`: deduplicazione cross-provider conservativa, metriche raw/valid/invalid/unique/duplicate e messaggio quota corretto. QA locale superato; installazione live non confermata. |
 
 ## Stato funzionale osservato
 
@@ -50,20 +51,19 @@ Sono stati esaminati gli endpoint `api/jn-aggregate-search.php`, `api/jn-search.
 - L'aggregatore usa il registro runtime e interroga soltanto provider in modalità `public`.
 - Le richieste sono preparate prima e inviate in parallelo tramite cURL Multi, con fallback sequenziale se cURL Multi non è disponibile.
 - Gli errori dei singoli provider vengono isolati e riportati in `providers`; il risultato può essere parziale.
-- La deduplicazione effettiva si basa sugli URL normalizzati. Il ramo fingerprint titolo/azienda/località presente nella funzione di chiave non viene raggiunto per gli annunci ammessi nel ciclo, perché gli annunci senza URL valido sono scartati prima.
-- Il contatore `duplicates_removed` può includere anche record scartati per URL/titolo non validi, quindi non misura esclusivamente duplicati.
-- Il messaggio aggregato per `quota_limit` parla di limite giornaliero, mentre il runtime 5.0.14 ha disabilitato il limite giornaliero locale: in quel runtime il blocco può derivare dal limite totale. Il messaggio va corretto.
+- La patch 5.0.16 aggiunge deduplicazione cross-provider conservativa basata su URL primario e fingerprint titolo/azienda/località corroborato da descrizioni coerenti o, in assenza di descrizione, data uguale.
+- La patch distingue `raw_count`, `valid_count`, `invalid_count`, `unique_count` e `duplicates_removed`.
+- Il messaggio aggregato per `quota_limit` non attribuisce più il blocco al solo limite giornaliero.
 - L'indice persistente aziende contiene soltanto nomi osservati negli annunci, non board token o identificativi ATS verificati.
-- Il file originale supera `php -l`; un test con fixture ha verificato risultati parziali, isolamento di un errore HTTP 503 e paginazione. Il test ha anche riprodotto il mancato merge di due annunci equivalenti con URL differenti.
-- Nessuna modifica al codice live o alla configurazione privata è stata eseguita. Il file privato non è stato pubblicato su GitHub.
+- PHP lint e test con il runtime 5.0.14 e transport injection hanno superato le fixture di successo, errore parziale, paginazione, deduplicazione e metriche.
+- Nessuna modifica alle credenziali, alla configurazione privata o al runtime è stata eseguita. Il sorgente privato non è stato pubblicato su GitHub.
 
 ## Problemi aperti prioritari
 
 1. Link footer "Cerca lavoro": l'utente continua a riferire che non sono cliccabili. Un test browser automatizzato ha cliccato con successo tutti e quattro i link, ma il problema utente resta aperto.
 2. Completare il filtro distanza con coordinate affidabili e inclusione dei comuni entro il raggio.
-3. Confermare installazione e collaudo live 5.0.15.
-4. Correggere deduplicazione cross-provider, metriche duplicate e messaggio quota; eseguire regressione sui tre provider esistenti.
-5. Verificare che il limite giornaliero locale sia disattivato nel flusso completo, senza aggirare limiti esterni e senza rimuovere pacing o limiti totali.
-6. Verificare nella scheda Indeed APIs and Services il servizio `job-retrieval-service` o la specifica API di lettura autorizzata.
-7. Integrare Indeed e ATS board-based soltanto dopo aver verificato permessi, termini e copertura.
-8. Implementare caricamento progressivo di 20 annunci per volta.
+3. Confermare installazione e collaudo live 5.0.15 e hotfix backend 5.0.16.
+4. Verificare che il limite giornaliero locale sia disattivato nel flusso completo, senza aggirare limiti esterni e senza rimuovere pacing o limiti totali.
+5. Verificare nella scheda Indeed APIs and Services il servizio `job-retrieval-service` o la specifica API di lettura autorizzata.
+6. Integrare Indeed e ATS board-based soltanto dopo aver verificato permessi, termini e copertura.
+7. Implementare caricamento progressivo di 20 annunci per volta.
