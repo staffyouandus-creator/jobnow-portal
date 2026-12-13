@@ -1,10 +1,8 @@
 # 09 — Blueprint tecnico per l'espansione dei provider
 
 **Aggiornato:** 13 dicembre 2026  
-**Baseline backend di produzione:** 5.0.16, installata secondo conferma utente.  
-**Baseline frontend di produzione:** 5.0.21, installata e funzionante secondo conferma utente.  
-**Frontend 5.0.22:** preparato, installazione pendente.  
-**Backend 5.0.17:** pilot Jobicy preparato, QA locale superato, installazione pendente.
+**Baseline di produzione:** Job Now 5.0.23 full-site, installata e riferita come funzionante dall'utente.  
+**Candidato successivo:** Job Now 5.0.24 full-site con pilot Lever/Sysdig, QA locale superato, installazione pendente.
 
 ## 1. Audit dei sorgenti disponibili
 
@@ -216,3 +214,11 @@ QA locale: 30 test deterministici PASS, regressione CareerJet/Jooble/Adzuna PASS
 ## 11. Stato Remote OK e feed
 
 Il probe diretto del 13/12/2026 ha restituito HTTP 410 da `https://remoteok.com/remote-jobs.rss`; l'API JSON è raggiungibile ma i primi 100 annunci non contenevano località italiane. Non è quindi il pilot prioritario per Job Now Italia. Jobicy JSON, non RSS, è il primo pilot preparato.
+
+## 12. Lever — pilot board Sysdig nella release unica 5.0.24
+
+Il board Sysdig è stato verificato live sull'endpoint `https://api.lever.co/v0/postings/sysdig?mode=json&limit=100`: HTTP 200, 37 posting totali, 6 esplicitamente eleggibili per l'Italia e 33 con workplaceType remote nel totale. La documentazione Lever dichiara che i posting in stato published sono pubblicamente visibili e possono essere raccolti da terze parti; l'URL originale deve restare accessibile. L'API è per singolo site, non un motore full-text globale.
+
+La 5.0.24 integra un adapter server-side con allowlist fissa `sysdig`, limit 100, skip per pagine, validazione dell'host/path `jobs.lever.co/sysdig`, normalizzazione dei campi pubblici e filtro locale per ruolo/località. Soltanto annunci con country IT o località che dichiara Italy/Italia vengono conservati; gli annunci remote di Giappone, USA e altre aree non italiane vengono esclusi. La cache è privata, protetta da guard PHP 404, lock dedicato e TTL 3600 secondi. Guardrail locali Lever: daily_limit=0, total_limit=1000, min_interval=3 secondi. Nessun segreto, DB, Cron o worker email è modificato.
+
+QA 5.0.24: regressione backend 55/55, nuovi test Lever 22/22, controlli frontend 7/7, PHP lint 3/3 e Node syntax PASS. Il provider resta un candidato non installato. Riferimento ufficiale: https://github.com/lever/postings-api.
