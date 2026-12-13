@@ -91,11 +91,11 @@ L'utente conferma l'installazione della patch backend 5.0.16 su AlterVista. Il c
 
 La verifica pubblica iniziale non distingueva la causa tra limite giornaliero, limite totale, contatori persistenti o runtime/configurazione installata. Successivamente l'utente ha riferito che 5.0.16 e 5.0.17 sembrano funzionare correttamente; non è stato ripetuto un test browser indipendente. Vedere docs/12-QA-LIVE-5.0.16.md.
 
-## Requisito footer
+## Footer — implementato nella 5.0.17
 
-Aggiungere nella riga inferiore del footer la dicitura discreta Job Now vX.Y.Z, accanto al copyright, in carattere piccolo e colore secondario, senza nuova riga/colonna. Il valore deve derivare da un'unica fonte/version constant e corrispondere alla release effettivamente installata.
+La dicitura discreta Job Now v5.0.17 è stata inserita nella riga inferiore accanto al copyright, con stile secondario e valore derivato da un'unica costante condivisa con il cache-busting. L'utente riferisce che la release sembra funzionare correttamente.
 
 
 ## Release frontend 5.0.17 — 13 dicembre 2026
 
-La patch 5.0.17 è stata preparata in modo cumulativo dalla baseline frontend 5.0.14, includendo le modifiche multi-select e conteggio provider della 5.0.15. Aggiunge CTA card «Vai all'offerta di lavoro», rimuove i link correlati, armonizza gli heading della rail destra, sposta la breadcrumb località nella colonna centrale e mostra la versione nel footer da un'unica costante. Sono inclusi cinque file frontend, rollback separati per baseline 5.0.14 e 5.0.15, manifest e checksum. QA locale superato; nessun deploy live eseguito. Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
+La patch 5.0.17 è stata preparata in modo cumulativo dalla baseline frontend 5.0.14, includendo le modifiche multi-select e conteggio provider della 5.0.15. Aggiunge CTA card «Vai all'offerta di lavoro», rimuove i link correlati, armonizza gli heading della rail destra, sposta la breadcrumb località nella colonna centrale e mostra la versione nel footer da un'unica costante. Sono inclusi cinque file frontend, rollback separati per baseline 5.0.14 e 5.0.15, manifest e checksum. QA locale superato. Installazione su AlterVista successivamente confermata dall'utente, che riferisce funzionamento apparentemente corretto; retest browser indipendente post-installazione non eseguito. Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
