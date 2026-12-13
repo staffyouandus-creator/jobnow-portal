@@ -89,6 +89,11 @@ Il release kit privato contiene:
 
 Il sorgente backend privato non viene pubblicato nel repository GitHub.
 
+Checksum SHA-256 dei pacchetti distribuiti:
+- Release Kit: `4b27193715f09aa8c466203761ae00fe6461428ce95f08a42916e44d91a655d9`
+- Patch ROOT: `b590d5370e27d477f78bdbc4d8a5d0baabdb07666a9c3714556e39c6b5e1bdce`
+- Rollback 5.0.16: `5195745be2403df405ecf9226143adadb458c6446205df88b1e9038dcda25f40`
+
 ## QA live pendente
 
 Dopo installazione verificare:
