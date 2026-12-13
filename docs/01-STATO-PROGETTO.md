@@ -183,3 +183,18 @@ Preparata la 5.0.18.2 cumulativa dalla baseline 5.0.18: include runtime 5.0.18.1
 55 test deterministici PASS, PHP lint PASS. Nessuna chiamata API reale e nessun deploy 5.0.18.2 eseguiti. QA live pendente installazione su AlterVista.
 
 Nota semantica: l'API Jobicy restituisce già annunci remote; `jobGeo` descrive l'area geografica di eleggibilità (Italia, Europa, Ovunque, EMEA ecc.), non una distinzione remote/in presenza. Non filtrare via le località diverse da Anywhere: tutte le offerte restano remote e vanno mostrate con la loro area originale.
+
+## Decisione vincolante: release unificata per tutto il sito
+
+Su richiesta esplicita dell'utente del 13 dicembre 2026, viene eliminata la distinzione tra release frontend e release backend. Da questo momento Job Now avrà una sola versione pubblica e un solo pacchetto di rilascio per tutto il sito.
+
+- Non consegnare né chiedere installazioni di patch denominate «Backend x.y.z» o «Frontend x.y.z».
+- Le modifiche tecniche già sviluppate per backend 5.0.18, 5.0.18.1 e 5.0.18.2 sono work package interni, non release autonome.
+- La correzione Jobicy/cache 5.0.18.2 confluisce nella prossima release full-site.
+- La prossima versione pubblica pianificata è **Job Now 5.0.23**.
+- 5.0.23 dovrà includere i fix backend Jobicy/quote/cache validati, le modifiche frontend pendenti (inclusa l'icona azienda accodata) e ogni altra correzione approvata pronta al collaudo.
+- Un solo ZIP installabile, un solo manifest SHA-256, un solo QA report integrato, un solo set di istruzioni e un rollback coordinato.
+- Il footer, dashboard e qualsiasi versione visibile all'utente mostreranno solo «Job Now 5.0.23» (o la versione unificata successiva).
+- Non dichiarare 5.0.23 pronta finché il collaudo integrato e la verifica su AlterVista non sono superati.
+
+Il pacchetto tecnico backend 5.0.18.2 già preparato non va installato separatamente: viene assorbito nella build unificata.
