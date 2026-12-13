@@ -6,7 +6,8 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 
 ## Stato sintetico — 13 dicembre 2026 (aggiornato dopo conferma 5.0.21)
 
-- **Produzione:** backend 5.0.16 + frontend 5.0.21 installati su AlterVista; l'utente conferma che ora tutto funziona correttamente. La 5.0.21 è la baseline frontend operativa riferita dall'utente.
+- **Produzione:** backend 5.0.16 + frontend 5.0.21 installati su AlterVista; l'utente conferma che ora tutto funziona correttamente. La 5.0.21 resta la baseline di produzione fino all'installazione della 5.0.22.
+- **Prossima release:** frontend 5.0.22 preparata dalla baseline 5.0.21; installazione pendente. Pulisce placeholder di descrizione non risolti e usa `jn-time.svg` per il metadato della tipologia contrattuale.
 - **5.0.15:** modifiche frontend incluse cumulativamente nella 5.0.17; non richiede installazione separata.
 - **5.0.16:** hotfix backend-only installato; l'utente riferisce che sembra funzionare correttamente. Il blocco quota rilevato in un precedente test resta registrato come evento storico.
 - **5.0.17:** release storica cumulativa, superata dalle successive patch frontend.
@@ -35,6 +36,7 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 - [Filtro geografico e release 5.0.18](docs/14-GEO-DISTANCE-5.0.18.md)
 - [Caricamento progressivo e release 5.0.19](docs/15-PROGRESSIVE-RESULTS-5.0.19.md)
 - [Release frontend 5.0.21: footer, Iubenda e icone metadati](docs/16-RELEASE-5.0.21.md)
+- [Release frontend 5.0.22: pulizia descrizioni e icona contratto](docs/17-RELEASE-5.0.22.md)
 - [Dataset coordinate comunali](data/README.md)
 - [Sicurezza e gestione segreti](SECURITY.md)
 
@@ -64,3 +66,8 @@ La pubblicazione di questa documentazione non concede automaticamente diritti su
 ## Stato operativo successivo — 5.0.21
 
 L'utente ha confermato che dopo l'installazione della 5.0.21 tutto funziona correttamente. La conferma comprende la navigazione delle directory dal footer e le icone aggiornate per data di pubblicazione e compenso/RAL. La 5.0.21 è registrata come baseline frontend in produzione secondo conferma utente; non si dichiara un retest browser indipendente se non eseguito.
+
+
+## Stato operativo successivo — 5.0.22
+
+La patch frontend 5.0.22 è stata preparata e sottoposta a QA locale. Non è installata su AlterVista: la baseline di produzione resta frontend 5.0.21 + backend 5.0.16 fino alla conferma dell'utente. Il pacchetto contiene patch incrementale, rollback 5.0.21, manifest e checksum SHA-256.
