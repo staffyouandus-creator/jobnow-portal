@@ -12,9 +12,9 @@ Il 13/12/2026 un browser automatizzato ha cliccato correttamente tutti e quattro
 L'utente continua a riferire che non riesce a cliccarli. Non dichiarare il problema risolto. Riprodurre nella sessione e viewport utente, controllare overlay, pseudo-elementi, stacking context, pointer events, dimensioni hitbox, scroll container e touch. Verificare se il click è impedito da estensioni o zoom/browser.
 
 ## JN-002 — Filtro distanza
-Priorità: alta. Stato: da implementare correttamente.
+Priorità: alta. Stato: implementato localmente nella 5.0.18; installazione e QA live pendenti.
 
-Il flusso GPS recupera la località tramite reverse geocoding ma perde le coordinate prima della ricerca. Il filtro storico confronta località testuali e non calcola un raggio. Richiesti raggi 4/8/16/26/40/80 km. Servono coordinate di origine e annunci, fonte geografica affidabile e test Haversine.
+La 5.0.18 usa un dataset di 7.893 coordinate comunali indicative, risolve l'origine dalla località cercata o dal GPS esplicito e calcola Haversine per 4/8/16/26/40/80 km. Le località non risolvibili o ambigue sono escluse e conteggiate. La distanza è in linea d'aria e non corrisponde alla distanza stradale o all'indirizzo esatto dell'annuncio. Il Job Alert email viene bloccato lato UI se un raggio è attivo, perché il backend non supporta ancora il criterio. QA locale PASS; attendere installazione e verifica live.
 
 ## JN-003 — Indeed API
 Priorità: alta. Stato: schermata Credentials dell'app mostra Review Status Approved; servizio di ricerca annunci non verificato.
@@ -139,3 +139,14 @@ Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
 
 ## Aggiornamento 13/12/2026
 L'utente riferisce che backend 5.0.16 e frontend 5.0.17 sono installate e sembrano funzionare correttamente. Il precedente errore quota resta storico e non viene dichiarato risolto da un test indipendente; non è stata individuata la causa radice.
+
+
+## JN-023 — Job Alert e filtro a raggio
+Priorità: media. Stato: limitazione esplicita nella 5.0.18.
+
+Il filtro a raggio è client-side e non è incluso nel contratto del Job Alert email. La UI impedisce l'invio dell'alert quando è attivo un raggio, spiegando che il backend non applica quel criterio. Per supportare alert a raggio servirà un'evoluzione separata del contratto backend e dei worker, con consenso esplicito e test end-to-end.
+
+## JN-024 — Precisione delle coordinate annunci
+Priorità: media. Stato: limitazione nota del filtro geografico 5.0.18.
+
+La distanza viene calcolata tra coordinate comunali indicative, non coordinate esatte del luogo di lavoro. Annunci localizzati solo a livello comunale possono essere classificati con una stima. Per una precisione maggiore occorre usare coordinate specifiche fornite dai provider o un geocoder autorizzato, con licenze, caching e limiti verificati. Non usare scraping o geocoding massivo non autorizzato.
