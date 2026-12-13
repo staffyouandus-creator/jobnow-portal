@@ -127,13 +127,13 @@ Il dataset è servito da jsDelivr tramite commit immutabile del repository pubbl
 Fonte e licenza: `data/README.md`.
 
 
-## Jobicy JSON adapter — backend 5.0.17 (preparato, non installato)
+## Jobicy JSON adapter — introdotto nel backend 5.0.17, attivo nella baseline 5.0.23
 
 Il backend 5.0.17 aggiunge Jobicy al registro provider tramite l'API JSON pubblica con filtro `geo=italy` e filtro `tag` per keyword. La fonte è remota: la località normalizzata viene resa come «Da remoto · Italia/Europa/Ovunque/…», senza inventare coordinate fisiche. Il normalizer converte tipologie contrattuali comuni, salario e data, mantiene il link originale Jobicy, respinge URL non HTTPS/non appartenenti a Jobicy e scarta record scaduti.
 
 Per ridurre le chiamate, il backend salva risultati normalizzati in `api/jn-private/jobicy-cache.php`, cache per keyword con TTL di un'ora, lock e scrittura atomica. Il file è protetto da guard PHP 404; `.jobicy-cache.lock` è un lock file vuoto. Il file cache viene creato al primo risultato valido. La cache è una persistenza file privata, non un DB e non richiede Cron. La scrittura può essere verificata solo dopo l'installazione su AlterVista; se non è disponibile, la ricerca live può comunque restituire risultati, ma il riuso cache non sarà garantito.
 
-Jobicy restituisce al massimo 100 record nella prima richiesta; il frontend continua a mostrarli 20 per volta. Il cursore opaco `nextCursor` non è ancora attraversato. La patch non modifica il contratto degli endpoint pubblici e non cambia i limiti/pacing dei provider esistenti. QA locale: 30 test PASS; QA live pendente.
+Jobicy restituisce al massimo 100 record nella prima richiesta; il frontend continua a mostrarli 20 per volta. Il cursore opaco `nextCursor` non è ancora attraversato. La patch non modifica il contratto degli endpoint pubblici e non cambia i limiti/pacing dei provider esistenti. QA locale iniziale: 30 test PASS. La 5.0.23 è installata e l'utente conferma la ricerca remota funzionante con 100 annunci Jobicy. Cursor pagination oltre 100 record ancora pendente.
 
 Dettagli: `docs/19-BACKEND-5.0.17-JOBICY.md`.
 
