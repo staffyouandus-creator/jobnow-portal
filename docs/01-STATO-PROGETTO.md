@@ -18,12 +18,12 @@ Portale: https://jobnow.altervista.org/
 | 5.0.19 | Inclusa cumulativamente nelle release successive | Caricamento progressivo manuale di 20 annunci per clic, buffer client-side, deduplicazione e ordinamento globale. L'utente conferma il funzionamento nella baseline 5.0.21. |
 | 5.0.20 | Release cumulativa intermedia | Correzioni footer, collegamenti Iubenda con nuovo identificativo 67725681 e loader condiviso singolo; assorbita nella baseline successiva. |
 | 5.0.21 | Installata e funzionante secondo conferma utente | Correzione del blocco click sui link footer, navigazione directory, nuove icone SVG gialle per data di pubblicazione e compenso/RAL, versione footer aggiornata e mantenimento del caricamento progressivo. QA locale PASS; conferma funzionale live dell'utente. |
-| 5.0.22 frontend | Preparata; installazione pendente | Pulizia placeholder descrizioni; icona `jn-time.svg` per tipologia contrattuale; rimozione della dicitura «Aggiornato:»; icone data e RAL preservate. QA locale PASS.
-| 5.0.17 backend | Preparata; installazione pendente | Nuovo provider Jobicy per annunci da remoto eleggibili in Italia; cache 1h, pacing 1 req/sec, normalizzazione e attribuzione. 30 test locali PASS.
+| 5.0.22 frontend | Installata e osservata in produzione | Baseline frontend corrente; pulizia placeholder descrizioni, icona jn-time.svg per contratto, rimozione «Aggiornato:», icone data e RAL preservate.
+| 5.0.17 backend | Installata secondo conferma utente; sorgenti live forniti e confrontati | Jobicy attivo; una ricerca «Field account» aveva restituito 19 annunci. Il preset generico «Lavoro remoto» evidenzia un bug del tag full-text, corretto nel candidato 5.0.23.
 
 ## Stato funzionale osservato
 
-**Aggiornamento 13/12/2026:** l'utente conferma che backend 5.0.16 e frontend 5.0.21 sono installati su AlterVista e comunica che ora tutto funziona correttamente. La conferma utente è distinta da un nuovo retest browser indipendente, che non viene dichiarato eseguito.
+**Aggiornamento 13/12/2026:** l'utente conferma backend 5.0.17 e frontend 5.0.22 installati. Il footer e i metadati pubblici mostrano 5.0.22. L'ultimo screenshot della ricerca «Lavoro remoto» mostra 20 annunci da CareerJet, Jooble e Adzuna e zero da Jobicy; la causa è stata riprodotta direttamente sull'API.
 
 - Nell'ultimo screenshot fornito si vedono 60 annunci visualizzati e 60 caricati, con 20 annunci per ciascuna fonte CareerJet, Jooble e Adzuna.
 - Il layout mostra sidebar filtri, colonna centrale risultati e sidebar destra per annunci salvati e avvisi email.
@@ -36,7 +36,7 @@ Portale: https://jobnow.altervista.org/
 
 ## Provider
 
-Provider attualmente in produzione: CareerJet, Jooble, Adzuna. Jobicy è implementato nella patch backend 5.0.17 preparata, ma non ancora installata.
+Provider attualmente presenti in produzione: CareerJet, Jooble, Adzuna e Jobicy. Jobicy funziona per keyword reali, ma il preset generico remoto inviava impropriamente «Lavoro remoto» come tag full-text; fix incluso nel candidato unificato 5.0.23.
 
 ### Indeed
 
@@ -90,7 +90,7 @@ Sono stati esaminati gli endpoint `api/jn-aggregate-search.php`, `api/jn-search.
 - CareerBuilder: Jobfeed è indicato per uso interno; serve licenza per pubblicazione pubblica.
 - Arbeitnow: API JSON, non RSS; chiarire le condizioni di uso pubblico/commerciale.
 
-Nessun feed Jobicy è ancora attivo in produzione: il backend 5.0.17 è preparato ma non installato. La prova Remote OK RSS ha restituito HTTP 410 e il JSON non ha mostrato annunci con località Italia nei primi 100 record. Nessuna nuova pagina preset è stata pubblicata.
+Jobicy è attivo in produzione tramite il backend 5.0.17. La ricerca remota generica mostrava zero risultati perché il termine sintetico veniva passato al filtro tag; il test API diretto ha restituito 100 annunci senza tag e zero con tag=lavoro remoto. Il fix è integrato nella candidata 5.0.23.
 
 
 ## Collaudo live 5.0.16 — 13 dicembre 2026
@@ -212,3 +212,11 @@ I file backend caricati dall'utente corrispondono al contenuto applicativo Backe
 QA locale della patch 5.0.18.2 rieseguito: 55/55 PASS; PHP lint runtime, aggregate e QA harness PASS. Nessun deploy 5.0.23 eseguito.
 
 Per completare la release unica 5.0.23 serve il release kit frontend 5.0.22 effettivamente installato (o un backup ROOT aggiornato), così da aggiornare versione/footer e integrare l'icona azienda sui sorgenti reali senza ricostruire il frontend da HTML pubblico.
+
+## Stato release unificata 5.0.23 — 13 dicembre 2026
+
+Il kit frontend 5.0.22 fornito dall'utente è stato verificato e usato come baseline. I sorgenti backend forniti dall'utente corrispondono al codice 5.0.17 dopo la sola rimozione delle righe vuote aggiuntive; il rollback conserva i byte originali.
+
+La release unificata 5.0.23 è stata costruita con sei file di produzione: index.php, JS aggregatore, CSS, runtime.php, aggregate.php e nuova icona azienda SVG. Il pacchetto include rollback coordinato a frontend 5.0.22 + backend 5.0.17, manifest e checksum.
+
+QA locale: 55/55 test backend PASS, test frontend PASS, PHP lint 3/3 PASS, Node syntax PASS, ZIP patch/rollback e SHA-256 PASS. Nessun deploy remoto eseguito; QA live su AlterVista ancora pendente. Dettaglio: docs/25-RELEASE-5.0.23.md.
