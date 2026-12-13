@@ -1,6 +1,6 @@
 # 06 — Roadmap
 
-Aggiornata al 13 dicembre 2026 dopo la preparazione e il QA locale della release unificata 5.0.23. Gli stati indicano ciò che è verificato; le percentuali qualitative non vengono usate come misura di completamento.
+Aggiornata al 13 dicembre 2026 dopo la conferma utente della 5.0.23 e la preparazione/QA locale del candidato unificato 5.0.24. Gli stati indicano ciò che è verificato; le percentuali qualitative non vengono usate come misura di completamento.
 
 ## P0 — Stabilità e consolidamento
 - [x] Aggregazione di CareerJet, Jooble e Adzuna (funzionamento osservato).
@@ -54,9 +54,9 @@ Aggiornata al 13 dicembre 2026 dopo la preparazione e il QA locale della release
 - [ ] Implementare adapter Indeed con OAuth server-side, token cache e GraphQL, inizialmente disabilitato e solo dopo conferma del permesso.
 - [ ] Aggiungere fixture e test di normalizzazione/errore/paginazione per Indeed.
 - [x] Costruire il registro iniziale di board ATS con endpoint pubblici verificati: Datadog/Airbnb (Greenhouse), Sysdig (Lever), Everience (SmartRecruiters). Nessun board ancora attivato in produzione; diritti di redistribuzione da verificare per provider.
-- [ ] Implementare Greenhouse Job Board API per board token aziendali verificati.
-- [ ] Implementare Lever Postings API per site aziendali verificati.
-- [ ] Implementare SmartRecruiters Posting API per company identifier verificati, solo annunci pubblici.
+- [ ] Implementare Greenhouse Job Board API per board token aziendali verificati, dopo conferma diritti di redistribuzione.
+- [x] Implementare il pilot Lever Postings API per il solo board Sysdig, con allowlist, filtro Italy-only, cache e link originale nel candidato 5.0.24; [ ] installazione e QA live.
+- [ ] Implementare SmartRecruiters Posting API per company identifier verificati, solo annunci pubblici e dopo conferma diritti di redistribuzione.
 - [x] Verificare Remote OK: RSS endpoint 410 e JSON attivo ma 0 località italiane nei primi 100 record; non promosso a pilot.
 - [x] Verificare Jobicy API pubblica e preparare il pilot backend 5.0.17 con attribuzione, cache 1h e pacing 1 req/sec; installazione confermata dall'utente.
 - [ ] Valutare Arbeitnow e altri feed soltanto dopo conferma scritta di riutilizzo pubblico/commerciale.
@@ -75,14 +75,14 @@ Aggiornata al 13 dicembre 2026 dopo la preparazione e il QA locale della release
 - [ ] Eventuale area personale e sincronizzazione annunci salvati, previa decisione prodotto.
 
 ## Ordine di esecuzione consigliato
-1. Installare e collaudare la release unificata 5.0.23 su AlterVista, dopo backup ROOT e file privati.
-2. Verificare Jobicy per ricerca remota generica e keyword reali, senza tag sintetico.
-3. Verificare icona azienda, metadati, footer 5.0.23, directory, saved jobs e caricamento progressivo.
-4. Sbloccare l'accesso Indeed Partner Console tramite company lead e verificare `job-retrieval-service`.
-5. Implementare fan-out ATS per Greenhouse, Lever e SmartRecruiters dopo revisione termini/diritti e cache.
-6. Completare paginazione cursor Jobicy e valutare una landing preset «Lavoro da remoto».
-7. Misurare qualità, copertura, duplicati, freschezza e latenza; QA responsive e resilienza.
-8. QA complessivo e rilascio stabile.
+1. [x] Installare e collaudare la release unificata 5.0.23: l'utente conferma che sembra funzionare.
+2. [x] Correggere e verificare Jobicy nella ricerca remota: screenshot live con 100 annunci Jobicy.
+3. [ ] Completare QA live di icona azienda, metadati, footer 5.0.23, directory, saved jobs e responsive.
+4. [x] Preparare il pilot Lever/Sysdig nel candidato unificato 5.0.24; [ ] installazione e QA live su AlterVista.
+5. [ ] Sbloccare Indeed Partner Console tramite company lead e verificare `job-retrieval-service`.
+6. [ ] Espandere ATS solo dopo revisione diritti: Greenhouse/SmartRecruiters ancora sospesi; valutare altri board Lever verificati.
+7. [ ] Implementare cursor pagination Jobicy oltre i primi 100 annunci e valutare landing preset editoriale «Lavoro da remoto».
+8. [ ] Misurare qualità, copertura, duplicati, freschezza e latenza; completare QA responsive e resilienza.
 
 
 ## P3.1 — Feed RSS/XML e pagine preset
@@ -92,7 +92,7 @@ Aggiornata al 13 dicembre 2026 dopo la preparazione e il QA locale della release
 - [ ] Ottenere da Monster/CareerBuilder un accordo per feed outbound e pubblicazione pubblica, se disponibile.
 - [ ] Chiarire i diritti API di Arbeitnow.
 - [ ] Implementare Feed Adapter Registry e parser RSS/Atom/XML server-side per le fonti che autorizzano l'uso; il pilot Jobicy è JSON API e usa l'adapter aggregatore esistente.
-- [x] Preparare pilot Jobicy JSON API con attribution e link originale (backend 5.0.17, installazione pendente).
+- [x] Pilot Jobicy JSON API con attribution e link originale installato nella baseline 5.0.23; ricerca remota confermata funzionante dall'utente.
 - [ ] Implementare preset registry e prima landing page "Lavoro da remoto".
 - [ ] Aggiungere preset stage, full-time, categorie e località dopo QA qualità/SEO.
 
@@ -301,3 +301,26 @@ Il pacchetto 5.0.23 è preparato ma non installato. Dettaglio: docs/25-RELEASE-5
 - [x] Una scheda Jobicy mostra una località remota «Europa».
 - [ ] Verificare dal footer/metadati la versione esatta attualmente pubblicata.
 - [ ] Completare test live di ricerche città, keyword reali, contratto/metadati, icona azienda, footer e directory.
+
+## Aggiornamento roadmap — baseline 5.0.23 e candidato 5.0.24 (13 dicembre 2026)
+
+### Completato
+- [x] L'utente conferma che Job Now 5.0.23 sembra funzionare correttamente.
+- [x] Ricerca «Lavoro remoto»: screenshot live con CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100; 160 caricati, 20 visualizzati.
+- [x] Fix Jobicy remoto e cache v2 inclusi nella baseline 5.0.23.
+- [x] Verificato live il board Lever Sysdig: HTTP 200, 37 posting, 6 Italy-eligible, 33 remote nel totale globale.
+- [x] Implementato adapter Lever/Sysdig nel candidato 5.0.24 con board allowlist, filtro Italia, link originale, cache 1h e pacing/limite locale.
+- [x] QA locale 5.0.24: 55 test regressione backend + 22 test Lever + 7 test frontend PASS; PHP lint 3/3 e Node syntax PASS.
+
+### Prossimi passi
+1. [ ] Installare il solo kit unificato 5.0.24 dopo backup completo e verificare footer/versione 5.0.24.
+2. [ ] Collaudare Lever in ricerca remota, keyword reali e località italiane; confermare esclusione di posting remote per paesi non italiani.
+3. [ ] Verificare che un errore Lever non interrompa gli altri provider e che i contatori/cache siano coerenti.
+4. [ ] Completare QA live delle card, icone, metadati, footer, directory, saved jobs e responsive.
+5. [ ] Sbloccare Indeed tramite company lead e confermare il servizio di lettura annunci prima di sviluppare/attivare l'adapter.
+6. [ ] Completare revisione diritti Greenhouse e SmartRecruiters; non attivarli prima della conferma.
+7. [ ] Implementare cursor pagination Jobicy oltre i primi 100 record.
+8. [ ] Espandere il registro Lever con ulteriori board solo dopo verifica da career page ufficiale e probe Italia.
+9. [ ] Progettare landing editoriale SEO «Lavoro da remoto» con canonical/noindex e soglie qualità.
+
+La release 5.0.24 è preparata ma non installata. Dettagli: docs/26-RELEASE-5.0.24-LEVER-PILOT.md.
