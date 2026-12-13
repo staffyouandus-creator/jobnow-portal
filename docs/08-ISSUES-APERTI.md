@@ -19,12 +19,12 @@ Il flusso GPS recupera la località tramite reverse geocoding ma perde le coordi
 ## JN-003 — Indeed API
 Priorità: alta. Stato: API dichiarate approvate dall'utente; documentazione tecnica non ancora acquisita.
 
-Raccogliere documentazione, scope, auth, quote, policy, schema e sandbox. Implementare adapter indipendente e non pubblicare segreti.
+La guida ufficiale Indeed documenta OAuth client credentials e GraphQL `jobSearch`, ma mostra un errore quando il client non ha accesso al servizio `job-retrieval-service`. Confermare questo permesso per l'app Job Now, acquisire schema e condizioni autorizzate. Non inviare client secret o token in chat/GitHub.
 
 ## JN-004 — Altre fonti
 Priorità: media. Stato: ricerca e valutazione.
 
-Candidati da valutare con API/feed autorizzati, copertura Italia, licenza, costo, quota, qualità e attribution. Nessuno è ancora approvato per implementazione.
+Candidati: feed autorizzati e ATS board-based. Valutare copertura Italia, licenza, costo, quota, qualità e attribution.
 
 ## JN-005 — Caricamento progressivo 20 annunci
 Priorità: media. Stato: da sviluppare.
@@ -39,7 +39,7 @@ Verificare versione CSS/JS e markup live, quindi testare conteggio provider e mu
 ## JN-007 — Quote locali e runtime aggregatore
 Priorità: alta. Stato: audit end-to-end incompleto.
 
-Verificare jn_reserve() e ogni eventuale secondo controllo nell'orchestratore. Daily limit locale disattivabile; pacing e quote esterne intatti; limiti totali mantenuti secondo configurazione.
+Il runtime contenuto nella patch 5.0.14 disattiva il limite giornaliero locale e conserva il limite totale e il pacing. Il runtime standalone caricato separatamente è più vecchio e ha logica diversa: non usarlo come base. Completare verifica con l'orchestratore.
 
 ## JN-008 — Job Alert e notifiche
 Priorità: media. Stato: UI presente, QA end-to-end incompleto.
@@ -65,3 +65,23 @@ Non pianificare integrazione come fonte italiana. L'API documentata per InfoJobs
 Priorità: bassa. Stato: non disponibile per nuova integrazione API sulla base delle informazioni attuali.
 
 Non usare endpoint legacy o scraping. Rivalutare solo con feed/licenza autorizzata e conferma contrattuale.
+
+## JN-013 — Sorgente orchestratore aggregato mancante
+Priorità: bloccante. Stato: file non presente nei sorgenti disponibili.
+
+`api/jn-aggregate-search.php` richiede `api/jn-private/aggregate.php` e invoca `jn_aggregate_search()`. Senza il file originale non si possono collegare in sicurezza nuovi provider né verificare fan-out, errori parziali, deduplicazione, paginazione e schema JSON. Richiedere il file originale, senza `config.php`.
+
+## JN-014 — Baseline runtime
+Priorità: alta. Stato: baseline 5.0.14.
+
+Usare il runtime incluso nella patch 5.0.14. Il file standalone caricato separatamente è più vecchio e riattiverebbe il blocco quando `daily_limit=0`. La configurazione privata deve restare intatta.
+
+## JN-015 — Registro aziende ATS
+Priorità: alta per copertura ATS. Stato: da costruire.
+
+Greenhouse e Lever richiedono il board token/site di ciascuna azienda; SmartRecruiters richiede companyIdentifier. Non è documentata una directory universale di aziende per questi endpoint. Creare un catalogo verificato di career page e identificativi, evitando tenant inventati e annunci interni.
+
+## JN-016 — Indeed job retrieval permission
+Priorità: bloccante per attivazione Indeed. Stato: da confermare.
+
+La documentazione ufficiale mostra che `jobSearch` può restituire un errore se l'app non dispone di `job-retrieval-service`. Acquisire screenshot/documentazione non sensibile della Partner Console che mostri i servizi autorizzati. Non condividere client secret, token o codici.
