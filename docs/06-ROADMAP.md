@@ -291,6 +291,13 @@ I work package backend 5.0.18.x non vanno installati separatamente.
 - [x] Integrata l'icona azienda SVG accanto al nome e aggiornato JN_VERSION/footer a 5.0.23.
 - [x] Creati un solo PATCH-ROOT full-site (6 file) e un solo rollback a 5.0.22 + 5.0.17 (5 file).
 - [x] QA locale: backend 55/55, frontend PASS, PHP lint 3/3, Node syntax PASS, checksum/ZIP PASS.
-- [ ] Installazione e collaudo live su AlterVista.
+- [x] Collaudo live parziale Jobicy remoto: screenshot utente 100 annunci Jobicy, totale 160 caricati; [ ] verificare footer/versione 5.0.23 e completare regressione live.
 
 Il pacchetto 5.0.23 è preparato ma non installato. Dettaglio: docs/25-RELEASE-5.0.23.md.
+
+### QA live parziale — 13 dicembre 2026, ore 15:22
+
+- [x] La pagina pubblica «Lavoro remoto» mostra 100 annunci Jobicy (CareerJet 20, Jooble 20, Adzuna 20; totale 160 caricati).
+- [x] Una scheda Jobicy mostra una località remota «Europa».
+- [ ] Verificare dal footer/metadati la versione esatta attualmente pubblicata.
+- [ ] Completare test live di ricerche città, keyword reali, contratto/metadati, icona azienda, footer e directory.
