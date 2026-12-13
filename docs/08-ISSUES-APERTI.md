@@ -31,15 +31,15 @@ Priorità: media. Stato: da sviluppare.
 
 Pulsante "Carica altri 20 annunci", conteggio caricati/visualizzati, deduplicazione e ordinamento globale. Evitare nuove richieste ai provider a ogni click.
 
-## JN-006 — QA live 5.0.15 e 5.0.16
-Priorità: alta. Stato: 5.0.16 installata secondo l'utente; QA live fallito per errore quota su tutte le fonti. Installazione frontend 5.0.15 ancora non confermata.
+## JN-006 — QA live 5.0.16 e 5.0.17
+Priorità: alta. Stato: entrambe le versioni installate secondo l'utente e apparentemente funzionanti. Il precedente QA browser aveva rilevato un errore quota; dopo tale test l'utente riferisce che il sistema sembra funzionare. Retest browser indipendente post-installazione ancora da eseguire.
 
-Verificare versione CSS/JS e markup live per 5.0.15; diagnosticare il blocco quota 5.0.16 e ripetere il test di risultati, fonti, deduplicazione e messaggi quota.
+Verificare risultati, fonti, deduplicazione, messaggi quota e nuove modifiche UI. La 5.0.15 è inclusa cumulativamente nella 5.0.17.
 
 ## JN-007 — Quote locali e runtime aggregatore
 Priorità: alta. Stato: verifica end-to-end ancora da completare.
 
-La baseline documentata 5.0.14 disattiva il limite giornaliero locale e conserva il limite totale e il pacing. La patch 5.0.16 è stata installata secondo l'utente. Il test live del 13/12/2026 restituisce un errore di quota per tutte le fonti. Distinguere limite giornaliero, totale, contatori persistenti e versione runtime effettivamente installata prima di intervenire. Il runtime standalone caricato separatamente è più vecchio e ha logica diversa: non usarlo come base.
+La baseline documentata 5.0.14 disattiva il limite giornaliero locale e conserva il limite totale e il pacing. La 5.0.16 è installata; l'utente riferisce che sembra funzionare correttamente. Un precedente test browser aveva restituito errore quota su tutte le fonti, ma non è stato riferito nuovamente dopo l'installazione della 5.0.17. Causa radice non isolata: se il problema ricompare, distinguere limite giornaliero, totale, contatori persistenti e runtime effettivo prima di intervenire. Il runtime standalone caricato separatamente è più vecchio e ha logica diversa: non usarlo come base.
 
 ## JN-008 — Job Alert e notifiche
 Priorità: media. Stato: UI presente, QA end-to-end incompleto.
@@ -117,15 +117,15 @@ Priorità: bassa. Stato: implementata nel pacchetto frontend 5.0.17; installazio
 La 5.0.17 aggiunge Job Now v5.0.17 nella riga inferiore del footer, accanto al copyright, in testo secondario di circa 11 px. La versione è definita una sola volta in JN_VERSION e riutilizzata per cache-busting CSS/JS. Verificare la dicitura dopo l'installazione. Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
 
 ## JN-021 — Blocco quota pubblico dopo 5.0.16
-Priorità: bloccante. Stato: riprodotto nel QA browser pubblico del 13/12/2026.
+Priorità: alta. Stato: evento storico del QA browser del 13/12/2026; non più riportato dall'utente dopo l'installazione della 5.0.17. L'utente riferisce che 5.0.16 e 5.0.17 sembrano funzionare correttamente. Causa radice non isolata e retest indipendente non eseguito.
 
-La pagina risultati Milano mostra il messaggio di limite richieste per tutte le fonti pubbliche; CareerJet, Jooble e Adzuna risultano non disponibili e non vengono restituiti annunci. Il test pubblico non identifica da solo se siano saturi daily_limit, total_limit o contatori persistenti, né esclude una differenza tra runtime/config installati e baseline attesa. Richiedere e confrontare copie live di runtime.php, aggregate.php, config.php con soli segreti oscurati e quota-state.php con i soli contatori. Non azzerare contatori né disattivare limiti totali o pacing alla cieca.
+Il test storico mostrava CareerJet, Jooble e Adzuna non disponibili e nessun annuncio. Se il problema ricompare, confrontare runtime.php, aggregate.php, config.php (segreti oscurati) e quota-state.php (soli contatori). Non azzerare contatori né disattivare limiti totali o pacing alla cieca.
 
 Dettaglio: docs/12-QA-LIVE-5.0.16.md.
 
   
 ## JN-022 — Pulizia card, breadcrumb e heading rail
-Priorità: media. Stato: implementata nel pacchetto frontend 5.0.17; installazione e QA live pendenti.
+Priorità: media. Stato: inclusa nella 5.0.17; installazione confermata dall'utente e funzionamento apparentemente corretto. Retest visivo indipendente ancora pendente.
 
 - Rimuovere i link correlati «Offerte simili per…» e «Altre offerte a…» dalle card e la classe jn5-job-card-links.
 - Conservare l'espansione delle descrizioni lunghe con wrapper jn5-job-description-more.
@@ -135,3 +135,7 @@ Priorità: media. Stato: implementata nel pacchetto frontend 5.0.17; installazio
 - QA locale superato. QA live delle card non eseguibile mentre la ricerca è bloccata dalla quota per tutte le fonti.
 
 Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
+
+
+## Aggiornamento 13/12/2026
+L'utente riferisce che backend 5.0.16 e frontend 5.0.17 sono installate e sembrano funzionare correttamente. Il precedente errore quota resta storico e non viene dichiarato risolto da un test indipendente; non è stata individuata la causa radice.
