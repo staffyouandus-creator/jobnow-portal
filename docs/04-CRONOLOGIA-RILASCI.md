@@ -64,7 +64,7 @@ L'utente ha confermato che dopo l'installazione della 5.0.21 tutto funziona corr
 
 Baseline: frontend 5.0.21; backend 5.0.16 invariato.
 
-La patch sostituisce tre file frontend: `index.php`, `assets/js/jn-aggregate-search.js`, `assets/css/jn-home-v5.css`. Rimuove i placeholder di template non risolti dalle descrizioni in ingresso e al rendering, non mostra il paragrafo quando resta soltanto un token, e usa l'asset già presente `assets/img/ico/jn-time.svg` per il metadato `job.contract`. Le icone gialle di data e RAL restano separate e invariate. QA locale PASS; installazione e QA live pendenti. Pacchetto completo con rollback 5.0.21, manifest e checksum SHA-256. Dettaglio: `docs/17-RELEASE-5.0.22.md`.
+La patch sostituisce tre file frontend: `index.php`, `assets/js/jn-aggregate-search.js`, `assets/css/jn-home-v5.css`. Rimuove i placeholder di template non risolti dalle descrizioni in ingresso e al rendering, non mostra il paragrafo quando resta soltanto un token, e usa l'asset già presente `assets/img/ico/jn-time.svg` per il metadato `job.contract`, rimuove il prefisso «Aggiornato:» dalla data e conserva le icone gialle di data e RAL. QA locale PASS; installazione e QA live pendenti. Pacchetto completo con rollback 5.0.21, manifest e checksum SHA-256. Dettaglio: `docs/17-RELEASE-5.0.22.md`.
 
 
 ## Nota backend 5.0.17 — pilot Jobicy
