@@ -13,7 +13,7 @@ L'ultimo screenshot fornito mostrava 20 annunci per fonte, 60 complessivi. È un
 
 È stato ricevuto uno screenshot della pagina credenziali dell'app `JobNow Publisher`. Client ID e Client URI sono oscurati; la schermata mostra `Review Status: Approved` e `The application has been approved.`.
 
-Questo è un avanzamento concreto: la schermata dell'app/credenziali risulta approvata. Tuttavia, non mostra il contenuto della scheda `APIs and Services`, né il provisioning del servizio specifico necessario per leggere annunci. Non possiamo dedurre il permesso dal nome scelto per l'app (`JobNow Publisher`) o dal solo stato Approved mostrato nella schermata Credentials.
+Questo prova che la schermata Credentials mostra un'app approvata, ma non dimostra l'accesso ai servizi di ricerca annunci. Un successivo screenshot della home `console.indeed.com/integrations/home` mostra il messaggio **«Console is only available for approved partners»** e specifica che, se l'azienda è già approvata, il company lead deve accedere e richiedere l'aggiunta dell'utente come nuovo utente. L'account usato dall'utente non dispone quindi, al momento, dell'accesso alla Partner Console e non può aprire la scheda APIs and Services.
 
 ### Distinzione fondamentale tra API Indeed
 
@@ -21,14 +21,15 @@ Questo è un avanzamento concreto: la schermata dell'app/credenziali risulta app
 2. **Job Sync API:** la documentazione ufficiale la descrive come API GraphQL per creare, aggiornare, scadere e verificare annunci pubblicati su Indeed. È un flusso di pubblicazione in uscita e non equivale a un'API per scaricare il catalogo pubblico di annunci.
 3. **Credentials / Review Status:** il Partner Console documenta separatamente le credenziali dell'app e la scheda `APIs and Services`, che elenca i servizi provisionati e lo stato di ciascuno.
 
-### Prossima verifica richiesta
+### Gate di accesso aggiornato
 
-Aprire Partner Console e selezionare:
-- Dashboard → Apps → `JobNow Publisher`;
-- scheda **APIs and Services** (non Credentials);
-- mostrare l'elenco dei servizi e i relativi stati.
+1. Il company lead dell'azienda deve accedere alla Partner Console con un account abilitato.
+2. Il company lead deve richiedere l'aggiunta dell'utente Job Now come nuovo utente della società approvata, come indicato dalla schermata Indeed.
+3. Solo dopo l'abilitazione aprire Dashboard → Apps → `JobNow Publisher` → **APIs and Services**.
+4. Verificare il servizio `job-retrieval-service` o una specifica API di ricerca/lettura annunci equivalente e il relativo stato.
+5. Se il servizio non è provisionato, chiedere a Indeed Partner Support una conferma scritta dei permessi per recuperare annunci pubblici e aggregarli in un job board terzo.
 
-Condividere uno screenshot con Client ID, Client Secret, token, account ID e qualsiasi dato personale oscurato. È sufficiente vedere il nome del servizio e il suo stato. Se non compare `job-retrieval-service` o una specifica API di ricerca/lettura annunci, chiedere al referente Indeed di confermare per iscritto se l'app è autorizzata a recuperare annunci pubblici da usare in un portale aggregatore terzo.
+Non inviare Client ID, Client Secret, token, account ID o dati riservati in chat/GitHub. Lo screenshot successivo deve mostrare soltanto il nome del servizio e lo stato.
 
 ### Documentazione ufficiale esaminata
 - [Indeed Partner Console — API e servizi](https://docs.indeed.com/getstarted/partner-console): la scheda APIs and Services elenca i servizi dell'app e i relativi stati; Credentials è una scheda distinta.
@@ -137,6 +138,21 @@ Queste API possono ampliare la copertura tramite career page delle singole azien
 - [Lever Postings API](https://github.com/lever/postings-api): API REST per recuperare annunci pubblici di una specifica azienda/tenant Lever; supporta paginazione e query secondo la documentazione del progetto.
 - [SmartRecruiters Posting API](https://developers.smartrecruiters.com/docs/posting-api): accesso a posting resi pubblici da aziende che usano SmartRecruiters. La documentazione distingue la Posting API pubblica e la Job Board API per partner.
 
+## Registro ATS — verifica endpoint del 13/12/2026
+
+È stato creato un primo registro di board con chiamate dirette agli endpoint pubblici:
+
+| ATS | Azienda | Board/tenant | Annunci totali osservati | Italia |
+|---|---|---|---:|---:|
+| Greenhouse | Datadog | `datadog` | 405 | 2 |
+| Greenhouse | Airbnb | `airbnb` | 179 | 3 |
+| Lever | Sysdig | `sysdig` | 37 | 6 |
+| SmartRecruiters | Everience | `EVERIENCE` | 25 pubblici | 25 |
+
+I conteggi sono snapshot e non garantiscono copertura futura. Gli endpoint sono tecnicamente raggiungibili. La disponibilità pubblica non è da sola una licenza di redistribuzione: Greenhouse e SmartRecruiters richiedono ancora una revisione dei termini applicabili a un aggregatore terzo. Lever documenta la possibilità di scraping da terzi dei posting pubblicati, mantenendo il link originale.
+
+Registro e dettagli: [docs/18-ATS-BOARD-REGISTRY.md](18-ATS-BOARD-REGISTRY.md) e [data/ats-board-registry.json](../data/ats-board-registry.json).
+
 ## Aggregatori/feed da valutare
 - [Arbeitnow Job Board API](https://arbeitnow.com/blog/job-board-api): feed pubblico JSON, senza API key secondo la documentazione pubblicata da Arbeitnow. Copertura EU/DACH e remote; da misurare la rilevanza effettiva per annunci italiani e le condizioni aggiornate.
 - [Remote OK API](https://remoteok.com/api) e [termini](https://remoteok.com/legal): fonte verticale remote; rispettare le indicazioni di attribuzione e link-back contenute nel feed/termini.
@@ -170,3 +186,8 @@ Esito sintetico:
 - Arbeitnow espone API JSON, non RSS; le condizioni generali e API vanno chiarite prima dell'uso pubblico/commerciale.
 
 I feed devono passare da un Feed Adapter Registry server-side, normalizer e deduplicator comuni. Le pagine preset devono essere landing page curate (remote, stage, full-time, categorie, località), non copie integrali dei portali esterni. Nessun feed con stato autorizzativo pending può essere attivato.
+
+
+## Jobicy — primo pilot API pubblico
+
+Jobicy è stato selezionato come primo pilot per annunci remote eleggibili in Italia. La documentazione API dichiara l'uso per job boards/aggregators, anche commerciale, con attribuzione e link-back. Il backend 5.0.17 implementa l'endpoint JSON `https://jobicy.com/api/jobs?count=100&geo=italy`, cache 1h, pacing 1 req/sec, normalizzazione e link alla scheda Jobicy. QA locale superato; installazione live pendente. Dettagli: [docs/19-BACKEND-5.0.17-JOBICY.md](19-BACKEND-5.0.17-JOBICY.md).
