@@ -13,6 +13,7 @@ Portale: https://jobnow.altervista.org/
 | 5.0.14 | Ultima versione confermata osservata in produzione | Interventi su toolbar Fonte, stato ricerca, spaziature, navbar e limite giornaliero locale. |
 | 5.0.15 | Pacchetto frontend preparato dalla 5.0.14 | Conteggio accanto ai badge provider e selezione multipla delle fonti. Installazione live non confermata. |
 | 5.0.16 | Hotfix backend-only installato secondo conferma dell'utente | Sostituisce soltanto `api/jn-private/aggregate.php`. QA locale superato; collaudo live pubblico del 13/12/2026 fallito per blocco quota su tutte le fonti. Causa radice da determinare. |
+| 5.0.17 | Patch frontend cumulativa preparata | Include le modifiche 5.0.15 e la pulizia UI: card semplificate, heading rail uniformati, breadcrumb centralizzata e versione discreta footer. QA locale superato; installazione live non confermata. |
 
 ## Stato funzionale osservato
 
@@ -62,7 +63,7 @@ Sono stati esaminati gli endpoint `api/jn-aggregate-search.php`, `api/jn-search.
 
 1. Link footer "Cerca lavoro": l'utente continua a riferire che non sono cliccabili. Un test browser automatizzato ha cliccato con successo tutti e quattro i link, ma il problema utente resta aperto.
 2. Completare il filtro distanza con coordinate affidabili e inclusione dei comuni entro il raggio.
-3. Confermare installazione frontend 5.0.15; diagnosticare e superare il blocco quota nel collaudo live della 5.0.16.
+3. Diagnosticare e superare il blocco quota nel collaudo live della 5.0.16; verificare la baseline frontend e installare/collaudare la 5.0.17.
 4. Verificare che il limite giornaliero locale sia disattivato nel flusso completo, senza aggirare limiti esterni e senza rimuovere pacing o limiti totali.
 5. Verificare nella scheda Indeed APIs and Services il servizio `job-retrieval-service` o la specifica API di lettura autorizzata.
 6. Integrare Indeed e ATS board-based soltanto dopo aver verificato permessi, termini e copertura.
@@ -91,3 +92,8 @@ La verifica pubblica non distingue la causa tra limite giornaliero, limite total
 ## Requisito footer per la prossima release
 
 Aggiungere nella riga inferiore del footer la dicitura discreta Job Now vX.Y.Z, accanto al copyright, in carattere piccolo e colore secondario, senza nuova riga/colonna. Il valore deve derivare da un'unica fonte/version constant e corrispondere alla release effettivamente installata.
+
+
+## Release frontend 5.0.17 — 13 dicembre 2026
+
+La patch 5.0.17 è stata preparata in modo cumulativo dalla baseline frontend 5.0.14, includendo le modifiche multi-select e conteggio provider della 5.0.15. Aggiunge CTA card «Vai all'offerta di lavoro», rimuove i link correlati, armonizza gli heading della rail destra, sposta la breadcrumb località nella colonna centrale e mostra la versione nel footer da un'unica costante. Sono inclusi cinque file frontend, rollback separati per baseline 5.0.14 e 5.0.15, manifest e checksum. QA locale superato; nessun deploy live eseguito. Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
