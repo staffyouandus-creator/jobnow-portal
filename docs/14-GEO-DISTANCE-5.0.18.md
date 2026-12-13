@@ -3,7 +3,7 @@
 **Data:** 13 dicembre 2026  
 **Baseline di produzione dichiarata:** backend 5.0.16 + frontend 5.0.17  
 **Release:** frontend 5.0.18  
-**Stato:** pacchetto preparato; installazione live non confermata.
+**Stato:** installazione su AlterVista confermata dall'utente; riferisce che il filtro sembra funzionare. QA live indipendente non eseguito.
 
 ## 1. Obiettivo
 
@@ -95,4 +95,9 @@ Il pacchetto rollback 5.0.17 ripristina i quattro file precedenti e include l'is
 - Verificare che il Job Alert email mostri il messaggio di incompatibilità quando il raggio è attivo.
 - Ripetere su desktop e smartphone.
 
-**Stato finale:** 5.0.18 preparata e QA locale PASS. Non installata e non collaudata live. Nessun deploy eseguito.
+**Stato aggiornato:** l'utente conferma di aver installato la 5.0.18 e riferisce che sembra funzionare correttamente. Il QA locale è PASS; il retest indipendente desktop/mobile e sui casi geografici non è stato eseguito in questa sessione.
+
+
+## 9. Conferma utente successiva
+
+Dopo il rilascio, l'utente ha riferito: «sembra che funzioni correttamente». La versione 5.0.18 viene quindi considerata installata secondo conferma utente; non si attribuisce a questa frase il valore di un collaudo indipendente automatizzato. La prossima patch parte dalla baseline frontend 5.0.18.
