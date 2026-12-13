@@ -39,6 +39,7 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 4. Distinguere sempre QA locale, test live e deploy effettivamente eseguito.
 5. Nessun segreto deve essere committato nel repository pubblico.
 6. Non modificare API, provider, quote, pacing, token, database, Cron o worker email per risolvere problemi esclusivamente presentazionali.
+7. Dalla prossima release mostrare nel footer la versione Job Now in modo discreto, alimentata da un'unica fonte/version constant.
 
 ## Portale
 
