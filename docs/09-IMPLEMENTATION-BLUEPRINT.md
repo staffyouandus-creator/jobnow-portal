@@ -6,45 +6,39 @@
 
 ## 1. Audit dei sorgenti disponibili
 
-Sono stati esaminati i sorgenti caricati nel progetto e i pacchetti incrementali disponibili.
+Sono stati esaminati gli endpoint `api/jn-aggregate-search.php`, `api/jn-search.php`, il runtime incluso nella patch 5.0.14 e il file originale `api/jn-private/aggregate.php`, ricevuto separatamente. Il sorgente privato non è stato pubblicato su GitHub.
 
 ### Endpoint aggregato
 Il file `api/jn-aggregate-search.php`:
 - accetta esclusivamente POST JSON;
 - verifica l'header applicativo `X-JN-REQUEST: aggregate-v1`, l'origine e il contesto cross-site;
-- carica `api/jn-private/runtime.php`;
-- carica `api/jn-private/aggregate.php`;
-- valida keyword, location e page;
+- limita il body a 4096 byte e valida keyword, location e page;
+- carica runtime e aggregatore privati;
 - invoca `jn_aggregate_search()`.
 
-**Blocco:** `api/jn-private/aggregate.php`, che contiene l'orchestrazione della ricerca aggregata, non è presente nel kit e nei sorgenti disponibili in questo progetto. Senza questo file non è possibile verificare come vengono selezionate le fonti, come vengono gestiti gli errori parziali, la deduplicazione cross-provider, la paginazione e il contratto JSON restituito al frontend. Non ricostruire il file per supposizione.
+### Orchestratore recuperato
+`jn_aggregate_search()`:
+- legge il registro provider runtime e interroga solo fonti in modalità `public`;
+- prepara le richieste prima di inviarle in parallelo tramite cURL Multi;
+- usa timeout di connessione 4 secondi, timeout richiesta 8 secondi, TLS verification attiva, redirect disabilitati e buffer massimo 2 MB per risposta;
+- dispone di fallback sequenziale se cURL Multi non è disponibile;
+- isola gli errori per provider e restituisce `providers`, `partial`, conteggi e `has_next`;
+- normalizza i record e ordina gli annunci per data;
+- aggiorna un indice privato limitato a 1200 nomi di aziende osservati negli annunci. Questo indice non contiene board token e non è un registro ATS verificato.
 
-### Runtime provider
-Il runtime incluso nella patch 5.0.14 mostra:
-- `jn_config()`: unisce i default alla configurazione privata tramite `array_replace_recursive`;
-- `jn_registry()`: registro attualmente codificato per CareerJet, Jooble e Adzuna;
-- `jn_ready()`: verifica credenziali specifica per provider;
-- `jn_request()`: costruisce le richieste API specifiche;
-- `jn_normalize()`: normalizza le risposte nel formato comune;
-- `jn_search()`: gestisce attivazione, credenziali, input, quota/pacing, trasporto e normalizzazione.
+### Difetti verificati prima di estendere le fonti
+1. **Fingerprint non raggiungibile:** i record privi di URL valido vengono scartati prima di chiamare `jn_aggregate_job_key()`; quindi il fallback titolo/azienda/località non può deduplicare annunci validi con URL diversi.
+2. **Metriche:** `duplicates_removed = raw_count - unique_count` può conteggiare anche record scartati per dati non validi.
+3. **Messaggio quota:** l'aggregatore comunica limite giornaliero per `quota_limit`, mentre il runtime 5.0.14 ha disabilitato il limite giornaliero locale e mantiene il limite totale.
+4. **Registro runtime hard-coded:** `jn_registry()`, `jn_ready()`, `jn_request()` e `jn_normalize()` hanno rami specifici per i provider attuali. L'orchestratore è abbastanza dinamico, ma l'adapter layer va esteso con cautela.
+5. **ATS fan-out:** Greenhouse, Lever e SmartRecruiters sono board-based; occorre una strategia controllata per interrogare più aziende senza chiamate sincrone incontrollate a ogni ricerca.
 
-Il formato normalizzato comprende almeno provider, id, title, company, location, description, date, date_type, contract e url; alcuni provider possono restituire anche salary.
-
-### Differenza tra runtime caricati
-Il file standalone `runtime.php` caricato separatamente è più vecchio del runtime contenuto nella patch 5.0.14. Il diff mostra una sola differenza funzionale nel controllo quota:
-- runtime standalone: `daily_limit <= 0` blocca la richiesta;
-- runtime 5.0.14: il limite giornaliero locale è disabilitato, mentre restano il limite totale e il pacing.
-
-**Regola:** non usare il runtime standalone come baseline e non ripristinare per errore il limite giornaliero. Usare il runtime estratto dal pacchetto 5.0.14.
-
-### Configurazione privata
-`api/jn-private/config.php` contiene le credenziali runtime e deve:
-- rimanere privata e fuori dal repository pubblico;
-- non essere sostituita da una patch;
-- ricevere soltanto le nuove chiavi di configurazione quando un provider è pronto;
-- conservare tutte le credenziali e impostazioni dei provider già presenti.
-
-Non copiare mai valori segreti in documentazione, issue, manifest o report QA.
+### Verifiche eseguite
+- `php -l` sul file originale: nessun errore di sintassi.
+- Test deterministico con fixture: provider riusciti, un provider HTTP 503 isolato, flag `partial`, `has_next` e conteggi.
+- Test con URL equivalenti dopo rimozione dei parametri di tracking: il duplicato viene riconosciuto.
+- Test con URL differenti ma titolo/azienda/località identici: il duplicato non viene riconosciuto, confermando il difetto.
+- Nessun test live Indeed e nessuna modifica alle credenziali/configurazione sono stati eseguiti.
 
 ## 2. Contratto adapter proposto
 
@@ -60,9 +54,16 @@ Ogni provider deve avere una responsabilità isolata e un identificativo stabile
 - `health/error`: esito senza segreti;
 - `attribution` e URL originale.
 
-La prima fase deve mantenere la compatibilità con le funzioni esistenti. La refactorizzazione del runtime in moduli provider separati va eseguita soltanto dopo aver letto l'orchestratore `aggregate.php` e avere test di regressione per i tre provider attuali.
+La prima fase deve mantenere la compatibilità con le funzioni esistenti. Correggere e testare la deduplicazione prima di introdurre nuove fonti.
 
 ## 3. Indeed — integrazione prioritaria
+
+### Stato dell'approvazione
+È stato ricevuto uno screenshot dell'app `JobNow Publisher` con Client ID e Client URI oscurati e `Review Status: Approved`. La schermata non mostra la scheda APIs and Services e non dimostra l'accesso a `job-retrieval-service`.
+
+La documentazione Partner Console distingue:
+- scheda Credentials, con client ID e secret;
+- scheda APIs and Services, che elenca i servizi provisionati e i rispettivi stati.
 
 ### Flusso documentato
 La documentazione ufficiale Indeed descrive:
@@ -72,17 +73,20 @@ La documentazione ufficiale Indeed descrive:
 4. token di esempio con scadenza `expires_in: 3600`;
 5. esempio di query GraphQL `jobSearch` con `what`, `location` e `limit`.
 
-La stessa guida mostra un errore esplicito quando l'app non dispone del servizio `job-retrieval-service`.
+La guida mostra un errore esplicito quando l'app non dispone del servizio `job-retrieval-service`.
+
+La Job Sync API documentata da Indeed è invece destinata a creare, aggiornare, scadere e verificare annunci pubblicati su Indeed: non va confusa con l'API per recuperare annunci pubblici da usare come fonte.
 
 Riferimenti:
+- https://docs.indeed.com/getstarted/partner-console
 - https://docs.indeed.com/getstarted/integrate-and-call-apis
-- https://docs.indeed.com/api/graphql_schema
+- https://docs.indeed.com/job-sync-api
 - https://docs.indeed.com/legal-terms/additional-api-terms-and-guidelines
 
 ### Gate obbligatorio
-L'approvazione Indeed comunicata dal proprietario non consente ancora di assumere quale servizio sia stato attivato. Prima di scrivere il connettore occorre confermare che l'app abbia accesso al recupero/ricerca degli annunci (`job-retrieval-service`) e acquisire la query/schema autorizzata per i campi necessari.
+Prima di scrivere e attivare il connettore occorre confermare nella scheda APIs and Services che l'app abbia accesso al servizio di ricerca/recupero annunci (`job-retrieval-service`) o a una specifica API di lettura equivalente. Il nome `JobNow Publisher` e il solo stato Credentials `Approved` non bastano.
 
-Lo scope `employer_access` mostrato nell'esempio OAuth della guida non deve essere interpretato automaticamente come autorizzazione al recupero degli annunci.
+Lo scope `employer_access` mostrato nell'esempio OAuth non deve essere interpretato automaticamente come autorizzazione al recupero degli annunci.
 
 ### Implementazione
 - OAuth client credentials soltanto server-side;
@@ -102,7 +106,7 @@ Greenhouse, Lever e SmartRecruiters non costituiscono un unico motore di ricerca
 - Endpoint pubblico documentato: `GET https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs`.
 - `?content=true` include descrizioni e ulteriori dettagli.
 - Il token identifica il job board di una singola azienda.
-- Non è documentata una directory API globale di tutte le aziende Greenhouse.
+- Non è documentata una directory API globale di tutte le aziende.
 
 Riferimento: https://docs.greenhouse.io/job-board.html
 
@@ -141,21 +145,15 @@ Schema logico proposto:
 - `last_error_code` senza segreti;
 - `source_url` della career page ufficiale.
 
-Il catalogo va popolato soltanto dopo aver verificato il board ID/tenant dalla career page ufficiale. Nessun identificativo deve essere inventato.
+L'indice aziendale attuale di Job Now registra soltanto i nomi osservati negli annunci, quindi può aiutare a generare candidati da verificare ma non deve essere usato per inventare o dedurre board ID.
 
-### Ricerca
-- Interrogare solo board attivi e verificati.
-- Se l'API non supporta la ricerca testuale, applicare il filtro localmente sui campi consentiti.
-- Normalizzare e deduplicare prima del conteggio e della paginazione.
-- Conservare sempre provider, azienda e URL originale.
-- Isolare timeout/errori: una board non disponibile non deve bloccare le altre.
-- Evitare chiamate sincrone incontrollate a centinaia di board per ogni ricerca. Prima di scegliere cache/sincronizzazione programmata, verificare limiti AlterVista, file disponibili, Cron già esistenti e capacità del runtime.
+Il catalogo va popolato soltanto dopo aver verificato il board ID/tenant dalla career page ufficiale.
 
 ## 6. Ordine di implementazione
 
-1. Recuperare e revisionare il vero `api/jn-private/aggregate.php`.
-2. Confermare che la baseline live sia ancora 5.0.14 prima di qualsiasi patch backend.
-3. Acquisire la prova non segreta dei servizi Indeed abilitati e la documentazione/scheda API autorizzata.
+1. Correggere deduplicazione, metriche e messaggio quota dell'aggregatore.
+2. Aggiungere test di regressione per CareerJet, Jooble e Adzuna.
+3. Confermare il servizio Indeed effettivamente provisionato e i campi autorizzati.
 4. Definire adapter Indeed e fixture; eseguire test simulati.
 5. Collegare Indeed all'orchestratore con feature flag off di default.
 6. Costruire il catalogo iniziale di aziende/board ATS verificati.
@@ -163,17 +161,17 @@ Il catalogo va popolato soltanto dopo aver verificato il board ID/tenant dalla c
 8. Misurare copertura Italia, volume, freschezza, duplicati e latenza prima dell'attivazione pubblica.
 9. Rilasciare patch incrementale con rollback, manifest, SHA-256 e QA; nessun deploy live viene presunto.
 
-## 7. Materiale richiesto per sbloccare il codice
+## 7. Materiale richiesto per sbloccare Indeed
 
-Caricare nel progetto:
-- il file originale `api/jn-private/aggregate.php` (non la configurazione);
-- la documentazione Indeed ricevuta con l'approvazione, oppure screenshot della Partner Console che mostri soltanto nome dei servizi/prodotti abilitati.
+Caricare uno screenshot della scheda `APIs and Services` dell'app `JobNow Publisher` che mostri i nomi dei servizi e i relativi stati. Oscurare Client ID, Client Secret, token, codici di autorizzazione, account ID e qualsiasi dato riservato.
 
-Oscurare client ID, client secret, token, codici di autorizzazione, account ID e qualsiasi dato riservato. Le credenziali vanno configurate direttamente sul server AlterVista e non inviate in chat o nel repository.
+Le credenziali vanno configurate direttamente sul server AlterVista e non inviate in chat o nel repository.
 
 ## 8. Criteri di accettazione
 - CareerJet, Jooble e Adzuna continuano a funzionare senza modifiche alle credenziali.
 - Nessun provider viene attivato se privo di credenziali/permessi.
+- Deduplicazione cross-provider verificata anche con URL differenti e senza falsi merge evidenti.
+- Metriche raw/valid/unique/duplicate coerenti.
 - Indeed risponde con fixture e poi con test live autorizzato.
 - Ogni ATS restituisce solo annunci pubblici e link originali validi.
 - Errori parziali isolati per provider/board.
