@@ -146,3 +146,18 @@ Il backend resta 5.0.16. Nessuna modifica ad API, provider, quote, pacing, token
 - **Indeed:** accesso alla Partner Console non disponibile per l'account attuale; il messaggio indica che il company lead deve richiedere l'aggiunta dell'utente. `job-retrieval-service` non verificato.
 - **Remote OK:** RSS endpoint 410; API JSON raggiungibile ma nessuna località italiana nei primi 100 record del test. Non promosso a pilot.
 - **Icona azienda:** SVG allegato dall'utente accodato alla prossima release frontend successiva alla 5.0.22 (target 5.0.23).
+
+## Backend 5.0.18 — API Recovery & Search Relevance (13 dicembre 2026)
+
+La patch backend 5.0.18 è stata preparata dalla baseline backend 5.0.17, verificata confrontando i due sorgenti scaricati da AlterVista con il pacchetto 5.0.17. Interviene soltanto su `api/jn-private/runtime.php` e `api/jn-private/aggregate.php`.
+
+- Corretto `daily_limit=0`: disattiva il solo tetto giornaliero locale; i contatori continuano a registrarsi.
+- Policy locale effettiva per CareerJet, Jooble e Adzuna: `daily_limit=0`, `total_limit=1000`, `min_interval=3` secondi.
+- La policy è applicata dal runtime dopo il caricamento della configurazione privata; `config.php` e le credenziali non vengono sostituiti.
+- Nessun reset di `quota-state.php`. Contatori letti: CareerJet 446, Jooble 507, Adzuna 255 chiamate totali; tutti sotto il nuovo limite.
+- Jobicy viene escluso dalle ricerche per città fisica, incluso per query esplicitamente remote, ricerche generiche senza località e ricerche nazionali Italia.
+- 43 test deterministici PASS; PHP lint PASS.
+- Patch, rollback 5.0.17, istruzioni, QA, manifest e checksum preparati.
+- Nessuna chiamata API reale e nessun deploy AlterVista ancora eseguiti. La 5.0.18 è quindi preparata, non installata.
+
+Dettaglio: `docs/20-BACKEND-5.0.18-API-RECOVERY.md`.
