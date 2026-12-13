@@ -1,0 +1,63 @@
+# 23 — Politica release unificata e piano Job Now 5.0.23
+
+**Data decisione:** 13 dicembre 2026  
+**Richiesta utente:** non separare release backend e frontend; un'unica release per tutto il sito.
+
+## Regola obbligatoria
+
+Job Now avrà una sola numerazione pubblica. Ogni versione sarà un singolo rilascio full-site, non una coppia di versioni frontend/backend.
+
+Ogni consegna includerà:
+- un solo ZIP installabile;
+- tutti i file modificati necessari per l'intero sito, inclusi frontend, API e backend;
+- un solo manifest completo;
+- checksum SHA-256 di tutti i file;
+- un solo report QA integrato;
+- istruzioni uniche;
+- un rollback coordinato per tutti i file interessati.
+
+Non saranno più prodotti pacchetti separati da installare in momenti diversi. I riferimenti alle revisioni interne dei componenti sono ammessi solo nella documentazione tecnica e non costituiscono versioni pubbliche.
+
+## Prossima versione pubblica
+
+**Job Now 5.0.23 — Full Site Release**
+
+La prossima versione pubblica pianificata è 5.0.23. Non è ancora pronta né installabile.
+
+## Contenuti da integrare
+
+### Backend / API
+- Fix semantica quote: daily_limit=0 disattiva solo il tetto giornaliero locale.
+- Limite totale locale autorizzato di 1.000 chiamate per CareerJet, Jooble e Adzuna.
+- Pacing di 3 secondi, senza reset dei contatori persistenti.
+- Fix query Jobicy: la modalità remota non è passata come keyword letterale al parametro tag.
+- Namespace cache Jobicy v2 per non riutilizzare la risposta vuota legacy.
+- Regole geografiche: Jobicy escluso dalla ricerca di una città fisica; incluso per ricerca remota, generica e nazionale Italia; località remote originali conservate.
+
+I work package storici 5.0.18, 5.0.18.1 e 5.0.18.2 sono riferimenti tecnici interni. I loro fix vanno integrati nella build unica e non devono essere installati separatamente.
+
+### Frontend
+- Conservare la baseline funzionale 5.0.22 confermata dall'utente.
+- Integrare l'icona azienda accanto al nome nelle card, già accodata.
+- Includere le correzioni UI approvate e pendenti, dopo verifica contro il codice effettivamente installato.
+- Aggiornare footer e ogni riferimento visibile a una sola versione pubblica: Job Now 5.0.23.
+
+## Stato produzione e incertezza da risolvere
+
+L'utente ha dichiarato installati Backend 5.0.17 e Frontend 5.0.22. Successivamente ha mostrato una ricerca «Field account» con CareerJet 20, Jooble 20, Adzuna 20 e Jobicy 19. Non è stata ricevuta una conferma esplicita di installazione del work package backend 5.0.18.2. Prima di comporre il pacchetto full-site occorre quindi confrontare i file live con la baseline fornita e identificare con certezza la versione dei sorgenti attualmente in produzione.
+
+## Gate QA e deploy
+
+La release 5.0.23 potrà essere dichiarata pronta solo dopo:
+1. baseline live verificata e backup completo;
+2. QA unitario di tutti i componenti;
+3. QA integrato frontend/backend;
+4. verifica provider CareerJet, Jooble, Adzuna e Jobicy;
+5. verifica ricerche città, remote, keyword e Italia-wide;
+6. test cache, contatori, quote, pacing, deduplicazione e caricamento progressivo;
+7. regressione UI, footer, directory, metadati e icona azienda;
+8. manifest e SHA-256 verificati;
+9. rollback coordinato provato;
+10. collaudo su AlterVista dopo installazione del solo kit full-site.
+
+Nessuna installazione parziale dei work package 5.0.18.x.
