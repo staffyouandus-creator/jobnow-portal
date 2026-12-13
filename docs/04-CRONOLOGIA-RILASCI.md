@@ -8,7 +8,8 @@
 | 5.0.12 | Form prima del riepilogo; feedback geolocalizzazione sotto il form; rimozione sort control; ordinamento automatico per data; provider status compatto; toolbar Distanza/Data; preservazione Job Alert, saved jobs e footer a quattro colonne. | Installazione su AlterVista confermata dall'utente |
 | 5.0.13 | Job Alert spostato nella riga filtri; rimozione summary-side; compattazione spazi; link Iubenda resi link esterni standard. | Pacchetto preparato; installazione non confermata |
 | 5.0.14 | Ulteriori interventi su toolbar Fonte, stato ricerca, spaziature, navbar e limite giornaliero locale. | Ultima versione confermata osservata in produzione |
-| 5.0.15 | Conteggio provider nella stessa riga con wrap naturale; filtro Fonte multi-select checkbox. | Pacchetto preparato dalla 5.0.14; installazione live non confermata |
+| 5.0.15 | Conteggio provider nella stessa riga con wrap naturale; filtro Fonte multi-select checkbox. | Pacchetto frontend preparato dalla 5.0.14; installazione live non confermata |
+| 5.0.16 | Hotfix backend-only: deduplicazione cross-provider conservativa, conteggi raw/valid/invalid/unique/duplicate, messaggio quota neutro. Un solo file: `api/jn-private/aggregate.php`. | Patch, rollback, manifest e QA locale preparati; installazione live non confermata |
 
 ## Requisiti di ogni rilascio
 - Baseline effettiva identificata e verificata.
@@ -22,4 +23,7 @@
 - Nessuna credenziale o configurazione privata nel pacchetto pubblico.
 
 ## Nota sulla versione 5.0.15
-La patch è stata generata dalla baseline dichiarata 5.0.14. Non esiste conferma in conversazione che sia stata installata su AlterVista.
+La patch frontend è stata generata dalla baseline dichiarata 5.0.14. Non esiste conferma in conversazione che sia stata installata su AlterVista.
+
+## Nota sulla versione 5.0.16
+È un hotfix backend-only compatibile con il contratto runtime 5.0.14 e con le UI 5.0.14/5.0.15. Non sostituisce `runtime.php` e non cambia i parametri cache-busting del frontend. Il pacchetto contiene solo `api/jn-private/aggregate.php`; il rollback ripristina il file originale ricevuto per l'audit. Prima di installare, scaricare comunque una copia aggiornata del file live.
