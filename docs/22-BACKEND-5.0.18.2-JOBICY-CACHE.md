@@ -89,3 +89,9 @@ Nessuna chiamata API reale è stata effettuata; nessun deploy su AlterVista.
 - Verificare che le fonti CareerJet, Jooble e Adzuna continuino a rispondere.
 
 Il feed pubblico Jobicy restituisce annunci recenti nella propria finestra temporale; zero risultati può ancora essere un esito valido se nessun annuncio corrisponde ai filtri. Non è garantito un conteggio minimo.
+
+## Stato di distribuzione aggiornato — 13 dicembre 2026
+
+Questo documento descrive un work package tecnico interno, non una release autonoma da installare. In seguito alla decisione dell'utente, le correzioni descritte qui confluiranno nella prossima release full-site unica **Job Now 5.0.23**, insieme a tutte le modifiche frontend approvate.
+
+Non installare autonomamente il pacchetto 5.0.18.2. Non consegnare release backend separate. Il fix cache v2 e il runtime 5.0.18.1 devono essere integrati nella build unificata, sottoposti a QA integrato e inclusi nel solo ZIP full-site con rollback coordinato.
