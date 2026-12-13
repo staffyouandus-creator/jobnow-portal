@@ -8,7 +8,7 @@ Portale: https://jobnow.altervista.org/
 | Versione | Stato documentato | Note |
 |---|---|---|
 | 5.0.11 | Baseline precedente | Versione di riferimento prima della patch 5.0.12. |
-| 5.0.12 | Installazione confermata | Correzioni layout risultati: form sopra riepilogo, rimozione sort selector, provider status compatto, toolbar Distanza/Data, preservazione Job Alert e saved jobs. |
+| 5.0.12 | Installazione confermata | Correzioni layout risultati: form sopra il riepilogo, rimozione sort selector, provider status compatto, toolbar Distanza/Data, preservazione Job Alert e saved jobs. |
 | 5.0.13 | Pacchetto preparato | Ulteriore compattezza, Job Alert spostato nella riga dei filtri, modifica link Iubenda. |
 | 5.0.14 | Ultima versione confermata osservata in produzione | Interventi su toolbar Fonte, stato ricerca, spaziature, navbar e limite giornaliero locale. |
 | 5.0.15 | Pacchetto preparato dalla 5.0.14 | Conteggio accanto ai badge provider e selezione multipla delle fonti. Installazione live non confermata. |
@@ -26,9 +26,16 @@ Portale: https://jobnow.altervista.org/
 
 Provider attualmente osservati: CareerJet, Jooble, Adzuna.
 
-Indeed: l'utente riferisce che l'accesso API è stato approvato. La documentazione Indeed mostra OAuth client credentials e GraphQL `jobSearch`, ma segnala che l'app deve avere accesso al servizio `job-retrieval-service`. Occorre verificare il prodotto/servizio abilitato nell'app specifica prima di scrivere e attivare il connettore.
+### Indeed
 
-ATS candidati:
+È stato ricevuto uno screenshot dell'app denominata `JobNow Publisher`, con Client ID e Client URI oscurati e dicitura `Review Status: Approved`. Lo screenshot prova che la schermata delle credenziali/app mostra uno stato Approved, ma non contiene la lista dei servizi API provisionati.
+
+La documentazione Indeed distingue la scheda Credentials dalla scheda APIs and Services, dove vengono mostrati i singoli servizi e i rispettivi stati. La guida ufficiale `jobSearch` mostra un errore esplicito quando il client non dispone di `job-retrieval-service`. Quindi non è ancora possibile dichiarare autorizzata la lettura/ricerca di annunci pubblici.
+
+Il prodotto Indeed Job Sync API documentato pubblicamente è invece orientato a creare, aggiornare e scadere annunci su Indeed: è un flusso di pubblicazione in uscita, non un motore per leggere annunci da aggregare.
+
+### ATS candidati
+
 - Greenhouse Job Board API: annunci pubblici per singolo board token.
 - Lever Postings API: annunci pubblicati per singolo site/azienda; non offre ricerca full-text globale.
 - SmartRecruiters Posting API: ricerca di annunci pubblici per singolo company identifier.
@@ -37,20 +44,26 @@ Questi ATS non forniscono, con le API esaminate, un catalogo universale di tutte
 
 ## Audit dei sorgenti backend
 
-Sono stati esaminati gli endpoint `api/jn-aggregate-search.php`, `api/jn-search.php` e il runtime incluso nella patch 5.0.14.
+Sono stati esaminati gli endpoint `api/jn-aggregate-search.php`, `api/jn-search.php`, il runtime incluso nella patch 5.0.14 e il file originale `api/jn-private/aggregate.php` ricevuto separatamente.
 
-- Il runtime 5.0.14 ha un registro provider codificato per CareerJet, Jooble e Adzuna, con funzioni specifiche per readiness, request building e normalizzazione.
-- L'endpoint aggregato richiede `api/jn-private/aggregate.php` e invoca `jn_aggregate_search()`.
-- Il file `api/jn-private/aggregate.php` non è presente nei sorgenti/kit disponibili: l'orchestrazione non può essere modificata né collaudata end-to-end senza recuperarlo.
-- Il runtime standalone caricato separatamente è più vecchio del runtime contenuto nella patch 5.0.14. Differisce anche nella gestione del limite giornaliero. Per lo sviluppo usare il runtime estratto dalla patch 5.0.14, non il file standalone.
-- La configurazione `api/jn-private/config.php` contiene segreti e deve restare privata, intatta e fuori dal repository pubblico.
+- L'endpoint aggregato valida POST JSON, header `X-JN-REQUEST: aggregate-v1`, origine/contesto cross-site e i campi keyword/location/page; quindi chiama `jn_aggregate_search()`.
+- L'aggregatore usa il registro runtime e interroga soltanto provider in modalità `public`.
+- Le richieste sono preparate prima e inviate in parallelo tramite cURL Multi, con fallback sequenziale se cURL Multi non è disponibile.
+- Gli errori dei singoli provider vengono isolati e riportati in `providers`; il risultato può essere parziale.
+- La deduplicazione effettiva si basa sugli URL normalizzati. Il ramo fingerprint titolo/azienda/località presente nella funzione di chiave non viene raggiunto per gli annunci ammessi nel ciclo, perché gli annunci senza URL valido sono scartati prima.
+- Il contatore `duplicates_removed` può includere anche record scartati per URL/titolo non validi, quindi non misura esclusivamente duplicati.
+- Il messaggio aggregato per `quota_limit` parla di limite giornaliero, mentre il runtime 5.0.14 ha disabilitato il limite giornaliero locale: in quel runtime il blocco può derivare dal limite totale. Il messaggio va corretto.
+- L'indice persistente aziende contiene soltanto nomi osservati negli annunci, non board token o identificativi ATS verificati.
+- Il file originale supera `php -l`; un test con fixture ha verificato risultati parziali, isolamento di un errore HTTP 503 e paginazione. Il test ha anche riprodotto il mancato merge di due annunci equivalenti con URL differenti.
+- Nessuna modifica al codice live o alla configurazione privata è stata eseguita. Il file privato non è stato pubblicato su GitHub.
 
 ## Problemi aperti prioritari
 
 1. Link footer "Cerca lavoro": l'utente continua a riferire che non sono cliccabili. Un test browser automatizzato ha cliccato con successo tutti e quattro i link, ma il problema utente resta aperto.
 2. Completare il filtro distanza con coordinate affidabili e inclusione dei comuni entro il raggio.
 3. Confermare installazione e collaudo live 5.0.15.
-4. Verificare che il limite giornaliero locale sia disattivato nel flusso completo dell'aggregatore, senza aggirare limiti esterni e senza rimuovere pacing o limiti totali.
-5. Recuperare `api/jn-private/aggregate.php` e verificare il servizio Indeed effettivamente approvato.
-6. Integrare Indeed e ATS board-based con adapter indipendenti.
-7. Implementare caricamento progressivo di 20 annunci per volta.
+4. Correggere deduplicazione cross-provider, metriche duplicate e messaggio quota; eseguire regressione sui tre provider esistenti.
+5. Verificare che il limite giornaliero locale sia disattivato nel flusso completo, senza aggirare limiti esterni e senza rimuovere pacing o limiti totali.
+6. Verificare nella scheda Indeed APIs and Services il servizio `job-retrieval-service` o la specifica API di lettura autorizzata.
+7. Integrare Indeed e ATS board-based soltanto dopo aver verificato permessi, termini e copertura.
+8. Implementare caricamento progressivo di 20 annunci per volta.
