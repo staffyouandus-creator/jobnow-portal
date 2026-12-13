@@ -79,3 +79,16 @@ L'utente ha confermato che dopo l'installazione della 5.0.21 tutto funziona corr
 - Backend 5.0.17: preparato e sottoposto a 30 test deterministici; installazione live pendente. Aggiunge Jobicy come fonte remota per candidati in Italia.
 - La baseline di produzione resta frontend 5.0.21 + backend 5.0.16 fino a conferma dell'utente.
 - La nuova icona azienda allegata è accodata alla prossima release frontend successiva alla 5.0.22 (target 5.0.23).
+
+## Politica release unificata — obbligatoria
+
+Job Now utilizza una sola numerazione pubblica e una sola release per l'intero sito. Non vengono più pubblicate, consegnate o installate release separate «frontend» e «backend».
+
+- Ogni rilascio ha un unico numero di versione del sito (es. 5.0.23).
+- Ogni release kit è unico e include tutte le modifiche previste per il sito, sia frontend sia backend, insieme a un solo manifest, checksum, QA report, istruzioni e rollback coordinato.
+- Le versioni dei singoli componenti possono comparire soltanto come riferimenti tecnici interni, mai come release autonome da installare.
+- Le patch tecniche già preparate (inclusa la correzione Jobicy 5.0.18.2) sono work package interni e non devono essere installate separatamente: confluiscono nella prossima release unificata.
+- Ogni deploy deve essere atomico a livello di release: backup completo dei file interessati, installazione del kit unico, verifica integrata di frontend/backend e rollback coordinato.
+- Il footer e tutti i riferimenti UI devono mostrare unicamente la versione pubblica unificata del sito.
+
+Prossima release pianificata: **Job Now 5.0.23**, da costruire come unico pacchetto full-site.
