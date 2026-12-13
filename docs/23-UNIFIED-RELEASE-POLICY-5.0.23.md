@@ -18,11 +18,11 @@ Ogni consegna includerà:
 
 Non saranno più prodotti pacchetti separati da installare in momenti diversi. I riferimenti alle revisioni interne dei componenti sono ammessi solo nella documentazione tecnica e non costituiscono versioni pubbliche.
 
-## Prossima versione pubblica
+## Release 5.0.23 — baseline di produzione
 
 **Job Now 5.0.23 — Full Site Release**
 
-La release unificata 5.0.23 è stata costruita e ha superato il QA locale. Il pacchetto è pronto per l'installazione, ma non è ancora installato su AlterVista; il QA live resta pendente.
+La release unificata 5.0.23 è stata installata dall'utente, che conferma che sembra funzionare correttamente. Lo screenshot della ricerca remota mostra 100 annunci Jobicy e 20 per ciascuna delle altre tre fonti.
 
 ## Contenuti da integrare
 
@@ -75,3 +75,7 @@ Il release kit frontend 5.0.22 è stato ricevuto, verificato e usato per costrui
 ## Stato build 5.0.23 — 13 dicembre 2026
 
 Il pacchetto unificato è stato prodotto con 6 file di patch e 5 file di rollback. Il rollback ripristina esattamente il frontend 5.0.22 e i file backend 5.0.17 forniti dall'utente. QA locale: 55/55 test backend, test frontend PASS, PHP lint 3/3, Node syntax PASS, integrità ZIP e checksum PASS. Nessun deploy remoto è stato eseguito. Installazione e QA live su AlterVista restano l'unico gate aperto. Vedi docs/25-RELEASE-5.0.23.md.
+
+## Release successiva 5.0.24
+
+Il candidato unificato 5.0.24 aggiunge il pilot ATS Lever per il solo board Sysdig, con filtro Italy-only, cache privata TTL 1h, link originale e rollback a 5.0.23. QA locale: 55 test regressione backend, 22 test Lever, 7 test frontend, PHP lint 3/3 e Node syntax PASS. La 5.0.24 è preparata ma non installata. Dettaglio: docs/26-RELEASE-5.0.24-LEVER-PILOT.md.
