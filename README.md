@@ -4,14 +4,14 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 
 > Repository pubblico di documentazione. Non contiene credenziali, token, configurazioni private, database, dati personali o sorgenti backend riservati.
 
-## Stato sintetico — 13 dicembre 2026
+## Stato sintetico — 13 dicembre 2026 (aggiornato dopo conferma 5.0.21)
 
-- **Produzione:** backend 5.0.16 + frontend 5.0.18 installati secondo conferma dell'utente; il portale sembra funzionare correttamente. La 5.0.19 è una patch frontend incrementale preparata per mostrare 20 annunci per volta; installazione pendente.
+- **Produzione:** backend 5.0.16 + frontend 5.0.21 installati su AlterVista; l'utente conferma che ora tutto funziona correttamente. La 5.0.21 è la baseline frontend operativa riferita dall'utente.
 - **5.0.15:** modifiche frontend incluse cumulativamente nella 5.0.17; non richiede installazione separata.
 - **5.0.16:** hotfix backend-only installato; l'utente riferisce che sembra funzionare correttamente. Il blocco quota rilevato in un precedente test resta registrato come evento storico.
-- **5.0.17:** patch frontend cumulativa installata secondo conferma dell'utente; l'utente riferisce che sembra funzionare correttamente. QA locale superato; conferma live utente registrata, retest indipendente non eseguito.
-- **Ricerca geografica:** filtro Haversine a livello comunale implementato nella 5.0.18; l'utente ne conferma l'installazione e riferisce che sembra funzionare. Le coordinate sono indicative, non indirizzi esatti; retest indipendente ancora pendente.
-- **Caricamento progressivo:** 5.0.19 preparata con pulsante manuale «Carica altri 20 annunci», buffer client-side, deduplicazione prima della paginazione visuale e ordinamento globale; installazione live pendente.
+- **5.0.17:** release storica cumulativa, superata dalle successive patch frontend.
+- **Ricerca geografica:** filtro Haversine a livello comunale introdotto nella 5.0.18 e mantenuto nelle release successive; l'utente ne conferma il corretto funzionamento. Le coordinate sono indicative, non indirizzi esatti.
+- **Caricamento progressivo:** introdotto nella 5.0.19 e incluso nella baseline 5.0.21; pulsante manuale «Carica altri 20 annunci», buffer client-side, deduplicazione prima della paginazione visuale e ordinamento globale. Installazione confermata dall'utente.
 - **Provider:** CareerJet, Jooble e Adzuna sono le fonti attuali osservate.
 - **Aggregatore:** file privato recuperato e sottoposto a audit. La patch 5.0.16 corregge deduplicazione cross-provider, metriche e messaggio quota; QA locale superato.
 - **Indeed:** screenshot dell'app `JobNow Publisher` con Review Status Approved ricevuto; non mostra però la scheda APIs and Services né prova l'accesso a `job-retrieval-service`.
@@ -34,6 +34,7 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 - [Release UI 5.0.17](docs/13-UI-RELEASE-5.0.17.md)
 - [Filtro geografico e release 5.0.18](docs/14-GEO-DISTANCE-5.0.18.md)
 - [Caricamento progressivo e release 5.0.19](docs/15-PROGRESSIVE-RESULTS-5.0.19.md)
+- [Release frontend 5.0.21: footer, Iubenda e icone metadati](docs/16-RELEASE-5.0.21.md)
 - [Dataset coordinate comunali](data/README.md)
 - [Sicurezza e gestione segreti](SECURITY.md)
 
@@ -45,7 +46,7 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 4. Distinguere sempre QA locale, test live e deploy effettivamente eseguito.
 5. Nessun segreto deve essere committato nel repository pubblico.
 6. Non modificare API, provider, quote, pacing, token, database, Cron o worker email per risolvere problemi esclusivamente presentazionali.
-7. La release frontend 5.0.17 introduce la versione discreta nel footer, alimentata da un'unica costante; installazione confermata dall'utente.
+7. La versione discreta nel footer viene mantenuta e aggiornata con le release frontend successive; la 5.0.21 è confermata installata dall'utente.
 
 ## Dati geografici
 
@@ -58,3 +59,8 @@ https://jobnow.altervista.org/
 ## Licenza
 
 La pubblicazione di questa documentazione non concede automaticamente diritti sui sorgenti, marchi, contenuti o servizi di terze parti. Licenza del software da definire separatamente.
+
+
+## Stato operativo successivo — 5.0.21
+
+L'utente ha confermato che dopo l'installazione della 5.0.21 tutto funziona correttamente. La conferma comprende la navigazione delle directory dal footer e le icone aggiornate per data di pubblicazione e compenso/RAL. La 5.0.21 è registrata come baseline frontend in produzione secondo conferma utente; non si dichiara un retest browser indipendente se non eseguito.
