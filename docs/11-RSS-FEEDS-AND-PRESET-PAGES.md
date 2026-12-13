@@ -1,7 +1,7 @@
 # 11 — RSS, XML feeds e pagine preset Job Now
 
 **Aggiornato:** 13 dicembre 2026  
-**Stato:** valutazione documentale completata; nessun nuovo feed attivato in produzione.  
+**Stato:** valutazione documentale aggiornata; backend Jobicy 5.0.17 preparato ma non installato; nessun nuovo feed attivo in produzione.  
 **Portale:** https://jobnow.altervista.org/
 
 ## 1. Obiettivo
@@ -44,7 +44,7 @@ La Job Data API è presentata da Careerjet come accesso commerciale/licenziato a
 
 **Decisione:** non riutilizzare i dati Careerjet per nuove pagine persistenti o per un indice indipendente finché l'accordo attuale non sia verificato. L'uso corrente della Job Search API in Job Now deve essere sottoposto a chiarimento scritto con Careerjet, dato il modello multi-provider del portale. Non presumere che il prodotto XML Feed abbia automaticamente gli stessi o diversi diritti della Job Search API: chiedere il contratto specifico del feed.
 
-### 2.2 Remote OK — feed RSS pubblico utilizzabile secondo le istruzioni pubblicate
+### 2.2 Remote OK — termini favorevoli, ma probe Italia non promosso
 
 Remote OK documenta feed pubblici:
 - JSON: https://remoteok.com/api
@@ -57,7 +57,9 @@ Fonti:
 - https://remoteok.com/remote-jobs.rss
 - https://remoteok.com/legal
 
-**Decisione:** candidato per un adapter feed in modalità test e per una futura pagina preset "Lavoro da remoto". Prima dell'attivazione, conservare copia/versione dei termini e verificare che il comportamento effettivo rispetti attribution e link-back. La copertura è verticale/remote e non va presentata come fonte generalista del mercato italiano.
+**Probe diretto 13/12/2026:** `https://remoteok.com/remote-jobs.rss` ha restituito HTTP 410. L'endpoint JSON `https://remoteok.com/api` ha restituito 100 annunci, ma nessuno dei primi 100 aveva una località italiana; 63 risultavano "US Only".
+
+**Decisione aggiornata:** non attivare ora Remote OK per la copertura italiana e non basarsi sul feed RSS finché non torna disponibile. La fonte resta candidata per un preset internazionale da remoto solo se un successivo campione mostra sufficiente rilevanza geografica. Restano obbligatori credito a Remote OK e link a ogni annuncio originale.
 
 ### 2.3 Monster — non attivare senza licenza specifica
 
@@ -88,6 +90,19 @@ Fonti:
 
 **Decisione:** non importare Jobfeed in pagine pubbliche sulla base di un accesso per uso interno. Richiedere una licenza specifica di distribuzione pubblica e feed/API in uscita.
 
+### 2.6 Jobicy — API JSON pubblica; pilot selezionato
+
+Jobicy documenta una API JSON pubblica per job board e aggregatori. La documentazione aggiornata consultata dichiara che è consentito costruire job board/aggregatori, anche per uso commerciale, a condizione di attribuire Jobicy e mantenere il link-back. La risposta pubblica senza API key usa la scheda Jobicy come URL dell'annuncio; Job Now non deve sostituirla con un URL ATS non fornito.
+
+Endpoint verificato:
+- `https://jobicy.com/api/jobs?count=100&geo=italy`
+
+La prova diretta del 13/12/2026 ha restituito 100 record, con 13 `jobGeo=Italy`, 26 `Anywhere`, 25 `Europe` e ulteriori aree multi-paese. La query `geo=italy` indica eleggibilità remota in Italia: le card devono mostrare «Da remoto · Italia/Europa/Ovunque» e non inventare un comune o una distanza fisica.
+
+Condizioni tecniche documentate: massimo 100 record per richiesta, cursore opaco `nextCursor`, finestra recente (ultimi 7 giorni), limite di 1 richiesta/secondo/IP. La cache per query è impostata a un'ora. Il primo pilot espone i primi 100 record al buffer frontend che continua a mostrare 20 annunci per clic; il cursore oltre i 100 non è ancora implementato.
+
+**Decisione:** Jobicy è il primo pilot JSON per Job Now. Il backend 5.0.17 è preparato con normalizzazione, cache, pacing, attribuzione e link originale; QA locale PASS, installazione live pendente. Dettaglio: [docs/19-BACKEND-5.0.17-JOBICY.md](19-BACKEND-5.0.17-JOBICY.md).
+
 ### 2.5 Arbeitnow — API JSON, non RSS; condizioni da chiarire
 
 Arbeitnow pubblica una Job Board API JSON con annunci provenienti da ATS e indica l'obbligo di link-back al proprio sito. I termini generali del sito contengono però restrizioni su uso commerciale e visualizzazione pubblica dei materiali, mentre la sezione API prevede condizioni specifiche e possibilità di revoca.
@@ -103,7 +118,8 @@ Fonti:
 | Sorgente | Formato documentato | Stato per Job Now |
 |---|---|---|
 | Careerjet Publisher | XML feed, widget, API | Candidato prioritario; richiedere condizioni specifiche e chiarire la licenza API esistente |
-| Remote OK | RSS e JSON | Candidato per test; credito e link a ogni annuncio originale |
+| Remote OK | RSS e JSON | RSS HTTP 410 nel probe; JSON 0 località Italia nei primi 100; non promosso a pilot |
+| Jobicy | JSON API | Pilot selezionato; diritti aggregatore documentati, backend 5.0.17 preparato, installazione pendente |
 | Monster | Nessun RSS pubblico outbound verificato | Bloccato senza licenza/accordo scritto |
 | CareerBuilder / Jobfeed | Prodotto Jobfeed | Uso interno dichiarato; non usare su pagine pubbliche senza licenza diversa |
 | Arbeitnow | JSON API | In attesa di chiarimento scritto su uso pubblico/commerciale |
@@ -189,7 +205,7 @@ Le pagine preset devono usare la stessa normalizzazione, deduplicazione, filtri 
 - [ ] Implementare cache/refresh solo dopo audit di storage e hosting.
 
 ### Fase RSS-2 — Pilot
-- [ ] Usare Remote OK come prima fixture/pilot RSS autorizzata, con attribution e link-back.
+- [x] Verificare Remote OK RSS/JSON: RSS 410, JSON 0 località Italia nei primi 100; non promosso a pilot.
 - [ ] Valutare Careerjet XML Feed soltanto dopo autorizzazione specifica.
 - [ ] Misurare volume, pertinenza per Italia, freschezza, duplicati e latenza.
 
@@ -208,3 +224,10 @@ Le pagine preset devono usare la stessa normalizzazione, deduplicazione, filtri 
 - Nessuna modifica alle quote, pacing, token, database, Cron o worker email per aggirare limiti esistenti.
 - Ogni sorgente è indipendente, disattivabile e deve conservare attribution e URL originale.
 - Nessuna attivazione live senza QA, rollback, manifest e checksum.
+
+
+## 9. Pilot JSON Jobicy — stato tecnico
+
+La prima integrazione non usa un parser RSS: usa l'API JSON pubblica Jobicy. La cache privata è creata dal backend al primo risultato valido, con TTL 3600 secondi, scrittura atomica e guard PHP 404. Il pacing è almeno un secondo per IP server; nessun limite locale daily/total viene applicato a Jobicy, mentre i contatori continuano a essere registrati. I limiti dei provider già esistenti non vengono modificati. Nessun DB o Cron aggiuntivo è introdotto.
+
+La futura pagina preset «Lavoro da remoto» va progettata dopo il collaudo live e dopo aver misurato volume, freschezza, deduplicazione e utilità per l'utente italiano.
