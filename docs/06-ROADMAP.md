@@ -1,6 +1,6 @@
 # 06 — Roadmap
 
-Aggiornata al 13 dicembre 2026 dopo la conferma utente della release frontend 5.0.21. Gli stati indicano ciò che è verificato; le percentuali qualitative non vengono usate come misura di completamento.
+Aggiornata al 13 dicembre 2026 dopo la preparazione e il QA locale della release unificata 5.0.23. Gli stati indicano ciò che è verificato; le percentuali qualitative non vengono usate come misura di completamento.
 
 ## P0 — Stabilità e consolidamento
 - [x] Aggregazione di CareerJet, Jooble e Adzuna (funzionamento osservato).
@@ -58,7 +58,7 @@ Aggiornata al 13 dicembre 2026 dopo la conferma utente della release frontend 5.
 - [ ] Implementare Lever Postings API per site aziendali verificati.
 - [ ] Implementare SmartRecruiters Posting API per company identifier verificati, solo annunci pubblici.
 - [x] Verificare Remote OK: RSS endpoint 410 e JSON attivo ma 0 località italiane nei primi 100 record; non promosso a pilot.
-- [x] Verificare Jobicy API pubblica e preparare il pilot backend 5.0.17 con attribuzione, cache 1h e pacing 1 req/sec; installazione live pendente.
+- [x] Verificare Jobicy API pubblica e preparare il pilot backend 5.0.17 con attribuzione, cache 1h e pacing 1 req/sec; installazione confermata dall'utente.
 - [ ] Valutare Arbeitnow e altri feed soltanto dopo conferma scritta di riutilizzo pubblico/commerciale.
 - [ ] Implementare provider registry/capabilities senza cambiare il contratto dei provider esistenti.
 - [x] Preparare deduplicazione cross-provider conservativa in 5.0.16.
@@ -75,9 +75,9 @@ Aggiornata al 13 dicembre 2026 dopo la conferma utente della release frontend 5.
 - [ ] Eventuale area personale e sincronizzazione annunci salvati, previa decisione prodotto.
 
 ## Ordine di esecuzione consigliato
-1. Installare e collaudare backend 5.0.17 (Jobicy) su AlterVista; la baseline live resta 5.0.16 finché non confermata.
-2. Installare e collaudare frontend 5.0.22; verificare placeholder, icona contratto e rimozione «Aggiornato:».
-3. Preparare la prossima release frontend (target 5.0.23) con l'icona azienda SVG fornita dall'utente.
+1. Installare e collaudare la release unificata 5.0.23 su AlterVista, dopo backup ROOT e file privati.
+2. Verificare Jobicy per ricerca remota generica e keyword reali, senza tag sintetico.
+3. Verificare icona azienda, metadati, footer 5.0.23, directory, saved jobs e caricamento progressivo.
 4. Sbloccare l'accesso Indeed Partner Console tramite company lead e verificare `job-retrieval-service`.
 5. Implementare fan-out ATS per Greenhouse, Lever e SmartRecruiters dopo revisione termini/diritti e cache.
 6. Completare paginazione cursor Jobicy e valutare una landing preset «Lavoro da remoto».
@@ -277,8 +277,20 @@ Dal 13 dicembre 2026 non si pianificano più release separate frontend/backend. 
 - [x] Confronto runtime fornito dall'utente con Backend 5.0.17: corrispondenza esatta dopo normalizzazione spaziatura.
 - [x] Riprodotto URL errato del runtime 5.0.17 e URL corretto della patch 5.0.18.2.
 - [x] Rieseguito QA 5.0.18.2: 55/55 PASS; PHP lint PASS.
-- [ ] Integrare fix runtime/aggregatore nella sola release full-site 5.0.23.
-- [ ] Importare i sorgenti frontend 5.0.22 installati, integrare icona azienda e allineare footer/versione.
-- [ ] QA integrato e un solo deploy/rollback full-site.
+- [x] Integrare fix runtime/aggregatore nella sola release full-site 5.0.23.
+- [x] Importare i sorgenti frontend 5.0.22 installati, integrare icona azienda e allineare footer/versione.
+- [x] QA integrato locale, manifest, SHA-256 e rollback coordinato full-site; [ ] installazione e QA live su AlterVista.
 
 I work package backend 5.0.18.x non vanno installati separatamente.
+
+## Aggiornamento release 5.0.23 — 13 dicembre 2026
+
+- [x] Recuperato e verificato il kit frontend 5.0.22; checksum e struttura ZIP validi.
+- [x] Verificata la baseline backend 5.0.17 sui file runtime.php e aggregate.php forniti dall'utente.
+- [x] Integrato il fix Jobicy remoto e cache v2 nel backend cumulativo.
+- [x] Integrata l'icona azienda SVG accanto al nome e aggiornato JN_VERSION/footer a 5.0.23.
+- [x] Creati un solo PATCH-ROOT full-site (6 file) e un solo rollback a 5.0.22 + 5.0.17 (5 file).
+- [x] QA locale: backend 55/55, frontend PASS, PHP lint 3/3, Node syntax PASS, checksum/ZIP PASS.
+- [ ] Installazione e collaudo live su AlterVista.
+
+Il pacchetto 5.0.23 è preparato ma non installato. Dettaglio: docs/25-RELEASE-5.0.23.md.
