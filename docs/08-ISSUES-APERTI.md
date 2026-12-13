@@ -16,15 +16,15 @@ Priorità: chiusa sul piano funzionale utente. Stato: filtro introdotto nella 5.
 
 La 5.0.18 usa un dataset di 7.893 coordinate comunali indicative, risolve l'origine dalla località cercata o dal GPS esplicito e calcola Haversine per 4/8/16/26/40/80 km. Le località non risolvibili o ambigue sono escluse e conteggiate. La distanza è in linea d'aria e non corrisponde alla distanza stradale o all'indirizzo esatto dell'annuncio. Il Job Alert email viene bloccato lato UI se un raggio è attivo, perché il backend non supporta ancora il criterio. QA locale PASS; l'utente conferma il corretto funzionamento in produzione dopo la release 5.0.21. Resta come limite intrinseco la precisione comunale indicativa.
 
-## JN-003 — Indeed API
-Priorità: alta. Stato: schermata Credentials dell'app mostra Review Status Approved; servizio di ricerca annunci non verificato.
+## JN-003 — Indeed API e accesso Partner Console
+Priorità: alta. Stato: bloccato dall'accesso alla Partner Console per l'account corrente.
 
-La guida ufficiale Indeed documenta OAuth client credentials e GraphQL `jobSearch`, ma mostra un errore quando il client non ha accesso al servizio `job-retrieval-service`. La schermata ricevuta non mostra la scheda APIs and Services. Acquisire screenshot non sensibile della lista servizi e relativi stati. Non inviare client secret o token in chat/GitHub.
+L'app `JobNow Publisher` mostra Review Status Approved nella schermata Credentials, ma la successiva home `console.indeed.com/integrations/home` mostra «Console is only available for approved partners». La stessa schermata dice che, se l'azienda è già approvata, il company lead deve accedere e richiedere l'aggiunta dell'utente come nuovo utente. Finché questo passaggio non è completato, non è possibile verificare `job-retrieval-service` nella scheda APIs and Services. Non sviluppare/attivare l'adapter finché i permessi di lettura annunci non sono provati.
 
-## JN-004 — Altre fonti
-Priorità: media. Stato: ricerca e valutazione.
+## JN-004 — Altre fonti e ATS board-based
+Priorità: media. Stato: registro iniziale endpoint verificati; nessun board ATS attivo in produzione.
 
-Candidati: feed autorizzati e ATS board-based. Valutare copertura Italia, licenza, costo, quota, qualità e attribution.
+Registro creato per Datadog/Airbnb (Greenhouse), Sysdig (Lever) ed Everience (SmartRecruiters). I conteggi sono snapshot 13/12/2026. Per Greenhouse e SmartRecruiters la redistribuzione da parte di un aggregatore terzo richiede ancora verifica dei termini. Dettagli: `docs/18-ATS-BOARD-REGISTRY.md`.
 
 ## JN-005 — Caricamento progressivo 20 annunci
 Priorità: chiusa sul piano funzionale utente. Stato: implementato nella 5.0.19 e incluso nella baseline 5.0.21; installazione e funzionamento confermati dall'utente.
@@ -96,15 +96,15 @@ La patch distingue `raw_count`, `valid_count`, `invalid_count`, `unique_count` e
 
 
 ## JN-019 — RSS/XML feeds e pagine preset
-Priorità: media-alta. Stato: valutazione documentale completata; nessun feed attivato.
+Priorità: media-alta. Stato: valutazione aggiornata; pilot Jobicy JSON preparato nel backend 5.0.17, installazione live pendente.
 
 - Careerjet Publisher dichiara XML Feeds for Jobs; servono condizioni specifiche per Job Now e autorizzazione alla pubblicazione/cache. I termini Job Search API gratuita vietano la creazione di un database/search index o servizio indipendente con i dati e non consentono di conservare link/dati; chiarire anche la conformità dell'integrazione corrente.
-- Remote OK fornisce RSS/JSON pubblici e consente aggregazione pubblica con credito e link a ogni annuncio originale: candidato per pilot.
+- Remote OK: RSS endpoint HTTP 410 nel probe del 13/12/2026; JSON attivo ma 0 località italiane nei primi 100 record. Non promosso a pilot.
 - Monster: nessun RSS outbound pubblico verificato; termini restrittivi, serve licenza.
 - CareerBuilder Jobfeed: uso interno dichiarato; non pubblicare senza licenza aggiuntiva.
 - Arbeitnow: API JSON, non RSS; chiarire i diritti di visualizzazione pubblica/commerciale.
 
-Architettura proposta: feed registry con status autorizzativo, fetcher server-side sicuro, parser RSS/Atom/XML, normalizer e deduplicator comuni, cache/expiry per fonte e preset registry SEO. Nessun feed pending deve essere attivato.
+Jobicy: API JSON pubblica con condizioni esplicite per aggregatori, attribuzione e link-back; backend 5.0.17 preparato con cache 1h e pacing 1 req/sec. Il pilot usa l'aggregatore esistente, non il parser RSS. Il parser generico RSS/Atom/XML e il preset registry SEO restano da sviluppare. Nessuna fonte pending deve essere attivata.
 
 Dettagli: `docs/11-RSS-FEEDS-AND-PRESET-PAGES.md`.
 
@@ -169,5 +169,23 @@ Priorità: media. Stato: correzione inclusa nella 5.0.22; installazione live pen
 - La pulizia è applicata all'ingresso nel buffer, durante merge duplicati, al salvataggio locale e al rendering.
 - Se la descrizione resta vuota dopo la pulizia, il paragrafo viene omesso; non viene inventato un testo sostitutivo.
 - Il metadato `job.contract` usa l'asset esistente `assets/img/ico/jn-time.svg`.
+- Rimossa la dicitura «Aggiornato:» dal testo della data, anche durante il refresh dei tempi relativi.
 - Le icone di data e compenso/RAL restano invariate.
-- QA locale PASS; la verifica visuale della risorsa SVG e il QA live restano da eseguire dopo l'installazione.
+- QA locale PASS; installazione e QA live restano pendenti.
+
+
+## JN-027 — Pilot Jobicy backend 5.0.17
+Priorità: alta. Stato: patch preparata e QA locale superato; installazione su AlterVista pendente.
+
+- Jobicy API JSON `geo=italy`, massimo 100 record per query, tag keyword, link/attribuzione Jobicy.
+- Cache privata TTL 1h con scrittura atomica e pacing 1 req/sec.
+- Normalizzazione contratto, salario, data, azienda e località remota.
+- 30 test deterministici PASS; regressione CareerJet/Jooble/Adzuna PASS.
+- Il cursore opaco oltre i primi 100 record non è ancora implementato.
+
+Dettagli: `docs/19-BACKEND-5.0.17-JOBICY.md`.
+
+## JN-028 — Nuova icona azienda nei metadati
+Priorità: bassa-media. Stato: SVG ricevuto e accodato alla prossima release frontend (target 5.0.23).
+
+L'asset `factory.svg` è 18×18 px, colore originale `#74737E`, SHA-256 `f1ec5eaa872a032100b2cc7c8ae4c310744c757bec126aa4664d77a5bbc398e8`. Va inserito accanto al nome azienda nelle card, mantenendo allineamento e dimensioni coerenti. Non modificare la 5.0.22 già preparata; includere nella prossima release frontend dopo il suo collaudo.
