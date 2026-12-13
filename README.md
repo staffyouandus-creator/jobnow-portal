@@ -7,11 +7,11 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 ## Stato sintetico — 13 dicembre 2026
 
 - **Produzione:** la versione 5.0.14 è l'ultima baseline confermata osservata su AlterVista.
-- **5.0.15:** pacchetto incrementale preparato dalla 5.0.14; installazione live non confermata.
+- **5.0.15:** pacchetto incrementale frontend preparato dalla 5.0.14; installazione live non confermata.
+- **5.0.16:** hotfix backend-only preparato per `api/jn-private/aggregate.php`; installazione live non confermata. È compatibile con il runtime 5.0.14 e non modifica il frontend.
 - **Ricerca geografica:** filtro chilometrico reale non completato.
 - **Provider:** CareerJet, Jooble e Adzuna sono le fonti attuali osservate.
-- **Aggregatore:** il file privato `aggregate.php` è stato recuperato e sottoposto a audit statico e test con fixture; nessuna modifica al codice live è stata eseguita.
-- **Deduplicazione:** rilevata una lacuna sui duplicati cross-provider con URL differenti; correzione e test sono in roadmap.
+- **Aggregatore:** file privato recuperato e sottoposto a audit. La patch 5.0.16 corregge deduplicazione cross-provider, metriche e messaggio quota; QA locale superato.
 - **Indeed:** screenshot dell'app `JobNow Publisher` con Review Status Approved ricevuto; non mostra però la scheda APIs and Services né prova l'accesso a `job-retrieval-service`.
 - **ATS:** Greenhouse, Lever e SmartRecruiters sono candidati board-based; richiedono gli identificativi delle singole aziende e non equivalgono a un aggregatore globale.
 
