@@ -220,3 +220,7 @@ Il kit frontend 5.0.22 fornito dall'utente è stato verificato e usato come base
 La release unificata 5.0.23 è stata costruita con sei file di produzione: index.php, JS aggregatore, CSS, runtime.php, aggregate.php e nuova icona azienda SVG. Il pacchetto include rollback coordinato a frontend 5.0.22 + backend 5.0.17, manifest e checksum.
 
 QA locale: 55/55 test backend PASS, test frontend PASS, PHP lint 3/3 PASS, Node syntax PASS, ZIP patch/rollback e SHA-256 PASS. Nessun deploy remoto eseguito; QA live su AlterVista ancora pendente. Dettaglio: docs/25-RELEASE-5.0.23.md.
+
+### Evidenza live successiva — 13 dicembre 2026, ore 15:22
+
+Screenshot utente della pagina /IT/+/Lavoro-remoto: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100; 160 annunci caricati e 20 visualizzati. La prima card Jobicy riporta «Da remoto · Europa». Il test conferma che Jobicy sta fornendo risultati per il preset remoto sulla pagina pubblica. Lo screenshot non include il footer o i metadati di versione: non attribuire questo esito alla 5.0.23 finché la versione live non è verificata.
