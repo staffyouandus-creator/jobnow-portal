@@ -29,10 +29,12 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [x] Conferma utente: installazione 5.0.17 e funzionamento apparentemente corretto.
 - [ ] Retest visivo indipendente di conteggio provider, multi-select, card/CTA e breadcrumb.
 - [x] Implementare filtro distanza Haversine nella 5.0.18 con coordinate comunali indicative, origine da comune o GPS esplicito e raggi 4/8/16/26/40/80 km.
-- [ ] Installare e collaudare live la 5.0.18; verificare i casi Milano/Sesto San Giovanni/Monza/Bergamo e la gestione delle località non riconosciute.
+- [x] Installazione 5.0.18 confermata dall'utente; riferisce che il filtro geografico sembra funzionare correttamente.
+- [ ] Retest indipendente live della 5.0.18: casi Milano/Sesto San Giovanni/Monza/Bergamo, località non riconosciute, desktop e smartphone.
 - [x] Escludere e conteggiare località non riconosciute o ambigue; disambiguare tramite provincia/regione quando disponibili.
 - [ ] Migliorare copertura con coordinate specifiche dell'annuncio quando i provider le rendono disponibili.
-- [ ] Caricamento progressivo 20 annunci.
+- [x] Implementare nella 5.0.19 il caricamento progressivo manuale di 20 annunci per clic, prima fase client-side sul buffer aggregato.
+- [ ] Installare e collaudare live la 5.0.19 su AlterVista.
 - [ ] Paginazione server-side efficiente, se necessaria.
 - [ ] Completare test accessibilità e responsive.
 
@@ -72,13 +74,13 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [ ] Eventuale area personale e sincronizzazione annunci salvati, previa decisione prodotto.
 
 ## Ordine di esecuzione consigliato
-1. Installare e collaudare il backend hotfix 5.0.16.
-2. Confermare il servizio Indeed effettivamente provisionato.
-3. Sviluppare e collaudare Indeed in modalità test, se il servizio di ricerca è autorizzato.
-4. Costruire il catalogo iniziale di board ATS italiani verificati.
-5. Integrare Greenhouse, Lever e SmartRecruiters in sequenza.
-6. Misurare qualità, copertura, duplicati e latenza.
-7. Completare filtro geografico e caricamento progressivo.
+1. Backend 5.0.16 installato; mantenere il retest indipendente di quote, contatori e resilienza.
+2. Frontend 5.0.18 installato secondo conferma utente; completare retest indipendente del filtro geografico.
+3. Installare e collaudare la 5.0.19 per il caricamento progressivo di 20 annunci.
+4. Verificare nella scheda Indeed APIs and Services il servizio `job-retrieval-service` o l'API di lettura autorizzata.
+5. Sviluppare e collaudare Indeed in modalità test soltanto se il servizio di ricerca è autorizzato.
+6. Costruire il catalogo iniziale di board ATS italiani verificati e integrare Greenhouse, Lever e SmartRecruiters in sequenza.
+7. Misurare qualità, copertura, duplicati e latenza; proseguire con feed RSS/XML e pagine preset autorizzate.
 8. QA complessivo e rilascio stabile.
 
 
@@ -134,6 +136,20 @@ L'utente conferma che 5.0.16 backend e 5.0.17 frontend sono installate e sembran
 - [x] Nessun invio delle coordinate GPS al server o ai provider.
 - [x] Blocco esplicito del Job Alert email quando è attivo un raggio non supportato dal backend.
 - [x] QA locale PHP/JS/CSS e test algoritmo.
-- [ ] Installazione su AlterVista e QA live desktop/mobile.
+- [x] Installazione su AlterVista confermata dall'utente; riferisce che sembra funzionare correttamente.
+- [ ] QA live indipendente desktop/mobile e verifica dei casi geografici.
 
 La 5.0.18 è preparata dalla baseline installata 5.0.17; non è ancora installata. La distanza è indicativa tra coordinate comunali, non distanza stradale né indirizzo esatto. Dettaglio: docs/14-GEO-DISTANCE-5.0.18.md.
+
+
+## P1.3 — Caricamento progressivo 5.0.19
+- [x] Prima visualizzazione limitata a 20 annunci.
+- [x] Pulsante manuale «Carica altri 20 annunci»; rimosso il caricamento automatico via IntersectionObserver.
+- [x] Utilizzo del buffer già caricato prima di richiedere nuove pagine ai provider.
+- [x] Deduplicazione cross-page prima della paginazione visuale.
+- [x] Ordinamento globale per data decrescente prima dello slice.
+- [x] Conteggio distinto tra annunci visualizzati e caricati finora.
+- [x] QA locale con fixture: 45 risultati iniziali, 5 duplicati + 30 nuovi nella pagina successiva, incremento massimo di 20 per clic.
+- [ ] Installazione e QA live 5.0.19.
+
+La patch 5.0.19 sostituisce soltanto `index.php`, `inc/jn-search-results-v5.php` e `assets/js/jn-aggregate-search.js`. Il backend e il contratto `page` esistente restano invariati. La vera paginazione server-side/cursor resta un'ottimizzazione futura, non necessaria per la prima fase.
