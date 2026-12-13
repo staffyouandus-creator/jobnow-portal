@@ -95,3 +95,13 @@ Il feed pubblico Jobicy restituisce annunci recenti nella propria finestra tempo
 Questo documento descrive un work package tecnico interno, non una release autonoma da installare. In seguito alla decisione dell'utente, le correzioni descritte qui confluiranno nella prossima release full-site unica **Job Now 5.0.23**, insieme a tutte le modifiche frontend approvate.
 
 Non installare autonomamente il pacchetto 5.0.18.2. Non consegnare release backend separate. Il fix cache v2 e il runtime 5.0.18.1 devono essere integrati nella build unificata, sottoposti a QA integrato e inclusi nel solo ZIP full-site con rollback coordinato.
+
+## Prova API live e confronto baseline — 13 dicembre 2026, ore 14:52
+
+L'endpoint pubblico Jobicy restituisce 100 annunci con `count=100&geo=italy`, ma 0 con il parametro aggiuntivo `tag=lavoro remoto`.
+
+I sorgenti runtime/aggregate forniti dall'utente corrispondono al pacchetto Backend 5.0.17 dopo normalizzazione della spaziatura. Il runtime 5.0.17 genera il tag letterale; il runtime della patch 5.0.18.2 lo omette per la ricerca remota generica.
+
+Il QA harness incluso nel kit è stato rieseguito: 55/55 PASS; PHP lint runtime, aggregate e QA harness PASS.
+
+Questo documento descrive un work package tecnico interno, non una release installabile autonoma. Il fix confluirà nella sola release full-site 5.0.23.
