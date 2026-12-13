@@ -23,9 +23,10 @@ Portale: https://jobnow.altervista.org/
 - Nell'ultimo screenshot fornito si vedono 60 annunci visualizzati e 60 caricati, con 20 annunci per ciascuna fonte CareerJet, Jooble e Adzuna.
 - Il layout mostra sidebar filtri, colonna centrale risultati e sidebar destra per annunci salvati e avvisi email.
 - Il filtro Fonte multiplo è incluso nella 5.0.17 cumulativa; l'utente riferisce che la release sembra funzionare correttamente.
-- Il filtro Distanza non esegue un calcolo geografico affidabile: le opzioni a raggio erano disabilitate e la logica precedente si basava sulla località testuale.
-- La geolocalizzazione browser ricava la città da coordinate GPS via reverse geocoding; le coordinate non vengono mantenute nel payload finale della ricerca.
-- Il Job Alert è presente nell'interfaccia; la verifica end-to-end di sottoscrizione, conferma email e invio worker resta da completare.
+- Il filtro Distanza è implementato nella patch 5.0.18 con Haversine in linea d'aria, coordinate comunali indicative e raggi 4/8/16/26/40/80 km; la patch è preparata ma non ancora installata.
+- L'origine può essere risolta dal comune digitato oppure acquisita via GPS solo dopo clic esplicito. Le coordinate GPS restano in memoria nel browser e non vengono inviate al server o ai provider; il payload di ricerca continua a usare la località testuale.
+- Le località degli annunci non riconosciute o ambigue vengono escluse e conteggiate; le coordinate comunali sono indicative, non indirizzi esatti o distanze stradali.
+- Il Job Alert è presente nell'interfaccia; la verifica end-to-end di sottoscrizione, conferma email e invio worker resta da completare. Nella 5.0.18 l'invio email è bloccato se è attivo un raggio, perché il backend non supporta ancora quel criterio.
 
 ## Provider
 
