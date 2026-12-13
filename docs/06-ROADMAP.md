@@ -4,13 +4,14 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 
 ## P0 — Stabilità e consolidamento
 - [x] Aggregazione di CareerJet, Jooble e Adzuna (funzionamento osservato).
-- [x] Normalizzazione e deduplicazione URL (presenti nel flusso noto; deduplicazione semantica da correggere).
+- [x] Normalizzazione e deduplicazione URL.
 - [x] Baseline 5.0.14 confermata osservata in produzione.
 - [ ] Confermare live installazione 5.0.15.
 - [x] Recuperare e revisionare il file originale `api/jn-private/aggregate.php`.
 - [x] Eseguire lint PHP e test deterministici dell'orchestrazione con fixture.
-- [ ] Correggere deduplicazione cross-provider per URL differenti e metriche duplicate.
-- [ ] Correggere il messaggio quota che attribuisce al limite giornaliero un blocco che può dipendere dal limite totale.
+- [x] Preparare hotfix 5.0.16 per deduplicazione cross-provider conservativa e metriche raw/valid/invalid/unique/duplicate.
+- [x] Preparare correzione del messaggio quota incoerente con il runtime 5.0.14.
+- [ ] Installare e collaudare live hotfix 5.0.16.
 - [ ] Verifica end-to-end dei limiti locali e dei limiti totali.
 - [ ] QA live su errori provider, timeout e rate limit.
 - [ ] Audit sicurezza credenziali e rotazione chiavi esposte.
@@ -49,8 +50,8 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [ ] Implementare SmartRecruiters Posting API per company identifier verificati, solo annunci pubblici.
 - [ ] Valutare feed pubblici autorizzati Arbeitnow e Remote OK; misurare copertura italiana.
 - [ ] Implementare provider registry/capabilities senza cambiare il contratto dei provider esistenti.
+- [x] Preparare deduplicazione cross-provider conservativa in 5.0.16; collaudo live dopo installazione ancora da eseguire.
 - [ ] Test di resilienza: una fonte/board guasta non deve impedire risultati delle altre.
-- [ ] Deduplicazione cross-provider con regole conservative e test specifici.
 - [ ] Monster: verificare eventuale accordo dati in uscita per job board terzi.
 - [ ] LinkedIn: nessuno scraping o adapter ordinario; rivalutare solo con autorizzazione scritta specifica.
 - [x] Esclusa InfoJobs Italia come fonte attiva: servizio chiuso il 31/12/2025.
@@ -62,12 +63,11 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [ ] Eventuale area personale e sincronizzazione annunci salvati, previa decisione prodotto.
 
 ## Ordine di esecuzione consigliato
-1. Correggere e collaudare deduplicazione e metriche dell'aggregatore.
-2. Correggere il messaggio quota e verificare il flusso end-to-end.
-3. Verificare il servizio Indeed effettivamente provisionato.
-4. Sviluppare e collaudare Indeed in modalità test, se il servizio di ricerca è autorizzato.
-5. Costruire il catalogo iniziale di board ATS italiani verificati.
-6. Integrare Greenhouse, Lever e SmartRecruiters in sequenza.
-7. Misurare qualità, copertura, duplicati e latenza.
-8. Completare filtro geografico e caricamento progressivo.
-9. QA complessivo e rilascio stabile.
+1. Installare e collaudare il backend hotfix 5.0.16.
+2. Confermare il servizio Indeed effettivamente provisionato.
+3. Sviluppare e collaudare Indeed in modalità test, se il servizio di ricerca è autorizzato.
+4. Costruire il catalogo iniziale di board ATS italiani verificati.
+5. Integrare Greenhouse, Lever e SmartRecruiters in sequenza.
+6. Misurare qualità, copertura, duplicati e latenza.
+7. Completare filtro geografico e caricamento progressivo.
+8. QA complessivo e rilascio stabile.
