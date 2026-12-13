@@ -81,6 +81,11 @@ Il test browser non permette di identificare da solo la causa esatta della quota
 - Cache-busting CSS/JS e footer alimentati dalla stessa costante JN_VERSION: PASS.
 - ZIP patch e rollback verificati; manifest e SHA-256 generati: PASS.
 
-**QA live parziale/bloccato:** il controllo browser del 13/12/2026 mostra la ricerca bloccata dall'errore quota per tutte le fonti. La lista è vuota e non sono presenti card nel DOM; la nuova CTA e la card non possono essere collaudate live finché il blocco quota non viene risolto. La versione frontend attualmente installata non è stata identificata con certezza dal markup osservato. La 5.0.17 è preparata, non installata.
+**QA live al momento della preparazione:** il controllo browser del 13/12/2026 mostrava la ricerca bloccata dall'errore quota per tutte le fonti; la nuova CTA e le card non erano quindi verificabili. Successivamente l'utente ha confermato l'installazione di 5.0.16 e 5.0.17 e riferisce che entrambe sembrano funzionare correttamente. Non è stato eseguito un nuovo test browser indipendente dopo tale conferma.
 
 Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
+
+
+## Aggiornamento QA utente — 13 dicembre 2026
+
+L'utente comunica che la 5.0.16 backend e la 5.0.17 frontend sono installate su AlterVista e «sembra funzioni tutto correttamente». Registrare come conferma funzionale dell'utente, non come esito di un nuovo collaudo browser autonomo. Il precedente errore quota resta nel log storico; non è stata determinata la sua causa radice. Da completare quando utile: retest indipendente post-installazione, verifica card/CTA, breadcrumb, footer versione e responsive desktop/mobile.
