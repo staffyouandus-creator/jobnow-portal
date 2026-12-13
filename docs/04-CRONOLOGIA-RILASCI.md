@@ -57,3 +57,10 @@ La 5.0.19 mostra al massimo 20 annunci iniziali. Il pulsante manuale «Carica al
 ## Conferma installazione 5.0.21 — 13 dicembre 2026
 
 L'utente ha confermato che dopo l'installazione della 5.0.21 tutto funziona correttamente. In particolare sono chiusi, secondo verifica funzionale dell'utente, il problema dei link delle quattro directory del footer e l'aggiornamento delle icone di data e compenso/RAL. La baseline frontend operativa registrata è 5.0.21; il backend resta 5.0.16. La conferma utente non viene presentata come esito di un nuovo collaudo browser autonomo.
+
+
+## Release frontend 5.0.22 — preparata, installazione pendente
+
+Baseline: frontend 5.0.21; backend 5.0.16 invariato.
+
+La patch sostituisce tre file frontend: `index.php`, `assets/js/jn-aggregate-search.js`, `assets/css/jn-home-v5.css`. Rimuove i placeholder di template non risolti dalle descrizioni in ingresso e al rendering, non mostra il paragrafo quando resta soltanto un token, e usa l'asset già presente `assets/img/ico/jn-time.svg` per il metadato `job.contract`. Le icone gialle di data e RAL restano separate e invariate. QA locale PASS; installazione e QA live pendenti. Pacchetto completo con rollback 5.0.21, manifest e checksum SHA-256. Dettaglio: `docs/17-RELEASE-5.0.22.md`.
