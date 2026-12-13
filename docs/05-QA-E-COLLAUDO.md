@@ -21,6 +21,33 @@
 - Link footer e navbar.
 - Verifica log e contatori senza esporre credenziali.
 
+## Test aggregatore 13 dicembre 2026 — hotfix 5.0.16
+
+QA locale eseguito con il runtime estratto dal pacchetto 5.0.14, configurazione fittizia e transport injection. Nessuna chiamata API reale e nessun deploy AlterVista.
+
+### Risultati
+- PHP lint su `aggregate.php` e runtime 5.0.14: PASS.
+- CareerJet, Jooble e Adzuna normalizzati con fixture: PASS.
+- Tutti i provider disponibili, payload e ordinamento: PASS.
+- Provider Adzuna HTTP 503 isolato, risultati CareerJet/Jooble mantenuti e `partial=true`: PASS.
+- Paginazione `has_next` propagata: PASS.
+- `daily_limit=0` continua a consentire richieste con runtime 5.0.14: PASS.
+- URL equivalenti dopo rimozione parametri tracking: deduplicati: PASS.
+- URL differenti con fingerprint titolo/azienda/località e descrizioni coerenti: deduplicati; link di entrambe le fonti mantenuti: PASS.
+- Stesso titolo/azienda/località ma descrizioni incompatibili: non fusi: PASS.
+- Due annunci dello stesso provider con URL diversi: non fusi dal fingerprint: PASS.
+- `source_count` conta le fonti distinte e gli URL originali restano in `sources`: PASS.
+- Metriche: fixture con 4 record grezzi, 2 validi, 2 non validi, 1 unico e 1 duplicato: PASS.
+- Invarianti `raw_count = valid_count + invalid_count` e `valid_count = unique_count + duplicates_removed`: PASS.
+- Limite totale raggiunto: messaggio aggregato non dichiara erroneamente un limite giornaliero: PASS.
+- ZIP patch/rollback: percorso interno verificato; il patch ZIP contiene soltanto `api/jn-private/aggregate.php`: PASS.
+- SHA-256, manifest e release kit verificati: PASS.
+
+### Stato
+<badge color="success">QA locale superato</badge>
+
+**Non ancora verificato:** installazione su AlterVista, comportamento live dei tre provider, tempi reali, OPcache e compatibilità con eventuali differenze tra il file live e il sorgente caricato.
+
 ## Test footer 13 dicembre 2026
 È stata eseguita una sessione browser automatizzata sulla pagina:
 https://jobnow.altervista.org/IT/Milano
@@ -31,19 +58,4 @@ I quattro link nella colonna "Cerca lavoro" sono stati cliccati e hanno navigato
 - Offerte di lavoro per luogo → https://jobnow.altervista.org/localita/
 - Offerte di lavoro per azienda → https://jobnow.altervista.org/aziende/
 
-L'automazione non ha rilevato pointer-events:none, attributi disabled, link nascosti o overlay che intercettino il click nella sessione testata.
-
-Esito: problema non riprodotto nel test automatizzato. La segnalazione utente resta aperta. Serve test sulla stessa viewport/browser/sessione dell'utente, perché un test positivo in ambiente separato non dimostra che il problema non esista sul suo dispositivo.
-
-## QA 5.0.15
-Il pacchetto è stato accompagnato da report locale che dichiara:
-- PHP lint: PASS;
-- JavaScript syntax: PASS;
-- CSS parse: PASS;
-- controlli strutturali conteggio e multi-select: PASS;
-- integrità ZIP/checksum: PASS.
-
-Non è stato eseguito un collaudo live 5.0.15 e la sua installazione non è confermata.
-
-## Limiti del QA storico
-Alcuni report delle versioni 5.0.13–5.0.15 sono stati prodotti prima di ricevere tutti i sorgenti backend necessari. Non usarli come prova di collaudo end-to-end del motore aggregato.
+Il test non chiude la segnalazione dell'utente, perché il problema non è stato riprodotto nell'ambiente automatizzato.
