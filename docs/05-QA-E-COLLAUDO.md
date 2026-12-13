@@ -172,3 +172,20 @@ Il PHP locale non dispone dell'estensione cURL; l'integrazione è stata verifica
 **QA live:** PENDING installazione backend 5.0.17 su AlterVista. Verificare badge Jobicy, offerte remote, link originale, filtro Distanza, cache e caricamento progressivo 20-per-clic.
 
 Il sorgente backend privato non viene pubblicato su GitHub. Dettagli: `docs/19-BACKEND-5.0.17-JOBICY.md`.
+
+## QA locale backend 5.0.18 — API Recovery & Search Relevance — 13 dicembre 2026
+
+- PHP lint su runtime.php, aggregate.php e QA script: PASS.
+- Policy effettiva CareerJet/Jooble/Adzuna: daily_limit=0, total_limit=1000, min_interval=3: PASS.
+- Conservazione mode e credenziali dal config privato: PASS.
+- Contatori esistenti CareerJet 446, Jooble 507, Adzuna 255 incrementati senza reset: PASS.
+- Blocco al totale 1.000 e enforcement di un eventuale limite giornaliero positivo: PASS.
+- Pacing a +1 secondo bloccato e +3 secondi consentito: PASS.
+- Jobicy mantiene il proprio pacing di 1 secondo; HTTP 429 esterno continua a essere restituito come errore: PASS.
+- Jobicy escluso dalle ricerche per città fisica e incluso per ricerche remote, generiche e Italia-wide: PASS.
+- Aggregatore con trasporto simulato: tre provider location-aware per città e quattro provider per ricerca remote: PASS.
+- 43 test deterministici complessivi superati.
+
+Nessuna chiamata reale ai provider, nessun deploy e nessun collaudo browser live eseguiti. Il QA live resta pendente dopo l'installazione su AlterVista.
+
+Dettaglio: `docs/20-BACKEND-5.0.18-API-RECOVERY.md`.
