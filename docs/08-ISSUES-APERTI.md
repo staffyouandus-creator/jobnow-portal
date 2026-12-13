@@ -17,9 +17,9 @@ Priorità: alta. Stato: da implementare correttamente.
 Il flusso GPS recupera la località tramite reverse geocoding ma perde le coordinate prima della ricerca. Il filtro storico confronta località testuali e non calcola un raggio. Richiesti raggi 4/8/16/26/40/80 km. Servono coordinate di origine e annunci, fonte geografica affidabile e test Haversine.
 
 ## JN-003 — Indeed API
-Priorità: alta. Stato: API dichiarate approvate dall'utente; documentazione tecnica non ancora acquisita.
+Priorità: alta. Stato: schermata Credentials dell'app mostra Review Status Approved; servizio di ricerca annunci non verificato.
 
-La guida ufficiale Indeed documenta OAuth client credentials e GraphQL `jobSearch`, ma mostra un errore quando il client non ha accesso al servizio `job-retrieval-service`. Confermare questo permesso per l'app Job Now, acquisire schema e condizioni autorizzate. Non inviare client secret o token in chat/GitHub.
+La guida ufficiale Indeed documenta OAuth client credentials e GraphQL `jobSearch`, ma mostra un errore quando il client non ha accesso al servizio `job-retrieval-service`. La schermata ricevuta non mostra la scheda APIs and Services. Acquisire screenshot non sensibile della lista servizi e relativi stati. Non inviare client secret o token in chat/GitHub.
 
 ## JN-004 — Altre fonti
 Priorità: media. Stato: ricerca e valutazione.
@@ -37,9 +37,9 @@ Priorità: alta. Stato: installazione non confermata.
 Verificare versione CSS/JS e markup live, quindi testare conteggio provider e multi-select su desktop/mobile.
 
 ## JN-007 — Quote locali e runtime aggregatore
-Priorità: alta. Stato: audit end-to-end incompleto.
+Priorità: alta. Stato: verifica end-to-end ancora da completare.
 
-Il runtime contenuto nella patch 5.0.14 disattiva il limite giornaliero locale e conserva il limite totale e il pacing. Il runtime standalone caricato separatamente è più vecchio e ha logica diversa: non usarlo come base. Completare verifica con l'orchestratore.
+Il runtime contenuto nella patch 5.0.14 disattiva il limite giornaliero locale e conserva il limite totale e il pacing. Il messaggio di errore dell'aggregatore che parla di limite giornaliero è incoerente con questa logica e va corretto. Il runtime standalone caricato separatamente è più vecchio e ha logica diversa: non usarlo come base.
 
 ## JN-008 — Job Alert e notifiche
 Priorità: media. Stato: UI presente, QA end-to-end incompleto.
@@ -67,9 +67,9 @@ Priorità: bassa. Stato: non disponibile per nuova integrazione API sulla base d
 Non usare endpoint legacy o scraping. Rivalutare solo con feed/licenza autorizzata e conferma contrattuale.
 
 ## JN-013 — Sorgente orchestratore aggregato mancante
-Priorità: bloccante. Stato: file non presente nei sorgenti disponibili.
+Priorità: chiusa. Stato: file ricevuto e audit completato il 13/12/2026.
 
-`api/jn-aggregate-search.php` richiede `api/jn-private/aggregate.php` e invoca `jn_aggregate_search()`. Senza il file originale non si possono collegare in sicurezza nuovi provider né verificare fan-out, errori parziali, deduplicazione, paginazione e schema JSON. Richiedere il file originale, senza `config.php`.
+Il file originale `api/jn-private/aggregate.php` è stato ricevuto separatamente, sottoposto a `php -l` e a test deterministici con fixture. Non è stato committato nel repository pubblico perché è sorgente privato del portale. Le criticità residue di deduplicazione e metriche sono tracciate in JN-017.
 
 ## JN-014 — Baseline runtime
 Priorità: alta. Stato: baseline 5.0.14.
@@ -82,6 +82,16 @@ Priorità: alta per copertura ATS. Stato: da costruire.
 Greenhouse e Lever richiedono il board token/site di ciascuna azienda; SmartRecruiters richiede companyIdentifier. Non è documentata una directory universale di aziende per questi endpoint. Creare un catalogo verificato di career page e identificativi, evitando tenant inventati e annunci interni.
 
 ## JN-016 — Indeed job retrieval permission
-Priorità: bloccante per attivazione Indeed. Stato: da confermare.
+Priorità: bloccante per attivazione Indeed. Stato: prova incompleta.
 
-La documentazione ufficiale mostra che `jobSearch` può restituire un errore se l'app non dispone di `job-retrieval-service`. Acquisire screenshot/documentazione non sensibile della Partner Console che mostri i servizi autorizzati. Non condividere client secret, token o codici.
+La schermata dell'app `JobNow Publisher` mostra `Review Status: Approved`, ma non mostra la scheda APIs and Services. La documentazione Indeed distingue l'approvazione/credenziali dell'app dal provisioning dei singoli servizi. Acquisire schermata della scheda APIs and Services e verificare esplicitamente `job-retrieval-service` o un'API di ricerca/lettura annunci equivalente.
+
+## JN-017 — Deduplicazione cross-provider con URL differenti
+Priorità: alta. Stato: riprodotto con fixture.
+
+L'aggregatore scarta i record senza URL valido prima di invocare `jn_aggregate_job_key()`. Di conseguenza il ramo fingerprint basato su titolo/azienda/località non è raggiungibile per i record inclusi. Due fonti che restituiscono lo stesso annuncio con URL differenti restano due risultati. Occorre introdurre una chiave secondaria conservativa, mantenendo i link di tutte le fonti e proteggendo contro falsi positivi (stesso titolo/azienda/località ma posizioni diverse). Aggiungere fixture di regressione.
+
+## JN-018 — Metriche duplicati e messaggio quota aggregatore
+Priorità: media. Stato: riprodotto/staticamente verificato.
+
+`duplicates_removed` è calcolato come `raw_count - unique_count`, per cui può includere record scartati per URL/titolo non validi e non soltanto duplicati. Inoltre, quando tutti i provider falliscono con `quota_limit`, il messaggio parla di limite giornaliero, ma nel runtime 5.0.14 il limite giornaliero locale è disabilitato e il limite attivo è quello totale. Correggere entrambi e aggiungere test.
