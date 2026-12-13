@@ -129,3 +129,11 @@ Dopo installazione verificare:
 7. pacing, risposte HTTP e comportamento desktop/mobile.
 
 Non dichiarare la release live finché questi controlli non sono stati eseguiti su AlterVista.
+
+## Osservazione live e hotfix 5.0.18.1
+
+Gli screenshot utente del 13 dicembre mostrano tre fonti location-aware attive nella ricerca Milano e Jobicy escluso, come previsto. Nella ricerca «Lavoro remoto» Jobicy è presente ma mostra zero annunci.
+
+L'audit ha individuato un difetto nel builder della richiesta: la stringa sintetica «Lavoro remoto» veniva inviata come parametro `tag`. Il parametro Jobicy è un filtro full-text e non deve contenere la modalità remota generica. La correzione è stata isolata in un hotfix runtime-only 5.0.18.1, con test e rollback separati. Consultare `docs/21-BACKEND-5.0.18.1-JOBICY-REMOTE-QUERY.md`.
+
+La 5.0.18 resta la release di recovery quote e pertinenza geografica; non sovrascrivere i suoi due file con una copia parziale diversa. Per il hotfix 5.0.18.1 sostituire soltanto `runtime.php`.
