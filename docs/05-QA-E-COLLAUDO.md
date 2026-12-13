@@ -105,3 +105,18 @@ L'utente comunica che la 5.0.16 backend e la 5.0.17 frontend sono installate su 
 **QA live:** non eseguito; la 5.0.18 è preparata ma non installata su AlterVista. Il retest live deve verificare il caricamento dataset nel browser, i sei raggi, GPS esplicito, annunci con località ambigue, Job Alert e responsive desktop/mobile.
 
 Dettaglio: `docs/14-GEO-DISTANCE-5.0.18.md`.
+
+
+## Conferma funzionale utente — release 5.0.21
+
+Dopo l'installazione della 5.0.21 su AlterVista, l'utente comunica: «Adesso funziona tutto correttamente».
+
+La conferma chiude sul piano operativo utente le segnalazioni relative a:
+- navigazione delle quattro directory nella colonna footer «Cerca lavoro»;
+- integrazione dei link Privacy Policy e Cookie Policy con il nuovo identificativo Iubenda `67725681` e loader condiviso;
+- visualizzazione della versione aggiornata nel footer;
+- nuove icone gialle SVG per data di pubblicazione e compenso/RAL;
+- caricamento progressivo di 20 annunci per clic, incluso cumulativamente;
+- mantenimento del filtro geografico Haversine.
+
+**Classificazione:** conferma funzionale dell'utente su produzione. Non equivale a un nuovo test browser autonomo né a un test responsive completo, che non vengono dichiarati eseguiti in questa sessione.
