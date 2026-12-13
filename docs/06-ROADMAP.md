@@ -269,3 +269,16 @@ Dal 13 dicembre 2026 non si pianificano più release separate frontend/backend. 
 - [ ] Installare e verificare la 5.0.23 come singola operazione.
 
 **Blocco installazione:** non installare separatamente i pacchetti backend 5.0.18, 5.0.18.1 o 5.0.18.2. Sono riferimenti tecnici interni e i relativi fix confluiranno nel pacchetto unico 5.0.23.
+
+## Diagnosi Jobicy confermata — 13 dicembre 2026
+
+- [x] Prova API senza `tag`: 100 annunci.
+- [x] Prova API con `tag=lavoro remoto`: 0 annunci.
+- [x] Confronto runtime fornito dall'utente con Backend 5.0.17: corrispondenza esatta dopo normalizzazione spaziatura.
+- [x] Riprodotto URL errato del runtime 5.0.17 e URL corretto della patch 5.0.18.2.
+- [x] Rieseguito QA 5.0.18.2: 55/55 PASS; PHP lint PASS.
+- [ ] Integrare fix runtime/aggregatore nella sola release full-site 5.0.23.
+- [ ] Importare i sorgenti frontend 5.0.22 installati, integrare icona azienda e allineare footer/versione.
+- [ ] QA integrato e un solo deploy/rollback full-site.
+
+I work package backend 5.0.18.x non vanno installati separatamente.
