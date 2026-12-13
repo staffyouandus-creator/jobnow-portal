@@ -112,9 +112,9 @@ Dettagli: `docs/11-RSS-FEEDS-AND-PRESET-PAGES.md`.
 
 
 ## JN-020 — Versione discreta nel footer
-Priorità: bassa, pianificata per la prossima release. Stato: requisito UX/UI approvato dall'utente.
+Priorità: bassa. Stato: implementata nel pacchetto frontend 5.0.17; installazione live pendente.
 
-Aggiungere Job Now vX.Y.Z nella riga inferiore del footer, accanto al copyright; testo secondario di 11–12 px, colore tenue, nessuna nuova riga o colonna. Il valore deve provenire da un'unica fonte/version constant e coincidere con la release realmente installata. Non applicare come modifica separata alla 5.0.16.
+La 5.0.17 aggiunge Job Now v5.0.17 nella riga inferiore del footer, accanto al copyright, in testo secondario di circa 11 px. La versione è definita una sola volta in JN_VERSION e riutilizzata per cache-busting CSS/JS. Verificare la dicitura dopo l'installazione. Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
 
 ## JN-021 — Blocco quota pubblico dopo 5.0.16
 Priorità: bloccante. Stato: riprodotto nel QA browser pubblico del 13/12/2026.
@@ -122,3 +122,16 @@ Priorità: bloccante. Stato: riprodotto nel QA browser pubblico del 13/12/2026.
 La pagina risultati Milano mostra il messaggio di limite richieste per tutte le fonti pubbliche; CareerJet, Jooble e Adzuna risultano non disponibili e non vengono restituiti annunci. Il test pubblico non identifica da solo se siano saturi daily_limit, total_limit o contatori persistenti, né esclude una differenza tra runtime/config installati e baseline attesa. Richiedere e confrontare copie live di runtime.php, aggregate.php, config.php con soli segreti oscurati e quota-state.php con i soli contatori. Non azzerare contatori né disattivare limiti totali o pacing alla cieca.
 
 Dettaglio: docs/12-QA-LIVE-5.0.16.md.
+
+  
+## JN-022 — Pulizia card, breadcrumb e heading rail
+Priorità: media. Stato: implementata nel pacchetto frontend 5.0.17; installazione e QA live pendenti.
+
+- Rimuovere i link correlati «Offerte simili per…» e «Altre offerte a…» dalle card e la classe jn5-job-card-links.
+- Conservare l'espansione delle descrizioni lunghe con wrapper jn5-job-description-more.
+- CTA primaria jn5-job-open: «Vai all'offerta di lavoro», mantenendo URL originale e apertura in nuova scheda.
+- Uniformare jn5-saved-rail-heading a jn5-alert-rail-heading.
+- Spostare jn5-location-hierarchy dalla sidebar alla colonna centrale come breadcrumb semantica.
+- QA locale superato. QA live delle card non eseguibile mentre la ricerca è bloccata dalla quota per tutte le fonti.
+
+Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
