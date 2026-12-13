@@ -31,15 +31,15 @@ Priorità: media. Stato: da sviluppare.
 
 Pulsante "Carica altri 20 annunci", conteggio caricati/visualizzati, deduplicazione e ordinamento globale. Evitare nuove richieste ai provider a ogni click.
 
-## JN-006 — QA live 5.0.15
-Priorità: alta. Stato: installazione non confermata.
+## JN-006 — QA live 5.0.15 e 5.0.16
+Priorità: alta. Stato: pacchetti preparati; installazione non confermata.
 
-Verificare versione CSS/JS e markup live, quindi testare conteggio provider e multi-select su desktop/mobile.
+Verificare versione CSS/JS e markup live per 5.0.15; installare il solo aggregatore 5.0.16 e testare risultati, fonti, deduplicazione e messaggi quota.
 
 ## JN-007 — Quote locali e runtime aggregatore
 Priorità: alta. Stato: verifica end-to-end ancora da completare.
 
-Il runtime contenuto nella patch 5.0.14 disattiva il limite giornaliero locale e conserva il limite totale e il pacing. Il messaggio di errore dell'aggregatore che parla di limite giornaliero è incoerente con questa logica e va corretto. Il runtime standalone caricato separatamente è più vecchio e ha logica diversa: non usarlo come base.
+Il runtime contenuto nella patch 5.0.14 disattiva il limite giornaliero locale e conserva il limite totale e il pacing. La patch 5.0.16 corregge il messaggio aggregato per `quota_limit`, ma il flusso live deve ancora essere verificato. Il runtime standalone caricato separatamente è più vecchio e ha logica diversa: non usarlo come base.
 
 ## JN-008 — Job Alert e notifiche
 Priorità: media. Stato: UI presente, QA end-to-end incompleto.
@@ -49,7 +49,7 @@ Verificare double opt-in, invio worker, Cron, disiscrizione e Web Push separatam
 ## JN-009 — Accesso LinkedIn
 Priorità: media. Stato: non idoneo all'aggregazione ordinaria sulla base dei termini/API consultati.
 
-Le API ufficiali individuate sono orientate alla pubblicazione/gestione annunci verso LinkedIn, non al recupero del catalogo per un aggregatore esterno. I termini API vietano scraping e commistione non autorizzata con dati di terze parti. Nessuno sviluppo scraping. Rivalutare solo con accordo scritto esplicito che autorizzi ricerca e aggregazione in Job Now.
+Le API ufficiali individuate sono orientate alla pubblicazione/gestione annunci verso LinkedIn, non al recupero del catalogo per un aggregatore esterno. I termini API vietano scraping e commistione non autorizzata di dati di terze parti. Nessuno sviluppo scraping. Rivalutare solo con accordo scritto esplicito che autorizzi ricerca e aggregazione in Job Now.
 
 ## JN-010 — Accesso Monster
 Priorità: media. Stato: partnership da esplorare.
@@ -69,7 +69,7 @@ Non usare endpoint legacy o scraping. Rivalutare solo con feed/licenza autorizza
 ## JN-013 — Sorgente orchestratore aggregato mancante
 Priorità: chiusa. Stato: file ricevuto e audit completato il 13/12/2026.
 
-Il file originale `api/jn-private/aggregate.php` è stato ricevuto separatamente, sottoposto a `php -l` e a test deterministici con fixture. Non è stato committato nel repository pubblico perché è sorgente privato del portale. Le criticità residue di deduplicazione e metriche sono tracciate in JN-017.
+Il file originale `api/jn-private/aggregate.php` è stato ricevuto separatamente, sottoposto a `php -l` e a test deterministici con fixture. Non è stato committato nel repository pubblico perché è sorgente privato del portale.
 
 ## JN-014 — Baseline runtime
 Priorità: alta. Stato: baseline 5.0.14.
@@ -87,11 +87,11 @@ Priorità: bloccante per attivazione Indeed. Stato: prova incompleta.
 La schermata dell'app `JobNow Publisher` mostra `Review Status: Approved`, ma non mostra la scheda APIs and Services. La documentazione Indeed distingue l'approvazione/credenziali dell'app dal provisioning dei singoli servizi. Acquisire schermata della scheda APIs and Services e verificare esplicitamente `job-retrieval-service` o un'API di ricerca/lettura annunci equivalente.
 
 ## JN-017 — Deduplicazione cross-provider con URL differenti
-Priorità: alta. Stato: riprodotto con fixture.
+Priorità: alta. Stato: correzione implementata nella patch 5.0.16; installazione live pendente.
 
-L'aggregatore scarta i record senza URL valido prima di invocare `jn_aggregate_job_key()`. Di conseguenza il ramo fingerprint basato su titolo/azienda/località non è raggiungibile per i record inclusi. Due fonti che restituiscono lo stesso annuncio con URL differenti restano due risultati. Occorre introdurre una chiave secondaria conservativa, mantenendo i link di tutte le fonti e proteggendo contro falsi positivi (stesso titolo/azienda/località ma posizioni diverse). Aggiungere fixture di regressione.
+La patch mantiene URL normalizzato come chiave primaria e aggiunge un fingerprint titolo/azienda/località con controllo conservativo su descrizione/data. Due fonti possono essere unite solo se la descrizione è identica o sufficientemente sovrapposta; se manca una descrizione è richiesta la stessa data. Non vengono fuse tramite fingerprint due offerte dello stesso provider. I link originali delle fonti vengono conservati. Test fixture superati; serve collaudo live dopo l'installazione.
 
 ## JN-018 — Metriche duplicati e messaggio quota aggregatore
-Priorità: media. Stato: riprodotto/staticamente verificato.
+Priorità: media. Stato: correzione implementata nella patch 5.0.16; installazione live pendente.
 
-`duplicates_removed` è calcolato come `raw_count - unique_count`, per cui può includere record scartati per URL/titolo non validi e non soltanto duplicati. Inoltre, quando tutti i provider falliscono con `quota_limit`, il messaggio parla di limite giornaliero, ma nel runtime 5.0.14 il limite giornaliero locale è disabilitato e il limite attivo è quello totale. Correggere entrambi e aggiungere test.
+La patch distingue `raw_count`, `valid_count`, `invalid_count`, `unique_count` e `duplicates_removed`, con invarianti verificate tramite fixture. Il messaggio per il limite di richieste non attribuisce più il blocco al limite giornaliero. Serve confermare il comportamento live dopo l'installazione.
