@@ -1,0 +1,66 @@
+# 02 — Decisioni UX/UI
+
+## Pagina risultati
+
+### Struttura generale
+- Layout desktop a tre colonne: filtri rapidi a sinistra, risultati al centro, strumenti utente a destra.
+- Il form di ricerca deve precedere feedback geolocalizzazione e riepilogo.
+- Nessun selettore manuale "Ordina per": ordinamento automatico per data decrescente.
+- Provider status compatto e discreto.
+- La colonna destra mantiene "Annunci salvati" e il box Job Alert via email.
+
+### Riepilogo e provider
+- Il titolo della ricerca resta nella parte alta della colonna centrale.
+- Conteggio risultati accanto ai badge di stato provider, nella stessa riga quando c'è spazio.
+- Conteggio in parentesi, stesso ordine di grandezza tipografico dei badge, colore secondario e peso normale.
+- Se lo spazio non basta, il conteggio può andare a capo naturalmente; non deve essere forzato su una riga separata.
+
+### Toolbar
+- Controlli principali: Distanza, Data di pubblicazione, Fonte.
+- Job Alert allineato a destra sulla riga dei controlli, con comportamento responsive.
+- Filtro Fonte a selezione multipla tramite checkbox.
+- Tutte le fonti selezionate per default.
+- Ogni fonte può essere selezionata/deselezionata indipendentemente.
+- Comando "Seleziona tutte" e, se utile, "Deseleziona tutte".
+- La combinazione delle fonti deve filtrare localmente i risultati già acquisiti, senza invocare nuove ricerche a ogni click.
+
+### Distanza
+- Deve essere un filtro geografico reale, non un confronto di stringhe.
+- Raggi previsti: 4, 8, 16, 26, 40 e 80 km, oltre a "Qualsiasi distanza" e "Solo località" se semanticamente mantenuti.
+- Coordinate origine e coordinate località annuncio devono essere affidabili.
+- Distanza calcolata in linea d'aria con formula Haversine, salvo diversa scelta documentata.
+- Le località ambigue o non geocodificabili non devono ricevere coordinate inventate.
+- Chiarire UX per annunci senza coordinate: escluderli dal filtro a raggio e indicare quanti non sono geolocalizzabili, oppure una regola esplicita concordata.
+
+### Caricamento risultati
+- Obiettivo: mostrare 20 annunci per volta.
+- Pulsante "Carica altri 20 annunci", non scroll infinito.
+- Ordinamento globale per data decrescente.
+- Conteggio "visualizzati" separato da "caricati finora".
+- Deduplicazione prima della paginazione, per evitare duplicati tra pagine.
+- Prima fase può essere client-side se l'aggregatore continua a restituire un set completo limitato; la vera paginazione server-side richiede cursor/paginazione e gestione stabile delle fonti.
+
+### Spaziature e navbar
+- Ridurre spazi verticali superflui.
+- Non comprimere padding interno dei campi di input e pulsanti.
+- Rimuovere il bordo blu anomalo sotto "Ricerca offerte di lavoro" nelle pagine risultati, senza rompere lo stato attivo della navbar sulle altre pagine.
+- Evitare messaggi duplicati: se jn5-search-state spiega l'errore, non mostrare anche una dicitura equivalente nel conteggio.
+
+## Footer
+- Quattro colonne: brand, Cerca lavoro, Privacy, Job Now.
+- Link directory: Ricerche frequenti, Offerte di lavoro per parola chiave, Offerte di lavoro per luogo, Offerte di lavoro per azienda.
+- L'utente riferisce che i link della colonna "Cerca lavoro" non sono cliccabili.
+- Test browser automatizzato 13/12/2026: tutti e quattro i link sono stati cliccati con successo e hanno navigato alle directory:
+  - /ricerche-frequenti/
+  - /parole-chiave/
+  - /localita/
+  - /aziende/
+- Il difetto resta da riprodurre nel browser dell'utente. Non considerare il problema risolto soltanto perché il test automatizzato è riuscito.
+- Prossimo debug: verificare sovrapposizioni/stacking context, pointer-events, overlay, dimensioni dei link, scroll container, estensioni browser, comportamento touch e URL effettivi nella sessione dell'utente.
+- Iubenda: link Cookie Policy e Privacy Policy devono aprire documenti validi in modo affidabile; verificare il comportamento live dopo la modifica da embed a link standard.
+
+## Accessibilità e responsive
+- Checkbox con label cliccabile e stato leggibile da tastiera.
+- Menu fonte con focus management, Escape, click esterno e aria-expanded.
+- Barra provider e conteggio con wrap naturale.
+- Mobile: controlli impilati senza sovrapposizioni.
