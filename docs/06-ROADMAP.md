@@ -97,15 +97,14 @@ La roadmap dettagliata, inclusi i vincoli di sicurezza e caching, è in `docs/11
 ## P0.1 — Diagnosi live 5.0.16
 - [x] Installazione backend 5.0.16 confermata dall'utente.
 - [x] Collaudo browser pubblico eseguito.
-- [ ] Risolvere il blocco quota che interessa tutte le fonti pubbliche; identificare prima la causa dai file live e dai contatori.
-- [ ] Confrontare runtime e aggregatore installati con le versioni esatte del release kit 5.0.14/5.0.16.
-- [ ] Verificare la semantica di daily_limit=0, i valori total_limit e i contatori persistenti per ciascun provider.
-- [ ] Ripetere QA live dopo la correzione, senza aggirare pacing o limiti esterni.
+- [x] Conferma utente successiva: il backend 5.0.16 sembra funzionare correttamente.
+- [ ] Retest browser indipendente dei risultati, provider e contatori dopo la conferma utente.
+- [ ] Se il blocco quota ricompare, confrontare runtime/configurazione/contatori live prima di intervenire.
 
-Il test del 13/12/2026 è fallito per errore quota pubblico. Non segnare il backend 5.0.16 come collaudato live finché il blocco non è risolto e il test non viene ripetuto.
+Il test del 13/12/2026 aveva rilevato un errore quota; successivamente l'utente ha riferito funzionamento apparentemente corretto. La causa radice del precedente evento non è stata isolata.
 
-## Requisito UX/UI prossima release
-- [ ] Aggiungere Job Now vX.Y.Z in modo discreto nella riga copyright del footer (11–12 px, colore secondario, nessuna nuova riga/colonna), alimentato da un'unica fonte di versione e coerente con il pacchetto installato.
+## Requisito UX/UI footer — completato nella 5.0.17
+- [x] Aggiungere Job Now v5.0.17 in modo discreto nella riga copyright, alimentato da JN_VERSION.
 
   
 ## P1.1 — Release UI 5.0.17
