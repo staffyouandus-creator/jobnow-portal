@@ -58,3 +58,9 @@ Nessuna chiamata API reale è stata eseguita; i test usano trasporto simulato. I
 5. Eseguire «Sviluppatore remoto» per verificare la conservazione della keyword effettiva.
 
 Il numero di offerte non è garantito: l'API pubblica Jobicy restituisce le offerte compatibili con i filtri e la finestra temporale del feed. Se dopo il fix il conteggio resta zero, verificare risposta upstream, cache e stato del provider senza introdurre filtri artificiali.
+
+## Follow-up: cache legacy e release cumulativa 5.0.18.2
+
+La verifica live della ricerca «Lavoro remoto» ha continuato a mostrare zero annunci Jobicy, mentre la ricerca «Field account» ne mostrava 19. È stata individuata una possibile persistenza della risposta vuota precedente: la chiave cache non era stata versionata dopo la modifica del parametro `tag`.
+
+La release 5.0.18.2 include cumulativamente il runtime 5.0.18.1 e un nuovo namespace cache v2 in aggregate.php. La 5.0.18.2 è il pacchetto da installare come unità, senza richiedere l'installazione separata della 5.0.18.1.
