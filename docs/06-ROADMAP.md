@@ -172,6 +172,7 @@ La patch 5.0.19 sostituisce soltanto `index.php`, `inc/jn-search-results-v5.php`
 - [x] Gestire descrizioni composte soltanto da placeholder senza inventare un fallback.
 - [x] Usare `assets/img/ico/jn-time.svg` per il metadato della tipologia contrattuale.
 - [x] Preservare l'icona gialla della data e l'icona gialla del compenso/RAL.
+- [x] Rimuovere il prefisso testuale «Aggiornato:» dai metadati della data, anche durante il refresh dei tempi relativi.
 - [x] Aggiungere dimensionamento CSS e aggiornare JN_VERSION a 5.0.22.
 - [x] QA locale, manifest, checksum e rollback 5.0.21.
 - [ ] Installare 5.0.22 su AlterVista e verificare le card reali (in particolare annunci Jooble/CareerJet), la resa dell'icona contratto e le icone data/RAL.
