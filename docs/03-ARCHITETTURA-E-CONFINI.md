@@ -23,7 +23,21 @@ Il runtime incluso nella patch 5.0.14 implementa:
 
 Il formato normalizzato comprende provider, id, title, company, location, description, date, date_type, contract e url; alcuni provider possono restituire anche salary.
 
-L'endpoint aggregato carica `api/jn-private/aggregate.php` e chiama `jn_aggregate_search()`. Questo file non è presente nei sorgenti disponibili e costituisce un blocco per qualsiasi modifica sicura all'orchestrazione.
+## Audit dell'aggregatore recuperato
+
+Il file originale `api/jn-private/aggregate.php` è stato ricevuto e verificato:
+- `jn_aggregate_search()` itera il registro runtime e usa solo provider in modalità `public`;
+- il percorso live prepara le richieste e usa cURL Multi, con timeout, limite di risposta e verifica TLS;
+- il percorso con transport injection consente test deterministici;
+- gli errori sono isolati per provider e il payload include stato fonti, conteggi, paginazione e flag partial;
+- la deduplicazione effettiva è basata su URL normalizzato; il fallback fingerprint titolo/azienda/località è irraggiungibile per i record ammessi, perché quelli senza URL valido vengono scartati prima;
+- `duplicates_removed` può sovrastimare i duplicati perché sottrae gli annunci unici da tutti i record grezzi, inclusi quelli eventualmente scartati;
+- il messaggio `quota_limit` parla di limite giornaliero anche se il runtime 5.0.14 disattiva il limite giornaliero locale e conserva il limite totale;
+- l'indice aziende persistente contiene nomi osservati, non identificativi ATS verificati.
+
+Il file passa `php -l`. Test con fixture hanno verificato l'isolamento di un provider in errore e riprodotto la mancata deduplicazione quando due fonti restituiscono lo stesso annuncio con URL differenti. Il sorgente privato non è stato caricato nel repository pubblico.
+
+L'aggregatore non richiede una riscrittura completa per aggiungere una fonte globale semplice, ma il runtime resta hard-coded per provider in `jn_registry()`, `jn_ready()`, `jn_request()` e `jn_normalize()`. Gli ATS board-based richiedono inoltre fan-out su più aziende, da progettare senza eseguire richieste incontrollate a ogni ricerca.
 
 ## Baseline e configurazione privata
 
@@ -76,7 +90,7 @@ Ogni provider deve essere isolato e avere:
 11. contatori e logging senza segreti;
 12. test fixture senza chiamate live.
 
-La refactorizzazione del runtime deve preservare il contratto dei tre provider esistenti e attendere la disponibilità di `aggregate.php`.
+La refactorizzazione del runtime deve preservare il contratto dei tre provider esistenti. La correzione della deduplicazione va testata prima di introdurre ulteriori fonti, per non amplificare annunci ripetuti.
 
 ## Quote e pacing
 - Distinguere quota locale applicativa da quota imposta dal provider.
