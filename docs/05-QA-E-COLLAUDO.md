@@ -218,3 +218,14 @@ Nessuna chiamata API reale; nessun deploy o QA live 5.0.18.1 eseguito. I test us
 La patch è cumulativa: runtime.php include il fix 5.0.18.1 e aggregate.php introduce la chiave cache v2. Il rollback ripristina entrambi i file backend 5.0.18.
 
 Nessuna chiamata API reale; nessun deploy 5.0.18.2 e nessun QA live eseguiti.
+
+## QA release unificata 5.0.24 — pilot Lever/Sysdig (13 dicembre 2026)
+
+- Regressione backend preesistente: 55/55 test PASS.
+- Nuovi test Lever: 22/22 PASS (allowlist Sysdig, request HTTPS/JSON, limit/skip, normalizzazione, filtro Italia, remote intent, cache/TTL, pacing, error isolation).
+- Controlli frontend: 7/7 PASS (descrizioni, icone metadati, icona azienda, versione unica e cache-busting).
+- PHP lint: index.php, runtime.php, aggregate.php — 3/3 PASS.
+- Node `--check`: PASS.
+- ZIP patch/rollback e SHA-256: PASS.
+
+Probe live separato: `https://api.lever.co/v0/postings/sysdig?mode=json&limit=100` ha restituito HTTP 200, 37 posting, 6 Italy-eligible e 33 con workplaceType remote nel totale globale. Il probe non equivale a QA live sul portale. La 5.0.24 è preparata ma non installata; installazione e collaudo AlterVista pendenti.
