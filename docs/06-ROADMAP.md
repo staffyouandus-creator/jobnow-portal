@@ -4,11 +4,14 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 
 ## P0 — Stabilità e consolidamento
 - [x] Aggregazione di CareerJet, Jooble e Adzuna (funzionamento osservato).
-- [x] Normalizzazione e deduplicazione (presenti nel flusso noto).
+- [x] Normalizzazione e deduplicazione URL (presenti nel flusso noto; deduplicazione semantica da correggere).
 - [x] Baseline 5.0.14 confermata osservata in produzione.
 - [ ] Confermare live installazione 5.0.15.
-- [ ] Recuperare e revisionare `api/jn-private/aggregate.php`.
-- [ ] Verifica end-to-end dei limiti locali giornalieri e dei limiti totali.
+- [x] Recuperare e revisionare il file originale `api/jn-private/aggregate.php`.
+- [x] Eseguire lint PHP e test deterministici dell'orchestrazione con fixture.
+- [ ] Correggere deduplicazione cross-provider per URL differenti e metriche duplicate.
+- [ ] Correggere il messaggio quota che attribuisce al limite giornaliero un blocco che può dipendere dal limite totale.
+- [ ] Verifica end-to-end dei limiti locali e dei limiti totali.
 - [ ] QA live su errori provider, timeout e rate limit.
 - [ ] Audit sicurezza credenziali e rotazione chiavi esposte.
 - [ ] Collaudo mobile/tablet.
@@ -36,9 +39,9 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [ ] QA responsive del footer a quattro colonne.
 
 ## P3 — Ecosistema fonti lavoro
-- [ ] Recuperare `aggregate.php` e completare audit dell'orchestrazione prima di modificare il runtime.
-- [ ] Verificare che l'app Indeed abbia il permesso `job-retrieval-service` e acquisire schema/campi autorizzati.
-- [ ] Implementare adapter Indeed con OAuth server-side, token cache e GraphQL, inizialmente disabilitato.
+- [x] Recuperare e sottoporre ad audit l'orchestratore aggregato.
+- [ ] Verificare nella scheda Indeed APIs and Services il servizio `job-retrieval-service` o l'API di lettura autorizzata. Lo screenshot Credentials/Review Status Approved non prova da solo il permesso di ricerca annunci.
+- [ ] Implementare adapter Indeed con OAuth server-side, token cache e GraphQL, inizialmente disabilitato e solo dopo conferma del permesso.
 - [ ] Aggiungere fixture e test di normalizzazione/errore/paginazione per Indeed.
 - [ ] Costruire il registro verificato delle aziende/board ATS.
 - [ ] Implementare Greenhouse Job Board API per board token aziendali verificati.
@@ -47,7 +50,7 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [ ] Valutare feed pubblici autorizzati Arbeitnow e Remote OK; misurare copertura italiana.
 - [ ] Implementare provider registry/capabilities senza cambiare il contratto dei provider esistenti.
 - [ ] Test di resilienza: una fonte/board guasta non deve impedire risultati delle altre.
-- [ ] Deduplicazione cross-provider con regole e test specifici.
+- [ ] Deduplicazione cross-provider con regole conservative e test specifici.
 - [ ] Monster: verificare eventuale accordo dati in uscita per job board terzi.
 - [ ] LinkedIn: nessuno scraping o adapter ordinario; rivalutare solo con autorizzazione scritta specifica.
 - [x] Esclusa InfoJobs Italia come fonte attiva: servizio chiuso il 31/12/2025.
@@ -59,11 +62,12 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [ ] Eventuale area personale e sincronizzazione annunci salvati, previa decisione prodotto.
 
 ## Ordine di esecuzione consigliato
-1. Ottenere `api/jn-private/aggregate.php` e confermare la baseline 5.0.14.
-2. Verificare il servizio Indeed effettivamente abilitato.
-3. Sviluppare e collaudare Indeed in modalità test.
-4. Costruire il catalogo iniziale di board ATS italiani verificati.
-5. Integrare Greenhouse, Lever e SmartRecruiters in sequenza.
-6. Misurare qualità, copertura, duplicati e latenza.
-7. Completare filtro geografico e caricamento progressivo.
-8. QA complessivo e rilascio stabile.
+1. Correggere e collaudare deduplicazione e metriche dell'aggregatore.
+2. Correggere il messaggio quota e verificare il flusso end-to-end.
+3. Verificare il servizio Indeed effettivamente provisionato.
+4. Sviluppare e collaudare Indeed in modalità test, se il servizio di ricerca è autorizzato.
+5. Costruire il catalogo iniziale di board ATS italiani verificati.
+6. Integrare Greenhouse, Lever e SmartRecruiters in sequenza.
+7. Misurare qualità, copertura, duplicati e latenza.
+8. Completare filtro geografico e caricamento progressivo.
+9. QA complessivo e rilascio stabile.
