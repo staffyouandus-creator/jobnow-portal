@@ -18,10 +18,10 @@ Portale: https://jobnow.altervista.org/
 | 5.0.19 | Inclusa cumulativamente nelle release successive | Caricamento progressivo manuale di 20 annunci per clic, buffer client-side, deduplicazione e ordinamento globale. L'utente conferma il funzionamento nella baseline 5.0.21. |
 | 5.0.20 | Release cumulativa intermedia | Correzioni footer, collegamenti Iubenda con nuovo identificativo 67725681 e loader condiviso singolo; assorbita nella baseline successiva. |
 | 5.0.21 | Installata e funzionante secondo conferma utente | Correzione del blocco click sui link footer, navigazione directory, nuove icone SVG gialle per data di pubblicazione e compenso/RAL, versione footer aggiornata e mantenimento del caricamento progressivo. QA locale PASS; conferma funzionale live dell'utente. |
-| 5.0.22 frontend | Assorbita nella 5.0.23 | Pulizia placeholder descrizioni, icona jn-time.svg per contratto, rimozione «Aggiornato:», icone data e RAL preservate.
-| 5.0.17 backend | Baseline storica | Ha introdotto Jobicy; il filtro sintetico remoto è stato corretto nella 5.0.23.
-| 5.0.23 | Installata e riferita come funzionante dall'utente | Release full-site unica; fix Jobicy remoto, icona azienda, metadati e footer versione unificata.
-| 5.0.24 | Candidato preparato, non installato | Pilot Lever/Sysdig, solo posting Italia, cache privata 1h; QA locale 55+22 backend e 7 frontend PASS.
+| 5.0.22 frontend | Assorbita nella 5.0.23 | Pulizia placeholder descrizioni, icona jn-time.svg per contratto, rimozione «Aggiornato:», icone data e RAL preservate. |
+| 5.0.17 backend | Baseline storica | Ha introdotto Jobicy; il filtro sintetico remoto è stato corretto nella 5.0.23. |
+| 5.0.23 | Installata e riferita come funzionante dall'utente | Release full-site unica; fix Jobicy remoto, icona azienda, metadati e footer versione unificata. |
+| 5.0.24 | Candidato preparato, non installato | Pilot Lever/Sysdig, solo posting Italia, cache privata 1h; QA locale 55+22 backend e 7 frontend PASS. |
 
 ## Stato funzionale osservato
 
