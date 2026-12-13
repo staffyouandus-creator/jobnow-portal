@@ -203,3 +203,13 @@ La 5.0.18 corregge anche la pertinenza Jobicy: esclusa dalle ricerche con città
 43 test deterministici PASS; nessuna chiamata API reale e nessun deploy eseguiti. Non dichiarare risolto live finché non viene installata e verificata su AlterVista.
 
 Dettaglio: docs/20-BACKEND-5.0.18-API-RECOVERY.md.
+
+## JN-030 — Jobicy 0 risultati nella ricerca «Lavoro remoto»
+
+Priorità: alta. Stato: causa applicativa individuata; hotfix 5.0.18.1 preparato, installazione live pendente.
+
+Gli screenshot del 13/12 mostrano Jobicy presente nella toolbar della ricerca «Lavoro remoto» ma con 0 annunci. L'audit del backend 5.0.18 ha rilevato che il termine sintetico «Lavoro remoto» veniva inviato anche come parametro API `tag`, che Jobicy usa come filtro full-text. Il parametro restringeva quindi inutilmente il feed.
+
+La 5.0.18.1 omette il tag per le sole etichette sintetiche remote e conserva keyword reali in query miste. QA 49 test PASS. Non dichiarare risolto live finché non viene installato e verificato su AlterVista.
+
+Riferimento: `docs/21-BACKEND-5.0.18.1-JOBICY-REMOTE-QUERY.md`.
