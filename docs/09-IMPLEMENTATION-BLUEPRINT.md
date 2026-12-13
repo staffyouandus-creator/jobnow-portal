@@ -184,3 +184,19 @@ Le credenziali vanno configurate direttamente sul server AlterVista e non inviat
 - Quote e pacing esistenti conservati; nessun aggiramento dei limiti del provider.
 - Nessun segreto nei log, output JSON, documentazione o pacchetti.
 - Rollback verificato e nessuna modifica frontend non necessaria.
+
+
+## 9. Feed RSS/XML e landing page preset
+
+La valutazione di fonti, condizioni e architettura è registrata in [11-RSS-FEEDS-AND-PRESET-PAGES.md](11-RSS-FEEDS-AND-PRESET-PAGES.md).
+
+Decisioni tecniche:
+- RSS, Atom, XML job feed e JSON sono trasporti diversi ma convergono sullo stesso schema normalizzato.
+- Il feed registry deve conservare URL/host autorizzato, formato, stato licenza, attribution, retention e refresh.
+- Fetch server-side, host allowlist, HTTPS, limiti dimensione/timeout, parser XML senza DTD o entità esterne, protezione SSRF.
+- Riutilizzare normalizzazione e deduplicazione comune; non creare un secondo motore risultati.
+- Pagine preset curate con filtri predefiniti e regole SEO; non generare combinazioni arbitrarie o pagine vuote.
+- Non introdurre DB, Cron o nuove persistenze prima di verificare hosting e runtime attuali.
+- Nessuna fonte con autorizzazione pending può essere abilitata.
+
+La Job Search API gratuita Careerjet ha restrizioni esplicite su database/search index e servizi di ricerca indipendenti; verificare il contratto attuale prima di ampliare il suo uso. Remote OK è il candidato RSS iniziale perché la propria FAQ autorizza aggregatori con credito e link a ciascun annuncio originale.
