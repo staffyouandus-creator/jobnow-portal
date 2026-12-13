@@ -14,6 +14,7 @@ Portale: https://jobnow.altervista.org/
 | 5.0.15 | Inclusa cumulativamente nella 5.0.17 | Conteggio accanto ai badge provider e selezione multipla delle fonti; non richiede installazione separata. |
 | 5.0.16 | Installata; funzionamento confermato dall'utente come apparentemente corretto | Hotfix backend-only su `api/jn-private/aggregate.php`. Un precedente test browser aveva rilevato un errore quota su tutte le fonti; l'utente riferisce ora che il sistema sembra funzionare. Causa radice del precedente errore non isolata. |
 | 5.0.17 | Installata; funzionamento confermato dall'utente come apparentemente corretto | Include le modifiche 5.0.15 e la pulizia UI: card semplificate, heading rail uniformati, breadcrumb centralizzata e versione discreta footer. QA locale superato; retest browser indipendente post-installazione non eseguito. |
+| 5.0.18 | Patch frontend preparata dalla baseline 5.0.17 | Implementa filtro Distanza Haversine usando punti comunali indicativi, origine da comune o GPS esplicito, raggi 4/8/16/26/40/80 km e gestione località ambigue. QA locale superato; installazione live non confermata. |
 
 ## Stato funzionale osservato
 
@@ -99,3 +100,8 @@ La dicitura discreta Job Now v5.0.17 è stata inserita nella riga inferiore acca
 ## Release frontend 5.0.17 — 13 dicembre 2026
 
 La patch 5.0.17 è stata preparata in modo cumulativo dalla baseline frontend 5.0.14, includendo le modifiche multi-select e conteggio provider della 5.0.15. Aggiunge CTA card «Vai all'offerta di lavoro», rimuove i link correlati, armonizza gli heading della rail destra, sposta la breadcrumb località nella colonna centrale e mostra la versione nel footer da un'unica costante. Sono inclusi cinque file frontend, rollback separati per baseline 5.0.14 e 5.0.15, manifest e checksum. QA locale superato. Installazione su AlterVista successivamente confermata dall'utente, che riferisce funzionamento apparentemente corretto; retest browser indipendente post-installazione non eseguito. Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
+
+
+## Filtro geografico — release 5.0.18
+
+La patch frontend 5.0.18 introduce il calcolo Haversine in browser. L'origine è risolta dal comune cercato quando univoco oppure acquisita via GPS soltanto dopo clic esplicito dell'utente. Gli annunci sono geolocalizzati tramite comune/provincia/regione nel dataset locale di riferimento; le località non riconosciute o ambigue sono escluse e conteggiate. La distanza è in linea d'aria e usa coordinate comunali indicative, non indirizzi esatti. Il GPS non viene trasmesso al server o ai provider. Il Job Alert email è bloccato con messaggio esplicito se è attivo un raggio, perché il contratto backend non supporta ancora il filtro geografico. Nessuna modifica a provider, API, quote, pacing, token, DB, Cron o worker email. Dataset e attribuzione: data/README.md. Dettaglio: docs/14-GEO-DISTANCE-5.0.18.md.
