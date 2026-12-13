@@ -61,3 +61,13 @@ La release 5.0.23 potrà essere dichiarata pronta solo dopo:
 10. collaudo su AlterVista dopo installazione del solo kit full-site.
 
 Nessuna installazione parziale dei work package 5.0.18.x.
+
+## Gate prioritario Jobicy — prova completata
+
+La diagnosi è confermata: l'API Jobicy restituisce 100 annunci senza `tag` e 0 con `tag=lavoro remoto`. Il runtime 5.0.17 fornito dall'utente invia il filtro letterale; il runtime candidato 5.0.18.2 lo omette. Il QA 5.0.18.2 è stato rieseguito: 55/55 PASS e PHP lint PASS.
+
+La correzione deve essere integrata nella sola release full-site 5.0.23; il pacchetto backend 5.0.18.2 non deve essere installato separatamente.
+
+## Materiale frontend necessario
+
+Il repository contiene documentazione e asset pending ma non i sorgenti frontend completi. Per aggiornare in sicurezza versione/footer e integrare l'icona azienda senza ricostruire il frontend da HTML pubblico occorre il release kit frontend 5.0.22 effettivamente installato oppure un backup ROOT aggiornato.
