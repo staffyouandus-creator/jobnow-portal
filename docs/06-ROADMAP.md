@@ -28,8 +28,10 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [x] Preparare la 5.0.17 cumulativa con conteggio provider e multi-select 5.0.15.
 - [x] Conferma utente: installazione 5.0.17 e funzionamento apparentemente corretto.
 - [ ] Retest visivo indipendente di conteggio provider, multi-select, card/CTA e breadcrumb.
-- [ ] Filtro distanza reale con coordinate e Haversine.
-- [ ] Gestione località non risolvibili e disambiguazione.
+- [x] Implementare filtro distanza Haversine nella 5.0.18 con coordinate comunali indicative, origine da comune o GPS esplicito e raggi 4/8/16/26/40/80 km.
+- [ ] Installare e collaudare live la 5.0.18; verificare i casi Milano/Sesto San Giovanni/Monza/Bergamo e la gestione delle località non riconosciute.
+- [x] Escludere e conteggiare località non riconosciute o ambigue; disambiguare tramite provincia/regione quando disponibili.
+- [ ] Migliorare copertura con coordinate specifiche dell'annuncio quando i provider le rendono disponibili.
 - [ ] Caricamento progressivo 20 annunci.
 - [ ] Paginazione server-side efficiente, se necessaria.
 - [ ] Completare test accessibilità e responsive.
@@ -122,3 +124,16 @@ La 5.0.17 risulta installata secondo conferma dell'utente e sembra funzionare. I
 
 ## Aggiornamento stato — 13 dicembre 2026
 L'utente conferma che 5.0.16 backend e 5.0.17 frontend sono installate e sembrano funzionare correttamente. Il precedente blocco quota non è attualmente riportato dall'utente. Non considerare completato il retest indipendente desktop/mobile, né attribuire una causa radice al precedente errore quota.
+
+
+## P1.2 — Filtro geografico 5.0.18
+- [x] Dataset JSON compatto di 7.893 comuni con attribuzione e licenza documentate.
+- [x] Risoluzione dell'origine dal comune della ricerca; fallback GPS su clic esplicito.
+- [x] Haversine in linea d'aria per raggi 4/8/16/26/40/80 km.
+- [x] Disambiguazione con provincia/regione e conteggio località non risolvibili.
+- [x] Nessun invio delle coordinate GPS al server o ai provider.
+- [x] Blocco esplicito del Job Alert email quando è attivo un raggio non supportato dal backend.
+- [x] QA locale PHP/JS/CSS e test algoritmo.
+- [ ] Installazione su AlterVista e QA live desktop/mobile.
+
+La 5.0.18 è preparata dalla baseline installata 5.0.17; non è ancora installata. La distanza è indicativa tra coordinate comunali, non distanza stradale né indirizzo esatto. Dettaglio: docs/14-GEO-DISTANCE-5.0.18.md.
