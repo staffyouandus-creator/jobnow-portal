@@ -236,7 +236,7 @@ La 5.0.23 deve comprendere anche le modifiche frontend approvate e pendenti (inc
 
 ## JN-031 — Jobicy zero risultati per «Lavoro remoto» — diagnosi confermata
 
-Priorità: alta. Stato: causa primaria riprodotta; fix locale testato; integrazione nella release unica 5.0.23 e QA live pendenti.
+Priorità: alta. Stato: causa primaria riprodotta; fix integrato nella release unificata 5.0.23; QA locale superato; installazione e QA live pendenti.
 
 Screenshot utente del 13/12 ore 14:52: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 0.
 
@@ -248,4 +248,6 @@ Il runtime backend 5.0.17 fornito dall'utente genera il secondo URL. Il runtime 
 
 QA locale 5.0.18.2 rieseguito: 55/55 PASS e PHP lint PASS. Nessun deploy della patch o della 5.0.23 eseguito.
 
-Azione: integrare i fix nella sola release full-site 5.0.23. Per aggiornare in sicurezza versione/footer e icona azienda serve il pacchetto sorgente frontend 5.0.22 installato; il repository contiene documentazione e asset pending, non i sorgenti frontend completi.
+Azione: installare il solo kit full-site 5.0.23 dopo backup ROOT e file privati, quindi collaudare il conteggio Jobicy e le ricerche remote/keyword. La release contiene il fix backend, il frontend 5.0.22 cumulativo aggiornato a 5.0.23, la nuova icona azienda e rollback coordinato. Nessun deploy è stato eseguito.
+
+Il candidato 5.0.23 e il relativo QA sono descritti in docs/25-RELEASE-5.0.23.md.
