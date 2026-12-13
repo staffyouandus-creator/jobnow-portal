@@ -1,7 +1,7 @@
 # 11 — RSS, XML feeds e pagine preset Job Now
 
 **Aggiornato:** 13 dicembre 2026  
-**Stato:** valutazione documentale aggiornata; backend Jobicy 5.0.17 preparato ma non installato; nessun nuovo feed attivo in produzione.  
+**Stato:** valutazione documentale aggiornata; pilot Jobicy JSON attivo nella baseline full-site 5.0.23. Nessun feed RSS/XML aggiuntivo attivo.  
 **Portale:** https://jobnow.altervista.org/
 
 ## 1. Obiettivo
@@ -101,7 +101,7 @@ La prova diretta del 13/12/2026 ha restituito 100 record, con 13 `jobGeo=Italy`,
 
 Condizioni tecniche documentate: massimo 100 record per richiesta, cursore opaco `nextCursor`, finestra recente (ultimi 7 giorni), limite di 1 richiesta/secondo/IP. La cache per query è impostata a un'ora. Il primo pilot espone i primi 100 record al buffer frontend che continua a mostrare 20 annunci per clic; il cursore oltre i 100 non è ancora implementato.
 
-**Decisione:** Jobicy è il primo pilot JSON per Job Now. Il backend 5.0.17 è preparato con normalizzazione, cache, pacing, attribuzione e link originale; QA locale PASS, installazione live pendente. Dettaglio: [docs/19-BACKEND-5.0.17-JOBICY.md](19-BACKEND-5.0.17-JOBICY.md).
+**Decisione:** Jobicy è il primo pilot JSON per Job Now ed è attivo nella 5.0.23. La ricerca remota è stata confermata dall'utente con 100 annunci Jobicy; la cursor pagination oltre i primi 100 resta un miglioramento futuro. Dettaglio: [docs/19-BACKEND-5.0.17-JOBICY.md](19-BACKEND-5.0.17-JOBICY.md).
 
 ### 2.6 Arbeitnow — API JSON, non RSS; condizioni da chiarire
 
@@ -119,7 +119,7 @@ Fonti:
 |---|---|---|
 | Careerjet Publisher | XML feed, widget, API | Candidato prioritario; richiedere condizioni specifiche e chiarire la licenza API esistente |
 | Remote OK | RSS e JSON | RSS HTTP 410 nel probe; JSON 0 località Italia nei primi 100; non promosso a pilot |
-| Jobicy | JSON API | Pilot selezionato; diritti aggregatore documentati, backend 5.0.17 preparato, installazione pendente |
+| Jobicy | JSON API | Pilot attivo nella 5.0.23; diritti aggregatore documentati; cursor pagination oltre 100 pendente |
 | Monster | Nessun RSS pubblico outbound verificato | Bloccato senza licenza/accordo scritto |
 | CareerBuilder / Jobfeed | Prodotto Jobfeed | Uso interno dichiarato; non usare su pagine pubbliche senza licenza diversa |
 | Arbeitnow | JSON API | In attesa di chiarimento scritto su uso pubblico/commerciale |
