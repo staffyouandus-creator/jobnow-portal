@@ -31,10 +31,8 @@ Priorità: chiusa sul piano funzionale utente. Stato: implementato nella 5.0.19 
 
 La patch mostra 20 annunci iniziali e usa il pulsante «Carica altri 20 annunci», senza scroll infinito. Prima rivela il buffer già ricevuto, evitando richieste aggiuntive ai provider; soltanto dopo l'esaurimento del buffer richiede la pagina successiva. Deduplicazione e ordinamento globale per data precedono la paginazione visuale. Il conteggio distingue annunci visualizzati e caricati finora. QA locale PASS; l'utente conferma che ora funziona correttamente su AlterVista. Dettaglio: docs/15-PROGRESSIVE-RESULTS-5.0.19.md.
 
-## JN-006 — QA live 5.0.16 e 5.0.17
-Priorità: alta. Stato: backend 5.0.16 e frontend 5.0.18 installati secondo l'utente e apparentemente funzionanti. Il precedente QA browser aveva rilevato un errore quota; dopo tale test l'utente riferisce che il sistema sembra funzionare. Retest browser indipendente post-installazione ancora da eseguire.
-
-Verificare risultati, fonti, deduplicazione, messaggi quota e nuove modifiche UI. La 5.0.15 è inclusa cumulativamente nella 5.0.17.
+## JN-006 — QA live 5.0.16 e release frontend successive
+Priorità: media. Stato: backend 5.0.16 e frontend 5.0.21 installati secondo conferma utente; l'utente riferisce che tutto funziona correttamente. Il precedente errore quota resta un evento storico con causa radice non isolata. Retest browser indipendente di quote, provider, deduplicazione e responsive ancora da pianificare.
 
 ## JN-007 — Quote locali e runtime aggregatore
 Priorità: alta. Stato: verifica end-to-end ancora da completare.
@@ -117,7 +115,7 @@ Priorità: chiusa. Stato: implementata e mantenuta nelle release successive; 5.0
 La 5.0.17 aggiunge Job Now v5.0.17 nella riga inferiore del footer, accanto al copyright, in testo secondario di circa 11 px. La versione è definita una sola volta in JN_VERSION e riutilizzata per cache-busting CSS/JS. L'utente conferma che ora tutto funziona correttamente. Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
 
 ## JN-021 — Blocco quota pubblico dopo 5.0.16
-Priorità: alta. Stato: evento storico del QA browser del 13/12/2026; non più riportato dall'utente dopo l'installazione della 5.0.17. L'utente riferisce che 5.0.16 e 5.0.17 sembrano funzionare correttamente. Causa radice non isolata e retest indipendente non eseguito.
+Priorità: media. Stato: evento storico del QA browser del 13/12/2026; dopo l'installazione della 5.0.21 l'utente riferisce che tutto funziona correttamente. Causa radice del precedente errore non isolata; mantenere il dettaglio per diagnosi nel caso ricompaia.
 
 Il test storico mostrava CareerJet, Jooble e Adzuna non disponibili e nessun annuncio. Se il problema ricompare, confrontare runtime.php, aggregate.php, config.php (segreti oscurati) e quota-state.php (soli contatori). Non azzerare contatori né disattivare limiti totali o pacing alla cieca.
 
