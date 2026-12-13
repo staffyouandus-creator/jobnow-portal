@@ -53,7 +53,7 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 4. Distinguere sempre QA locale, test live e deploy effettivamente eseguito.
 5. Nessun segreto deve essere committato nel repository pubblico.
 6. Non modificare API, provider, quote, pacing, token, database, Cron o worker email per risolvere problemi esclusivamente presentazionali.
-7. La versione discreta nel footer viene mantenuta e aggiornata con le release frontend successive; la 5.0.21 è confermata installata dall'utente.
+7. Job Now usa una sola versione pubblica full-site: frontend e backend vengono rilasciati insieme con un unico pacchetto, manifest, QA e rollback coordinato. Il footer mostra soltanto la versione unificata.
 
 ## Dati geografici
 
@@ -75,10 +75,9 @@ L'utente ha confermato che dopo l'installazione della 5.0.21 tutto funziona corr
 
 ## Stato operativo successivo — patch preparate
 
-- Frontend 5.0.22: preparata e sottoposta a QA locale; installazione live pendente. Il pacchetto aggiornato include anche la rimozione della dicitura «Aggiornato:» dai metadati.
-- Backend 5.0.17: preparato e sottoposto a 30 test deterministici; installazione live pendente. Aggiunge Jobicy come fonte remota per candidati in Italia.
-- La baseline di produzione resta frontend 5.0.21 + backend 5.0.16 fino a conferma dell'utente.
-- La nuova icona azienda allegata è accodata alla prossima release frontend successiva alla 5.0.22 (target 5.0.23).
+- Baseline dichiarata dall'utente: Job Now 5.0.22 installata lato interfaccia e backend con Jobicy 5.0.17; i successivi work package backend 5.0.18.x non sono confermati installati.
+- I fix tecnici backend 5.0.18, 5.0.18.1 e 5.0.18.2 confluiscono nella prossima release full-site; non vanno installati separatamente.
+- La nuova icona azienda allegata è accodata alla prossima release unica Job Now 5.0.23.
 
 ## Politica release unificata — obbligatoria
 
@@ -92,3 +91,6 @@ Job Now utilizza una sola numerazione pubblica e una sola release per l'intero s
 - Il footer e tutti i riferimenti UI devono mostrare unicamente la versione pubblica unificata del sito.
 
 Prossima release pianificata: **Job Now 5.0.23**, da costruire come unico pacchetto full-site.
+
+
+- [Politica release unificata e piano Job Now 5.0.23](docs/23-UNIFIED-RELEASE-POLICY-5.0.23.md)
