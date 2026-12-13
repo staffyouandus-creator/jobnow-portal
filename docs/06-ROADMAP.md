@@ -221,3 +221,17 @@ La baseline di produzione resta 5.0.21 + backend 5.0.16 fino alla conferma dell'
 - [ ] Verificare ricerche città, remote e Italia-wide e assenza di regressioni frontend 5.0.22.
 
 La patch non contiene config.php o quota-state.php. La policy 5.0.18 viene applicata dal runtime senza sovrascrivere credenziali o azzerare persistenze. Dettaglio: docs/20-BACKEND-5.0.18-API-RECOVERY.md.
+
+## P0.3 — Hotfix Jobicy query remota 5.0.18.1
+
+- [x] Analizzare gli screenshot live: Milano restituisce CareerJet/Jooble/Adzuna; Jobicy escluso. Ricerca «Lavoro remoto» mostra Jobicy con 0 annunci.
+- [x] Individuare che la stringa sintetica «Lavoro remoto» veniva inoltrata come filtro full-text `tag` a Jobicy.
+- [x] Omettere il parametro `tag` quando la query è solo una modalità remota generica.
+- [x] Rimuovere i termini sintetici remote/lavoro da query miste preservando le keyword effettive.
+- [x] QA locale 49 test PASS, PHP lint PASS.
+- [x] Preparare hotfix runtime-only 5.0.18.1, rollback runtime 5.0.18, istruzioni, manifest e checksum.
+- [ ] Installare runtime.php 5.0.18.1 su AlterVista.
+- [ ] Ripetere ricerca «Lavoro remoto» e verificare conteggio Jobicy.
+- [ ] Verificare «Sviluppatore remoto» e confermare che Jobicy riceva solo la keyword «Sviluppatore».
+
+Il fix rimuove un filtro improprio, ma non garantisce un numero minimo di offerte: il feed pubblico Jobicy può legittimamente non contenere annunci eleggibili nel periodo disponibile.
