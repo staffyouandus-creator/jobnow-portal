@@ -12,7 +12,9 @@
 | 5.0.16 | Hotfix backend-only: deduplicazione cross-provider conservativa, metriche e messaggio quota. Un solo file: `api/jn-private/aggregate.php`. | Installazione confermata; l'utente riferisce che sembra funzionare. Un precedente test aveva rilevato un blocco quota, non più riferito nelle verifiche successive; causa non isolata |
 | 5.0.17 | Patch frontend cumulativa: include le modifiche 5.0.15, rimuove link correlati nelle card, aggiorna CTA, uniforma heading rail, sposta breadcrumb località e aggiunge versione discreta nel footer da costante unica. Cinque file frontend. | Installazione confermata dall'utente; l'utente riferisce che sembra funzionare. QA locale PASS; retest browser indipendente post-installazione non eseguito |
 | 5.0.18 | Filtro geografico Distanza con Haversine, origine da comune o GPS esplicito, dataset comuni italiani, disambiguazione provincia/regione, conteggio annunci senza località risolvibile. Solo frontend; 5 file (4 sostituzioni + 1 nuovo JS). | Installazione confermata dall'utente; riferisce che sembra funzionare. QA locale PASS; retest indipendente live non eseguito |
-| 5.0.19 | Caricamento progressivo manuale di 20 annunci, buffer client-side, nessuno scroll infinito, conteggio visualizzati/caricati, deduplicazione e ordinamento globale prima dello slice. Solo frontend; 3 file sostituiti. | Pacchetto incrementale preparato dalla 5.0.18; QA locale PASS; installazione live pendente |
+| 5.0.19 | Caricamento progressivo manuale di 20 annunci, buffer client-side, nessuno scroll infinito, conteggio visualizzati/caricati, deduplicazione e ordinamento globale prima dello slice. | Funzionalità inclusa cumulativamente nella 5.0.21; utente conferma il funzionamento live |
+| 5.0.20 | Aggiornamento collegamenti Privacy/Cookie Iubenda con identificativo 67725681 e loader `iubenda.js` condiviso; correzioni intermedie footer/versione. | Assorbita nella baseline frontend 5.0.21 |
+| 5.0.21 | Correzione evento click che bloccava la navigazione dei link directory nel footer; nuove icone SVG gialle per data di pubblicazione e compenso/RAL; mantenimento versioning e funzionalità progressive. | Installazione su AlterVista confermata dall'utente; riferisce che ora tutto funziona correttamente. QA locale PASS; retest browser indipendente non dichiarato |
 
 ## Requisiti di ogni rilascio
 - Baseline effettiva identificata e verificata.
@@ -50,3 +52,8 @@ La 5.0.18 modifica esclusivamente frontend: `index.php`, `inc/jn-search-results-
 
 ## Nota sulla versione 5.0.19
 La 5.0.19 mostra al massimo 20 annunci iniziali. Il pulsante manuale «Carica altri 20 annunci» rivela prima i risultati già presenti nel buffer locale, senza consumare altre richieste ai provider; soltanto quando il buffer è esaurito viene interrogata la pagina aggregata successiva. Il set caricato viene deduplicato e ordinato globalmente per data decrescente prima della porzione visibile. Non viene usato scroll infinito. La patch sostituisce tre file frontend (`index.php`, `inc/jn-search-results-v5.php`, `assets/js/jn-aggregate-search.js`) e non modifica il backend 5.0.16 né provider, API, quote, pacing, token, DB, Cron o worker email. QA locale PASS; deploy non eseguito. Dettaglio: docs/15-PROGRESSIVE-RESULTS-5.0.19.md.
+
+
+## Conferma installazione 5.0.21 — 13 dicembre 2026
+
+L'utente ha confermato che dopo l'installazione della 5.0.21 tutto funziona correttamente. In particolare sono chiusi, secondo verifica funzionale dell'utente, il problema dei link delle quattro directory del footer e l'aggiornamento delle icone di data e compenso/RAL. La baseline frontend operativa registrata è 5.0.21; il backend resta 5.0.16. La conferma utente non viene presentata come esito di un nuovo collaudo browser autonomo.
