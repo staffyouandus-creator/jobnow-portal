@@ -236,7 +236,7 @@ La 5.0.23 deve comprendere anche le modifiche frontend approvate e pendenti (inc
 
 ## JN-031 — Jobicy zero risultati per «Lavoro remoto» — diagnosi confermata
 
-Priorità: alta. Stato: causa primaria riprodotta; fix integrato nella release unificata 5.0.23; QA locale superato; installazione e QA live pendenti.
+Priorità: chiusa sul piano funzionale utente. Stato: fix integrato nella 5.0.23 installata e riferita come funzionante; screenshot live mostra 100 annunci Jobicy per «Lavoro remoto». Monitorare eventuali regressioni.
 
 Screenshot utente del 13/12 ore 14:52: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 0.
 
@@ -253,3 +253,10 @@ Azione: installare il solo kit full-site 5.0.23 dopo backup ROOT e file privati,
 Il candidato 5.0.23 e il relativo QA sono descritti in docs/25-RELEASE-5.0.23.md.
 
 **Evidenza live aggiornata (13/12/2026 ore 15:22):** screenshot utente della pagina «Lavoro remoto» con Jobicy 100 annunci, CareerJet/Jooble/Adzuna 20 ciascuno, 160 caricati complessivamente e prima scheda Jobicy «Da remoto · Europa». Il comportamento Jobicy remoto è quindi verificato sulla pagina live. La versione pubblicata non è leggibile nello screenshot; controllare footer/metadati prima di dichiarare installata la 5.0.23.
+
+## JN-032 — Lever ATS pilot Sysdig — candidato 5.0.24
+Priorità: media. Stato: adapter implementato e QA locale superato; release 5.0.24 preparata ma non installata.
+
+Il board pubblico Sysdig è stato verificato live: endpoint Lever HTTP 200, 37 posting, 6 con località esplicita «Flexible - Italy», 33 con workplaceType remote nel totale globale. La documentazione ufficiale Lever dichiara che i posting pubblicati sono pubblicamente visibili e possono essere raccolti da terze parti. La 5.0.24 abilita soltanto il site `sysdig`, filtra localmente keyword/località, mantiene solo annunci Italy-eligible, conserva hostedUrl e usa cache privata TTL 3600. Guardrail locali: daily_limit=0, total_limit=1000, min_interval=3 secondi.
+
+QA locale: 22 test Lever PASS, 55 test regressione backend PASS, 7 test frontend PASS, PHP lint 3/3 e Node syntax PASS. Nessun deploy live eseguito. Prossimo gate: installare il kit unico 5.0.24 e verificare risultati, contatori, cache e isolamento errori su AlterVista. Dettaglio: docs/26-RELEASE-5.0.24-LEVER-PILOT.md.
