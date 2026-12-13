@@ -50,14 +50,16 @@ Aggiornata al 13 dicembre 2026 dopo la conferma utente della release frontend 5.
 
 ## P3 — Ecosistema fonti lavoro
 - [x] Recuperare e sottoporre ad audit l'orchestratore aggregato.
-- [ ] Verificare nella scheda Indeed APIs and Services il servizio `job-retrieval-service` o l'API di lettura autorizzata. Lo screenshot Credentials/Review Status Approved non prova da solo il permesso di ricerca annunci.
+- [ ] Sbloccare l'accesso alla Partner Console Indeed: la schermata attuale dice «Console is only available for approved partners» e indica che il company lead deve richiedere l'aggiunta dell'utente. Solo dopo verificare `job-retrieval-service` o API di lettura equivalente.
 - [ ] Implementare adapter Indeed con OAuth server-side, token cache e GraphQL, inizialmente disabilitato e solo dopo conferma del permesso.
 - [ ] Aggiungere fixture e test di normalizzazione/errore/paginazione per Indeed.
-- [ ] Costruire il registro verificato delle aziende/board ATS.
+- [x] Costruire il registro iniziale di board ATS con endpoint pubblici verificati: Datadog/Airbnb (Greenhouse), Sysdig (Lever), Everience (SmartRecruiters). Nessun board ancora attivato in produzione; diritti di redistribuzione da verificare per provider.
 - [ ] Implementare Greenhouse Job Board API per board token aziendali verificati.
 - [ ] Implementare Lever Postings API per site aziendali verificati.
 - [ ] Implementare SmartRecruiters Posting API per company identifier verificati, solo annunci pubblici.
-- [ ] Valutare feed pubblici autorizzati Arbeitnow e Remote OK; misurare copertura italiana.
+- [x] Verificare Remote OK: RSS endpoint 410 e JSON attivo ma 0 località italiane nei primi 100 record; non promosso a pilot.
+- [x] Verificare Jobicy API pubblica e preparare il pilot backend 5.0.17 con attribuzione, cache 1h e pacing 1 req/sec; installazione live pendente.
+- [ ] Valutare Arbeitnow e altri feed soltanto dopo conferma scritta di riutilizzo pubblico/commerciale.
 - [ ] Implementare provider registry/capabilities senza cambiare il contratto dei provider esistenti.
 - [x] Preparare deduplicazione cross-provider conservativa in 5.0.16.
 - [ ] Verificare live la deduplicazione dopo aver ripristinato il funzionamento delle fonti.
@@ -73,13 +75,14 @@ Aggiornata al 13 dicembre 2026 dopo la conferma utente della release frontend 5.
 - [ ] Eventuale area personale e sincronizzazione annunci salvati, previa decisione prodotto.
 
 ## Ordine di esecuzione consigliato
-1. Baseline attuale: backend 5.0.16 + frontend 5.0.21, installazione e funzionamento confermati dall'utente.
-2. Verificare nella scheda Indeed APIs and Services il servizio `job-retrieval-service` o l'API di lettura autorizzata.
-3. Sviluppare e collaudare Indeed in modalità test soltanto se il servizio di ricerca è autorizzato.
-4. Costruire il catalogo iniziale di board ATS italiani verificati e integrare Greenhouse, Lever e SmartRecruiters in sequenza.
-5. Misurare qualità, copertura, duplicati e latenza; proseguire con feed RSS/XML e pagine preset autorizzate.
-6. Completare i test indipendenti di resilienza provider, quote e responsive.
-7. QA complessivo e rilascio stabile.
+1. Installare e collaudare backend 5.0.17 (Jobicy) su AlterVista; la baseline live resta 5.0.16 finché non confermata.
+2. Installare e collaudare frontend 5.0.22; verificare placeholder, icona contratto e rimozione «Aggiornato:».
+3. Preparare la prossima release frontend (target 5.0.23) con l'icona azienda SVG fornita dall'utente.
+4. Sbloccare l'accesso Indeed Partner Console tramite company lead e verificare `job-retrieval-service`.
+5. Implementare fan-out ATS per Greenhouse, Lever e SmartRecruiters dopo revisione termini/diritti e cache.
+6. Completare paginazione cursor Jobicy e valutare una landing preset «Lavoro da remoto».
+7. Misurare qualità, copertura, duplicati, freschezza e latenza; QA responsive e resilienza.
+8. QA complessivo e rilascio stabile.
 
 
 ## P3.1 — Feed RSS/XML e pagine preset
@@ -88,8 +91,8 @@ Aggiornata al 13 dicembre 2026 dopo la conferma utente della release frontend 5.
 - [ ] Verificare la conformità dell'attuale Job Search API Careerjet rispetto al modello multi-provider di Job Now.
 - [ ] Ottenere da Monster/CareerBuilder un accordo per feed outbound e pubblicazione pubblica, se disponibile.
 - [ ] Chiarire i diritti API di Arbeitnow.
-- [ ] Implementare Feed Adapter Registry e parser RSS/Atom/XML/JSON server-side.
-- [ ] Pilot Remote OK RSS con attribution e link originale.
+- [ ] Implementare Feed Adapter Registry e parser RSS/Atom/XML server-side per le fonti che autorizzano l'uso; il pilot Jobicy è JSON API e usa l'adapter aggregatore esistente.
+- [x] Preparare pilot Jobicy JSON API con attribution e link originale (backend 5.0.17, installazione pendente).
 - [ ] Implementare preset registry e prima landing page "Lavoro da remoto".
 - [ ] Aggiungere preset stage, full-time, categorie e località dopo QA qualità/SEO.
 
@@ -174,3 +177,31 @@ La patch 5.0.19 sostituisce soltanto `index.php`, `inc/jn-search-results-v5.php`
 - [ ] Installare 5.0.22 su AlterVista e verificare le card reali (in particolare annunci Jooble/CareerJet), la resa dell'icona contratto e le icone data/RAL.
 
 La baseline di produzione resta 5.0.21 + backend 5.0.16 fino alla conferma dell'installazione 5.0.22.
+
+
+## P3.2 — Registro ATS e pilot Jobicy (13 dicembre 2026)
+
+- [x] Verificare endpoint Greenhouse Datadog e Airbnb: rispettivamente 405/2 e 179/3 annunci totali/Italia nel campione.
+- [x] Verificare endpoint Lever Sysdig: 37 annunci totali, 6 località Italia nel campione.
+- [x] Verificare endpoint SmartRecruiters Everience: 25 annunci pubblici con country=it e destination=PUBLIC.
+- [x] Pubblicare il registro di ricerca senza credenziali: `data/ats-board-registry.json` e `docs/18-ATS-BOARD-REGISTRY.md`.
+- [ ] Completare la revisione dei termini di redistribuzione Greenhouse e SmartRecruiters prima di attivare i board.
+- [ ] Implementare il fan-out ATS con cache/refresh controllato e health status per singolo board; non effettuare chiamate sincrone incontrollate a ogni ricerca.
+- [x] Implementare il pilot Jobicy nel backend 5.0.17: API JSON geo=italy, tag keyword, normalizzazione, cache TTL 1h, pacing 1 req/sec, link/attribuzione.
+- [x] QA locale Jobicy: 30 test deterministici PASS, regressione CareerJet/Jooble/Adzuna PASS.
+- [ ] Installare backend 5.0.17 su AlterVista e verificare Jobicy live.
+- [ ] Implementare cursor pagination oltre i primi 100 annunci Jobicy.
+- [ ] Valutare landing preset «Lavoro da remoto» dopo il QA live e una soglia minima di qualità/volume.
+
+## P3.3 — Accesso Indeed Partner Console
+- [x] App `JobNow Publisher` mostra Review Status Approved nella schermata Credentials.
+- [x] Verificare la schermata Partner Integrations: l'account corrente vede «Console is only available for approved partners».
+- [ ] Chiedere al company lead di accedere alla console e richiedere l'aggiunta dell'utente, oppure ottenere da Indeed Support l'abilitazione del ruolo.
+- [ ] Verificare `job-retrieval-service` nella scheda APIs and Services.
+- [ ] Solo dopo il provisioning implementare l'adapter Indeed in modalità test.
+
+## P1.6 — Prossima release frontend: icona azienda
+- [x] Ricevuto SVG azienda dall'utente (factory.svg, viewBox 18×18, colore originale).
+- [ ] Integrare l'asset versionato accanto al nome azienda nei metadati delle card.
+- [ ] Mantenere allineamento/dimensioni coerenti con le altre icone.
+- [ ] Includere la modifica nella prossima release frontend dopo la 5.0.22 (target 5.0.23), con QA e rollback.
