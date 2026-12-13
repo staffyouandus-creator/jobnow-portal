@@ -27,6 +27,7 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 - [Registro problemi aperti](docs/08-ISSUES-APERTI.md)
 - [Blueprint tecnico integrazione provider](docs/09-IMPLEMENTATION-BLUEPRINT.md)
 - [Audit dell'aggregatore](docs/10-AUDIT-AGGREGATOR.md)
+- [RSS/XML feeds e pagine preset](docs/11-RSS-FEEDS-AND-PRESET-PAGES.md)
 - [Sicurezza e gestione segreti](SECURITY.md)
 
 ## Principi di rilascio
