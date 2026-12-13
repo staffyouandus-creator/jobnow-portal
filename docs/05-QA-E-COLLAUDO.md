@@ -202,3 +202,19 @@ Dettaglio: `docs/20-BACKEND-5.0.18-API-RECOVERY.md`.
 - Pacchetto release, rollback 5.0.18, manifest e checksum verificati.
 
 Nessuna chiamata API reale; nessun deploy o QA live 5.0.18.1 eseguito. I test usano transport e risposte simulate.
+
+## QA backend 5.0.18.2 — Jobicy cache invalidation — 13 dicembre 2026
+
+- PHP lint su runtime.php, aggregate.php e QA script: PASS.
+- 55 test deterministici PASS.
+- Namespace cache v2 differente dalla chiave legacy 5.0.18/5.0.18.1: PASS.
+- Fixture di cache con risposta vuota legacy: la nuova chiave non la riutilizza: PASS.
+- Nuova risposta Jobicy non vuota memorizzata e riletta dalla cache v2: PASS.
+- Ricerca sintetica «Lavoro remoto» non invia `tag`: PASS.
+- Ricerca generica «Lavoro remoto» include Jobicy nel fan-out: PASS.
+- Keyword di ruolo/skill reali preservate: PASS.
+- Regressione quote, contatori, pacing, HTTP 429 e filtro città: PASS.
+
+La patch è cumulativa: runtime.php include il fix 5.0.18.1 e aggregate.php introduce la chiave cache v2. Il rollback ripristina entrambi i file backend 5.0.18.
+
+Nessuna chiamata API reale; nessun deploy 5.0.18.2 e nessun QA live eseguiti.
