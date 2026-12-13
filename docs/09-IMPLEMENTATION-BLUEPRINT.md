@@ -157,14 +157,14 @@ Il catalogo va popolato soltanto dopo aver verificato il board ID/tenant dalla c
 
 ## 6. Ordine di implementazione
 
-1. Installare e collaudare backend 5.0.17 (pilot Jobicy); backend live resta 5.0.16 fino a conferma.
-2. Installare e collaudare frontend 5.0.22; poi includere l'icona azienda allegata nella successiva release frontend (target 5.0.23).
-3. Sbloccare l'accesso Indeed Partner Console tramite company lead e verificare `job-retrieval-service`.
-4. Completare la revisione dei termini di redistribuzione per Greenhouse e SmartRecruiters.
-5. Implementare Greenhouse, Lever e SmartRecruiters come connettori board-based separati con cache/refresh e health status per board.
-6. Implementare cursor pagination Jobicy oltre i primi 100 record e valutare la landing preset «Lavoro da remoto».
-7. Misurare copertura Italia, volume, freschezza, duplicati e latenza prima dell'attivazione pubblica.
-8. Rilasciare patch incrementali con rollback, manifest, SHA-256 e QA; nessun deploy live viene presunto.
+1. [x] Jobicy installato nella baseline unificata 5.0.23; ricerca remota confermata dall'utente.
+2. [x] Icona azienda e metadati inclusi nella 5.0.23.
+3. [x] Pilot Lever/Sysdig implementato nel candidato unificato 5.0.24; [ ] installazione e QA live.
+4. [ ] Sbloccare l'accesso Indeed Partner Console tramite company lead e verificare `job-retrieval-service`.
+5. [ ] Completare la revisione dei diritti di redistribuzione per Greenhouse e SmartRecruiters prima di attivare i relativi board.
+6. [ ] Implementare cursor pagination Jobicy oltre i primi 100 record e valutare la landing preset editoriale «Lavoro da remoto».
+7. [ ] Misurare copertura Italia, volume, freschezza, duplicati e latenza dei board abilitati.
+8. [ ] Rilasciare soltanto kit full-site unificati con rollback, manifest, SHA-256 e QA.
 
 ## 7. Materiale richiesto per sbloccare Indeed
 
