@@ -72,3 +72,11 @@ La patch sostituisce tre file frontend: `index.php`, `assets/js/jn-aggregate-sea
 La patch backend 5.0.17 parte dal backend 5.0.16 e sostituisce `api/jn-private/runtime.php` e `api/jn-private/aggregate.php`. Aggiunge Jobicy come provider pubblico senza credenziali, con `geo=italy`, filtro keyword, cache privata TTL 1h, pacing 1 req/sec e fino a 100 record per query. La UI esistente continua a mostrare i record 20 alla volta dal buffer client-side. Il cursore opaco oltre i primi 100 non è ancora implementato. I provider CareerJet, Jooble e Adzuna mantengono configurazioni, quote e pacing precedenti. QA locale 30 test PASS; probe API esterno PASS; installazione/QA live pendenti. Il pacchetto contiene rollback 5.0.16, manifest e checksum. Dettaglio: `docs/19-BACKEND-5.0.17-JOBICY.md`.
 
 La release backend 5.0.17 non è da confondere con la storica release frontend 5.0.17.
+
+## 5.0.18 backend — API Recovery & Search Relevance
+
+La release backend 5.0.18 parte dai sorgenti 5.0.17 scaricati da AlterVista e verificati contro il pacchetto di baseline. Corregge il blocco causato dall'interpretazione errata di `daily_limit=0` e applica i limiti locali autorizzati: 1.000 chiamate totali per CareerJet, Jooble e Adzuna, nessun tetto giornaliero locale, pacing di 3 secondi. I contatori persistenti non vengono azzerati; quote e risposte HTTP esterne restano rispettate.
+
+L'aggregatore esclude Jobicy dalle ricerche per città fisica e lo include per query remote esplicite, ricerche senza località e ricerche nazionali Italia. Patch backend-only con due file, rollback 5.0.17, QA 43 test PASS, manifest e checksum. Installazione e QA live su AlterVista pendenti.
+
+Dettaglio: `docs/20-BACKEND-5.0.18-API-RECOVERY.md`.
