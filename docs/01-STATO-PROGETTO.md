@@ -17,7 +17,8 @@ Portale: https://jobnow.altervista.org/
 | 5.0.18 | Installazione confermata dall'utente; riferisce che sembra funzionare correttamente | Filtro Distanza Haversine con punti comunali indicativi, origine da comune o GPS esplicito, raggi 4/8/16/26/40/80 km e gestione località ambigue. QA locale PASS; retest indipendente live ancora pendente. |
 | 5.0.19 | Inclusa cumulativamente nelle release successive | Caricamento progressivo manuale di 20 annunci per clic, buffer client-side, deduplicazione e ordinamento globale. L'utente conferma il funzionamento nella baseline 5.0.21. |
 | 5.0.20 | Release cumulativa intermedia | Correzioni footer, collegamenti Iubenda con nuovo identificativo 67725681 e loader condiviso singolo; assorbita nella baseline successiva. |
-| 5.0.21 | Installata e funzionante secondo conferma utente | Correzione del blocco click sui link footer, navigazione directory, nuove icone SVG gialle per data di pubblicazione e compenso/RAL, versione footer aggiornata e mantenimento del caricamento progressivo. QA locale PASS; conferma funzionale live dell'utente.
+| 5.0.21 | Installata e funzionante secondo conferma utente | Correzione del blocco click sui link footer, navigazione directory, nuove icone SVG gialle per data di pubblicazione e compenso/RAL, versione footer aggiornata e mantenimento del caricamento progressivo. QA locale PASS; conferma funzionale live dell'utente. |
+| 5.0.22 | Preparata; installazione pendente | Pulizia dei placeholder non risolti nelle descrizioni, in ingresso/merge/salvataggio/render; omissione del paragrafo se resta solo un placeholder; icona esistente `jn-time.svg` per la tipologia contrattuale; icone data e RAL preservate. QA locale PASS; QA live pendente.
 
 ## Stato funzionale osservato
 
@@ -118,3 +119,18 @@ La 5.0.19 mostra inizialmente al massimo 20 annunci e usa il pulsante manuale «
 ## Aggiornamento produzione — 5.0.21
 
 L'utente conferma che la 5.0.21 è installata su AlterVista e che ora tutto funziona correttamente. La release risolve la navigazione delle quattro directory del footer e aggiorna le icone dei metadati per data di pubblicazione e compenso/RAL. La release mantiene il caricamento progressivo da 20 annunci, il filtro geografico Haversine e le modifiche Iubenda introdotte nel passaggio precedente. Non è stato eseguito un retest browser indipendente dopo la conferma dell'utente.
+
+
+## Release frontend 5.0.22 — preparata, non installata
+
+La 5.0.22 parte dalla baseline frontend 5.0.21 confermata dall'utente. Interviene soltanto su `index.php`, `assets/js/jn-aggregate-search.js` e `assets/css/jn-home-v5.css`.
+
+- Rimuove i token template non risolti come `$[dsDettaglio]`, `$[TitleCorpo]` e varianti comuni `{{campo}}` / `[[campo]]`.
+- La pulizia viene applicata quando i record entrano nel buffer, durante il merge dei duplicati, al salvataggio locale e prima del rendering. Se dopo la pulizia non resta testo utile, il paragrafo descrizione viene omesso senza inventare contenuti.
+- La tipologia contrattuale usa l'asset esistente `assets/img/ico/jn-time.svg`, via `iconBase` già configurato in `inc/jn-search-results-v5.php`.
+- Le icone gialle della data e del compenso/RAL restano invariate.
+- `JN_VERSION` passa a 5.0.22 e aggiorna il cache-busting CSS/JS e la versione discreta nel footer.
+- QA locale: PHP lint, Node syntax check e test deterministici di pulizia descrizione e riferimenti icone PASS.
+- QA visivo dell'asset SVG e collaudo live su AlterVista: pendenti fino all'installazione.
+
+Il backend resta 5.0.16. Nessuna modifica ad API, provider, quote, pacing, token, database, Cron o worker email. Dettaglio: `docs/17-RELEASE-5.0.22.md`.
