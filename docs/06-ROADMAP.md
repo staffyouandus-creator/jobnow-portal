@@ -11,8 +11,9 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [x] Eseguire lint PHP e test deterministici dell'orchestrazione con fixture.
 - [x] Preparare hotfix 5.0.16 per deduplicazione cross-provider conservativa e metriche raw/valid/invalid/unique/duplicate.
 - [x] Preparare correzione del messaggio quota incoerente con il runtime 5.0.14.
-- [ ] Installare e collaudare live hotfix 5.0.16.
-- [ ] Verifica end-to-end dei limiti locali e dei limiti totali.
+- [x] Installazione backend 5.0.16 confermata dall'utente.
+- [ ] Superare il collaudo live 5.0.16: ricerca pubblica bloccata da errore quota su tutte le fonti; causa da diagnosticare.
+- [ ] Verifica end-to-end dei limiti locali, totali e dei contatori persistenti per provider.
 - [ ] QA live su errori provider, timeout e rate limit.
 - [ ] Audit sicurezza credenziali e rotazione chiavi esposte.
 - [ ] Collaudo mobile/tablet.
@@ -50,7 +51,8 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [ ] Implementare SmartRecruiters Posting API per company identifier verificati, solo annunci pubblici.
 - [ ] Valutare feed pubblici autorizzati Arbeitnow e Remote OK; misurare copertura italiana.
 - [ ] Implementare provider registry/capabilities senza cambiare il contratto dei provider esistenti.
-- [x] Preparare deduplicazione cross-provider conservativa in 5.0.16; collaudo live dopo installazione ancora da eseguire.
+- [x] Preparare deduplicazione cross-provider conservativa in 5.0.16.
+- [ ] Verificare live la deduplicazione dopo aver ripristinato il funzionamento delle fonti.
 - [ ] Test di resilienza: una fonte/board guasta non deve impedire risultati delle altre.
 - [ ] Monster: verificare eventuale accordo dati in uscita per job board terzi.
 - [ ] LinkedIn: nessuno scraping o adapter ordinario; rivalutare solo con autorizzazione scritta specifica.
@@ -85,3 +87,17 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [ ] Aggiungere preset stage, full-time, categorie e località dopo QA qualità/SEO.
 
 La roadmap dettagliata, inclusi i vincoli di sicurezza e caching, è in `docs/11-RSS-FEEDS-AND-PRESET-PAGES.md`.
+
+
+## P0.1 — Diagnosi live 5.0.16
+- [x] Installazione backend 5.0.16 confermata dall'utente.
+- [x] Collaudo browser pubblico eseguito.
+- [ ] Risolvere il blocco quota che interessa tutte le fonti pubbliche; identificare prima la causa dai file live e dai contatori.
+- [ ] Confrontare runtime e aggregatore installati con le versioni esatte del release kit 5.0.14/5.0.16.
+- [ ] Verificare la semantica di daily_limit=0, i valori total_limit e i contatori persistenti per ciascun provider.
+- [ ] Ripetere QA live dopo la correzione, senza aggirare pacing o limiti esterni.
+
+Il test del 13/12/2026 è fallito per errore quota pubblico. Non segnare il backend 5.0.16 come collaudato live finché il blocco non è risolto e il test non viene ripetuto.
+
+## Requisito UX/UI prossima release
+- [ ] Aggiungere Job Now vX.Y.Z in modo discreto nella riga copyright del footer (11–12 px, colore secondario, nessuna nuova riga/colonna), alimentato da un'unica fonte di versione e coerente con il pacchetto installato.
