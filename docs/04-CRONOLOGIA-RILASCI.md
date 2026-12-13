@@ -11,6 +11,7 @@
 | 5.0.15 | Conteggio provider nella stessa riga con wrap naturale; filtro Fonte multi-select checkbox. | Inclusa cumulativamente nella 5.0.17; nessuna installazione separata necessaria |
 | 5.0.16 | Hotfix backend-only: deduplicazione cross-provider conservativa, metriche e messaggio quota. Un solo file: `api/jn-private/aggregate.php`. | Installazione confermata; l'utente riferisce che sembra funzionare. Un precedente test aveva rilevato un blocco quota, non più riferito nelle verifiche successive; causa non isolata |
 | 5.0.17 | Patch frontend cumulativa: include le modifiche 5.0.15, rimuove link correlati nelle card, aggiorna CTA, uniforma heading rail, sposta breadcrumb località e aggiunge versione discreta nel footer da costante unica. Cinque file frontend. | Installazione confermata dall'utente; l'utente riferisce che sembra funzionare. QA locale PASS; retest browser indipendente post-installazione non eseguito |
+| 5.0.18 | Filtro geografico Distanza con Haversine, origine da comune o GPS esplicito, dataset comuni italiani, disambiguazione provincia/regione, conteggio annunci senza località risolvibile. Solo frontend; 5 file (4 sostituzioni + 1 nuovo JS). | Pacchetto incrementale preparato dalla 5.0.17; QA locale PASS; installazione live pendente |
 
 ## Requisiti di ogni rilascio
 - Baseline effettiva identificata e verificata.
@@ -40,3 +41,7 @@ La patch è cumulativa dalla baseline 5.0.14 e include le modifiche frontend 5.0
 
 ## Aggiornamento installazione — 13 dicembre 2026
 L'utente conferma che sia la 5.0.16 backend sia la 5.0.17 frontend sono installate su AlterVista e sembrano funzionare correttamente. Il precedente errore quota resta documentato come risultato di un test precedente; non è stato eseguito un nuovo retest browser indipendente dopo la conferma dell'utente.
+
+
+## Nota sulla versione 5.0.18
+La 5.0.18 modifica esclusivamente frontend: `index.php`, `inc/jn-search-results-v5.php`, `assets/css/jn-home-v5.css`, `assets/js/jn-aggregate-search.js` e il nuovo `assets/js/jn-distance-core.js`. Il dataset è un asset pubblico esterno versionato e fissato a un commit immutabile del repository Job Now. Non modifica API/provider, quote, pacing, token, database, Cron o worker email. Il filtro usa coordinate comunali indicative e distanza in linea d'aria; non equivale a geocodifica degli indirizzi delle singole offerte. Il Job Alert email non accetta un raggio e viene bloccato lato UI se il raggio è attivo. Dettaglio: docs/14-GEO-DISTANCE-5.0.18.md.
