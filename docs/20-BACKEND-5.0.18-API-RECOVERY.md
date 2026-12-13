@@ -137,3 +137,9 @@ Gli screenshot utente del 13 dicembre mostrano tre fonti location-aware attive n
 L'audit ha individuato un difetto nel builder della richiesta: la stringa sintetica «Lavoro remoto» veniva inviata come parametro `tag`. Il parametro Jobicy è un filtro full-text e non deve contenere la modalità remota generica. La correzione è stata isolata in un hotfix runtime-only 5.0.18.1, con test e rollback separati. Consultare `docs/21-BACKEND-5.0.18.1-JOBICY-REMOTE-QUERY.md`.
 
 La 5.0.18 resta la release di recovery quote e pertinenza geografica; non sovrascrivere i suoi due file con una copia parziale diversa. Per il hotfix 5.0.18.1 sostituire soltanto `runtime.php`.
+
+## Follow-up 5.0.18.2 — cache Jobicy
+
+La verifica live successiva ha mostrato Jobicy 0 nella ricerca generica «Lavoro remoto» ma 19 annunci nella ricerca «Field account». Il runtime 5.0.18.1 elimina il tag sintetico, ma il cache key non era stato versionato. L'aggregatore può quindi riutilizzare una risposta vuota precedente per un'ora.
+
+La release 5.0.18.2 cumulativa include il runtime 5.0.18.1 e modifica aggregate.php introducendo `jobicy-cache-v2`. La patch non cancella le vecchie entry: le rende semplicemente non referenziabili dalla nuova chiave; la normale pulizia le elimina secondo la policy esistente. Vedere `docs/22-BACKEND-5.0.18.2-JOBICY-CACHE.md`.
