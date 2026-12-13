@@ -6,11 +6,12 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 
 ## Stato sintetico — 13 dicembre 2026
 
-- **Produzione:** baseline confermata dall'utente: backend 5.0.16 + frontend 5.0.17, entrambe apparentemente funzionanti. La 5.0.18 è una patch frontend incrementale preparata per il filtro geografico Distanza; non installata.
+- **Produzione:** backend 5.0.16 + frontend 5.0.18 installati secondo conferma dell'utente; il portale sembra funzionare correttamente. La 5.0.19 è una patch frontend incrementale preparata per mostrare 20 annunci per volta; installazione pendente.
 - **5.0.15:** modifiche frontend incluse cumulativamente nella 5.0.17; non richiede installazione separata.
 - **5.0.16:** hotfix backend-only installato; l'utente riferisce che sembra funzionare correttamente. Il blocco quota rilevato in un precedente test resta registrato come evento storico.
 - **5.0.17:** patch frontend cumulativa installata secondo conferma dell'utente; l'utente riferisce che sembra funzionare correttamente. QA locale superato; conferma live utente registrata, retest indipendente non eseguito.
-- **Ricerca geografica:** filtro Haversine a livello comunale implementato localmente nella 5.0.18; installazione e QA live ancora da eseguire. Le coordinate sono indicative, non indirizzi esatti.
+- **Ricerca geografica:** filtro Haversine a livello comunale implementato nella 5.0.18; l'utente ne conferma l'installazione e riferisce che sembra funzionare. Le coordinate sono indicative, non indirizzi esatti; retest indipendente ancora pendente.
+- **Caricamento progressivo:** 5.0.19 preparata con pulsante manuale «Carica altri 20 annunci», buffer client-side, deduplicazione prima della paginazione visuale e ordinamento globale; installazione live pendente.
 - **Provider:** CareerJet, Jooble e Adzuna sono le fonti attuali osservate.
 - **Aggregatore:** file privato recuperato e sottoposto a audit. La patch 5.0.16 corregge deduplicazione cross-provider, metriche e messaggio quota; QA locale superato.
 - **Indeed:** screenshot dell'app `JobNow Publisher` con Review Status Approved ricevuto; non mostra però la scheda APIs and Services né prova l'accesso a `job-retrieval-service`.
@@ -32,6 +33,7 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 - [Collaudo live 5.0.16](docs/12-QA-LIVE-5.0.16.md)
 - [Release UI 5.0.17](docs/13-UI-RELEASE-5.0.17.md)
 - [Filtro geografico e release 5.0.18](docs/14-GEO-DISTANCE-5.0.18.md)
+- [Caricamento progressivo e release 5.0.19](docs/15-PROGRESSIVE-RESULTS-5.0.19.md)
 - [Dataset coordinate comunali](data/README.md)
 - [Sicurezza e gestione segreti](SECURITY.md)
 
