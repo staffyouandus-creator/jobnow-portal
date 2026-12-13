@@ -198,3 +198,17 @@ Su richiesta esplicita dell'utente del 13 dicembre 2026, viene eliminata la dist
 - Non dichiarare 5.0.23 pronta finché il collaudo integrato e la verifica su AlterVista non sono superati.
 
 Il pacchetto tecnico backend 5.0.18.2 già preparato non va installato separatamente: viene assorbito nella build unificata.
+
+## Prova API Jobicy e diagnosi confermata — 13 dicembre 2026, ore 14:52
+
+Screenshot live: «Lavoro remoto» mostra CareerJet 20, Jooble 20, Adzuna 20, Jobicy 0.
+
+API pubblica Jobicy:
+- `count=100&geo=italy`: HTTP 200, 100 annunci;
+- `count=100&geo=italy&tag=lavoro%20remoto`: HTTP 200, 0 annunci.
+
+I file backend caricati dall'utente corrispondono al contenuto applicativo Backend 5.0.17 dopo normalizzazione della sola spaziatura. Il runtime 5.0.17 costruisce `tag=Lavoro%20remoto`; il runtime candidato 5.0.18.2 costruisce la richiesta senza `tag`. La causa primaria è confermata a livello API e codice.
+
+QA locale della patch 5.0.18.2 rieseguito: 55/55 PASS; PHP lint runtime, aggregate e QA harness PASS. Nessun deploy 5.0.23 eseguito.
+
+Per completare la release unica 5.0.23 serve il release kit frontend 5.0.22 effettivamente installato (o un backup ROOT aggiornato), così da aggiornare versione/footer e integrare l'icona azienda sui sorgenti reali senza ricostruire il frontend da HTML pubblico.
