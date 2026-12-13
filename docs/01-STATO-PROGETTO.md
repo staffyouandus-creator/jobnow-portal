@@ -161,3 +161,13 @@ La patch backend 5.0.18 è stata preparata dalla baseline backend 5.0.17, verifi
 - Nessuna chiamata API reale e nessun deploy AlterVista ancora eseguiti. La 5.0.18 è quindi preparata, non installata.
 
 Dettaglio: `docs/20-BACKEND-5.0.18-API-RECOVERY.md`.
+
+## Verifica screenshot e hotfix Jobicy 5.0.18.1 — 13 dicembre 2026
+
+L'utente ha fornito due screenshot dopo la verifica delle ricerche:
+- Ricerca fisica Milano: CareerJet 20, Jooble 20, Adzuna 20; Jobicy non mostrato, coerente con la regola di esclusione delle fonti remote dalle ricerche per città.
+- Ricerca «Lavoro remoto»: CareerJet 20, Jooble 20, Adzuna 20, Jobicy visibile ma con 0 annunci.
+
+L'audit del runtime 5.0.18 ha individuato che il testo sintetico «Lavoro remoto» veniva passato a Jobicy come parametro full-text `tag`. La documentazione API Jobicy definisce `tag` come filtro testuale su contenuti/titolo/descrizione; la modalità remota è invece una condizione di inclusione del provider. Preparato hotfix backend 5.0.18.1: omette `tag` per le etichette sintetiche remote e rimuove i soli termini di modalità da query miste, preservando la parola chiave effettiva.
+
+QA locale 49 test PASS e PHP lint PASS. Patch runtime-only, rollback runtime 5.0.18, manifest e checksum preparati. Installazione e verifica live 5.0.18.1 ancora pendenti; il conteggio Jobicy live non è ancora stato riconfermato dopo la correzione.
