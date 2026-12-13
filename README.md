@@ -8,7 +8,7 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 
 - **Produzione:** backend 5.0.16 + frontend 5.0.21 installati su AlterVista; l'utente conferma che ora tutto funziona correttamente.
 - **Prossime patch preparate:** frontend 5.0.22 (placeholder descrizioni, icona contratto e rimozione «Aggiornato:») e backend 5.0.17 (nuovo provider Jobicy). Entrambe non sono ancora confermate installate.
-- **Prossima release:** frontend 5.0.22 preparata dalla baseline 5.0.21; installazione pendente. Pulisce placeholder di descrizione non risolti e usa `jn-time.svg` per il metadato della tipologia contrattuale.
+- **Frontend 5.0.22:** preparata dalla baseline 5.0.21; installazione pendente. Pulisce placeholder descrizione, usa `jn-time.svg` per il contratto e rimuove «Aggiornato:» dai metadati data.
 - **5.0.15:** modifiche frontend incluse cumulativamente nella 5.0.17; non richiede installazione separata.
 - **5.0.16:** hotfix backend-only installato; l'utente riferisce che sembra funzionare correttamente. Il blocco quota rilevato in un precedente test resta registrato come evento storico.
 - **5.0.17:** release storica cumulativa, superata dalle successive patch frontend.
