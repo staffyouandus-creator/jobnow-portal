@@ -27,7 +27,7 @@ Portale: https://jobnow.altervista.org/
 
 **Aggiornamento 13/12/2026:** l'utente conferma che la 5.0.23 sembra funzionare correttamente. Lo screenshot della ricerca «Lavoro remoto» mostra CareerJet 20, Jooble 20, Adzuna 20 e Jobicy 100; 160 caricati e 20 visualizzati. Il comportamento Jobicy è quindi confermato nella baseline di produzione dall'utente.
 
-- Nell'ultimo screenshot fornito si vedono 60 annunci visualizzati e 60 caricati, con 20 annunci per ciascuna fonte CareerJet, Jooble e Adzuna.
+- Nell'ultimo screenshot della ricerca remota si vedono 20 annunci visualizzati su 160 caricati: CareerJet 20, Jooble 20, Adzuna 20 e Jobicy 100.
 - Il layout mostra sidebar filtri, colonna centrale risultati e sidebar destra per annunci salvati e avvisi email.
 - Il filtro Fonte multiplo è incluso nella 5.0.17 cumulativa; l'utente riferisce che la release sembra funzionare correttamente.
 - Il filtro Distanza 5.0.18 usa Haversine in linea d'aria, coordinate comunali indicative e raggi 4/8/16/26/40/80 km; l'utente conferma il corretto funzionamento nella baseline 5.0.21. Retest indipendente responsive/geografico ancora utile, ma non blocca la conferma funzionale utente.
@@ -126,7 +126,7 @@ La 5.0.19 mostra inizialmente al massimo 20 annunci e usa il pulsante manuale «
 L'utente conferma che la 5.0.21 è installata su AlterVista e che ora tutto funziona correttamente. La release risolve la navigazione delle quattro directory del footer e aggiorna le icone dei metadati per data di pubblicazione e compenso/RAL. La release mantiene il caricamento progressivo da 20 annunci, il filtro geografico Haversine e le modifiche Iubenda introdotte nel passaggio precedente. Non è stato eseguito un retest browser indipendente dopo la conferma dell'utente.
 
 
-## Release frontend 5.0.22 — preparata, non installata
+## Release frontend 5.0.22 — assorbita nella baseline full-site 5.0.23
 
 La 5.0.22 parte dalla baseline frontend 5.0.21 confermata dall'utente. Interviene soltanto su `index.php`, `assets/js/jn-aggregate-search.js` e `assets/css/jn-home-v5.css`.
 
@@ -143,7 +143,7 @@ Il backend resta 5.0.16. Nessuna modifica ad API, provider, quote, pacing, token
 
 ## Aggiornamento roadmap fonti — 13 dicembre 2026
 
-- **Jobicy:** backend 5.0.17 preparato, 30 test locali PASS; installazione live pendente. Usa l'API JSON pubblica `geo=italy`, mostra esplicitamente le località remote e conserva link/attribuzione Jobicy.
+- **Jobicy:** pilot JSON introdotto nel backend 5.0.17 e attivo nella baseline 5.0.23; l'utente conferma 100 annunci nella ricerca remota. Cursor pagination oltre i primi 100 ancora pendente.
 - **ATS:** registro iniziale con endpoint pubblici verificati per Datadog, Airbnb, Sysdig ed Everience. Non sono ancora integrati nel motore live; occorre completare la revisione dei diritti per Greenhouse e SmartRecruiters e implementare un fan-out con cache controllata.
 - **Indeed:** accesso alla Partner Console non disponibile per l'account attuale; il messaggio indica che il company lead deve richiedere l'aggiunta dell'utente. `job-retrieval-service` non verificato.
 - **Remote OK:** RSS endpoint 410; API JSON raggiungibile ma nessuna località italiana nei primi 100 record del test. Non promosso a pilot.
