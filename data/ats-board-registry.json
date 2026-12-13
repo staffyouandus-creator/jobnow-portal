@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-13",
+  "status": "research_registry_not_activated",
+  "note": "Endpoint availability and point-in-time counts are not a blanket grant to republish third-party content. Each provider has a separate rights status.",
+  "records": [
+    {
+      "id": "greenhouse-datadog",
+      "ats": "greenhouse",
+      "company": "Datadog",
+      "board_token": "datadog",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs",
+      "probe": {
+        "http": 200,
+        "total_openings": 405,
+        "italy_eligible_openings": 2,
+        "verified_posting_ids": [
+          8429681,
+          5742916
+        ],
+        "checked_at": "2026-12-13"
+      },
+      "rights_status": "public_endpoint_verified_third_party_redistribution_terms_review_required",
+      "production_enabled": false
+    },
+    {
+      "id": "greenhouse-airbnb",
+      "ats": "greenhouse",
+      "company": "Airbnb",
+      "board_token": "airbnb",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs",
+      "probe": {
+        "http": 200,
+        "total_openings": 179,
+        "italy_eligible_openings": 3,
+        "verified_posting_ids": [
+          8444243,
+          8272929,
+          8372095
+        ],
+        "checked_at": "2026-12-13"
+      },
+      "rights_status": "public_endpoint_verified_third_party_redistribution_terms_review_required",
+      "production_enabled": false
+    },
+    {
+      "id": "lever-sysdig",
+      "ats": "lever",
+      "company": "Sysdig",
+      "site": "sysdig",
+      "endpoint": "https://api.lever.co/v0/postings/sysdig?mode=json",
+      "probe": {
+        "http": 200,
+        "total_openings": 37,
+        "italy_eligible_openings": 6,
+        "checked_at": "2026-12-13"
+      },
+      "rights_status": "lever_public_postings_documentation_allows_third_party_scraping_preserve_original_link",
+      "production_enabled": false
+    },
+    {
+      "id": "smartrecruiters-everience",
+      "ats": "smartrecruiters",
+      "company": "Everience",
+      "company_identifier": "EVERIENCE",
+      "endpoint": "https://api.smartrecruiters.com/v1/companies/EVERIENCE/postings?limit=100&q=Italy&country=it&destination=PUBLIC",
+      "probe": {
+        "http": 200,
+        "total_public_italy_postings": 25,
+        "returned": 25,
+        "country_code": "it",
+        "destination": "PUBLIC",
+        "checked_at": "2026-12-13"
+      },
+      "rights_status": "public_postings_endpoint_verified_third_party_redistribution_terms_review_required",
+      "production_enabled": false
+    }
+  ],
+  "not_promoted": [
+    {
+      "ats": "lever",
+      "company": "Qonto",
+      "site": "qonto",
+      "endpoint": "https://api.lever.co/v0/postings/qonto?mode=json",
+      "probe": {
+        "http": 200,
+        "returned": 0,
+        "checked_at": "2026-12-13"
+      },
+      "reason": "The public Lever page appeared in search, but the API probe returned an empty list. Do not register as an active board until reconciled."
+    },
+    {
+      "ats": "remoteok",
+      "endpoint": "https://remoteok.com/remote-jobs.rss",
+      "probe": {
+        "http": 410,
+        "checked_at": "2026-12-13"
+      },
+      "reason": "The RSS endpoint returned HTTP 410 in the direct probe."
+    },
+    {
+      "ats": "remoteok",
+      "endpoint": "https://remoteok.com/api",
+      "probe": {
+        "http": 200,
+        "returned": 100,
+        "italy_location_matches": 0,
+        "us_only": 63,
+        "checked_at": "2026-12-13"
+      },
+      "reason": "JSON endpoint is live and its FAQ permits attributed aggregation, but the first 100 current records had no Italy location match. Low Italy relevance; not the first pilot."
+    }
+  ]
+}
