@@ -1,12 +1,12 @@
 # 06 — Roadmap
 
-Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le percentuali qualitative non vengono usate come misura di completamento.
+Aggiornata al 13 dicembre 2026 dopo la conferma utente della release frontend 5.0.21. Gli stati indicano ciò che è verificato; le percentuali qualitative non vengono usate come misura di completamento.
 
 ## P0 — Stabilità e consolidamento
 - [x] Aggregazione di CareerJet, Jooble e Adzuna (funzionamento osservato).
 - [x] Normalizzazione e deduplicazione URL.
 - [x] Baseline 5.0.14 confermata osservata in produzione.
-- [x] Installazione frontend cumulativa 5.0.17 confermata dall'utente; riferisce funzionamento apparentemente corretto.
+- [x] Installazione frontend cumulativa 5.0.17 confermata dall'utente; release successive 5.0.18–5.0.21 installate e confermate funzionanti dall'utente.
 - [x] Recuperare e revisionare il file originale `api/jn-private/aggregate.php`.
 - [x] Eseguire lint PHP e test deterministici dell'orchestrazione con fixture.
 - [x] Preparare hotfix 5.0.16 per deduplicazione cross-provider conservativa e metriche raw/valid/invalid/unique/duplicate.
@@ -27,27 +27,26 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [x] Job Alert in riga toolbar nel pacchetto 5.0.13/5.0.14.
 - [x] Preparare la 5.0.17 cumulativa con conteggio provider e multi-select 5.0.15.
 - [x] Conferma utente: installazione 5.0.17 e funzionamento apparentemente corretto.
-- [ ] Retest visivo indipendente di conteggio provider, multi-select, card/CTA e breadcrumb.
+- [x] L'utente conferma che la 5.0.21 funziona correttamente, incluse le modifiche UI cumulative.
+- [ ] Retest indipendente responsive desktop/mobile di conteggio provider, multi-select, card/CTA e breadcrumb.
 - [x] Implementare filtro distanza Haversine nella 5.0.18 con coordinate comunali indicative, origine da comune o GPS esplicito e raggi 4/8/16/26/40/80 km.
 - [x] Installazione 5.0.18 confermata dall'utente; riferisce che il filtro geografico sembra funzionare correttamente.
-- [ ] Retest indipendente live della 5.0.18: casi Milano/Sesto San Giovanni/Monza/Bergamo, località non riconosciute, desktop e smartphone.
+- [x] L'utente conferma che il filtro geografico continua a funzionare correttamente nella baseline 5.0.21.
+- [ ] Retest indipendente live: casi Milano/Sesto San Giovanni/Monza/Bergamo, località non riconosciute, desktop e smartphone.
 - [x] Escludere e conteggiare località non riconosciute o ambigue; disambiguare tramite provincia/regione quando disponibili.
 - [ ] Migliorare copertura con coordinate specifiche dell'annuncio quando i provider le rendono disponibili.
 - [x] Implementare nella 5.0.19 il caricamento progressivo manuale di 20 annunci per clic, prima fase client-side sul buffer aggregato.
-- [ ] Installare e collaudare live la 5.0.19 su AlterVista.
+- [x] Caricamento progressivo 5.0.19 incluso cumulativamente nella 5.0.21; installazione e funzionamento confermati dall'utente.
 - [ ] Paginazione server-side efficiente, se necessaria.
 - [ ] Completare test accessibilità e responsive.
 
 ## P2 — Footer, navigazione e directory
-- [ ] Riprodurre il problema dei link footer nel browser dell'utente.
-- [x] Test automatizzato: quattro link footer navigano correttamente nel browser di test (non chiude la segnalazione utente).
-- [ ] Se il problema persiste, ispezionare DOM/CSS, overlay, stacking context, scroll e touch.
-- [ ] Uniformare directory Ricerche frequenti, Parole chiave, Località, Aziende.
-- [ ] Verificare destinazioni, canonical URL, breadcrumb e SEO.
-- [ ] QA responsive del footer a quattro colonne.
-- [x] Preparare versione discreta nel footer da costante unica nella 5.0.17.
-- [x] Versione footer inclusa nella 5.0.17 installata secondo conferma utente.
-- [ ] Verificare indipendentemente resa responsive del footer.
+- [x] Individuare e correggere il listener delegato che intercettava i link del footer e chiamava `preventDefault()`.
+- [x] Correggere la navigazione delle quattro directory nella 5.0.21; l'utente conferma che ora funziona.
+- [x] Aggiornare Privacy Policy e Cookie Policy Iubenda all'identificativo 67725681, con loader condiviso singolo.
+- [x] Versione discreta nel footer alimentata da JN_VERSION; installazione 5.0.21 confermata.
+- [x] Aggiornare icone metadati data e compenso/RAL con SVG gialli forniti dall'utente.
+- [ ] QA indipendente responsive del footer a quattro colonne e verifica accessibilità.
 
 ## P3 — Ecosistema fonti lavoro
 - [x] Recuperare e sottoporre ad audit l'orchestratore aggregato.
@@ -74,14 +73,13 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 - [ ] Eventuale area personale e sincronizzazione annunci salvati, previa decisione prodotto.
 
 ## Ordine di esecuzione consigliato
-1. Backend 5.0.16 installato; mantenere il retest indipendente di quote, contatori e resilienza.
-2. Frontend 5.0.18 installato secondo conferma utente; completare retest indipendente del filtro geografico.
-3. Installare e collaudare la 5.0.19 per il caricamento progressivo di 20 annunci.
-4. Verificare nella scheda Indeed APIs and Services il servizio `job-retrieval-service` o l'API di lettura autorizzata.
-5. Sviluppare e collaudare Indeed in modalità test soltanto se il servizio di ricerca è autorizzato.
-6. Costruire il catalogo iniziale di board ATS italiani verificati e integrare Greenhouse, Lever e SmartRecruiters in sequenza.
-7. Misurare qualità, copertura, duplicati e latenza; proseguire con feed RSS/XML e pagine preset autorizzate.
-8. QA complessivo e rilascio stabile.
+1. Baseline attuale: backend 5.0.16 + frontend 5.0.21, installazione e funzionamento confermati dall'utente.
+2. Verificare nella scheda Indeed APIs and Services il servizio `job-retrieval-service` o l'API di lettura autorizzata.
+3. Sviluppare e collaudare Indeed in modalità test soltanto se il servizio di ricerca è autorizzato.
+4. Costruire il catalogo iniziale di board ATS italiani verificati e integrare Greenhouse, Lever e SmartRecruiters in sequenza.
+5. Misurare qualità, copertura, duplicati e latenza; proseguire con feed RSS/XML e pagine preset autorizzate.
+6. Completare i test indipendenti di resilienza provider, quote e responsive.
+7. QA complessivo e rilascio stabile.
 
 
 ## P3.1 — Feed RSS/XML e pagine preset
@@ -150,6 +148,16 @@ La 5.0.18 è preparata dalla baseline installata 5.0.17; non è ancora installat
 - [x] Ordinamento globale per data decrescente prima dello slice.
 - [x] Conteggio distinto tra annunci visualizzati e caricati finora.
 - [x] QA locale con fixture: 45 risultati iniziali, 5 duplicati + 30 nuovi nella pagina successiva, incremento massimo di 20 per clic.
-- [ ] Installazione e QA live 5.0.19.
+- [x] Installazione e funzionamento del caricamento progressivo 5.0.19 confermati nella release cumulativa 5.0.21.
 
 La patch 5.0.19 sostituisce soltanto `index.php`, `inc/jn-search-results-v5.php` e `assets/js/jn-aggregate-search.js`. Il backend e il contratto `page` esistente restano invariati. La vera paginazione server-side/cursor resta un'ottimizzazione futura, non necessaria per la prima fase.
+
+
+## P1.4 — Consolidamento release frontend 5.0.21
+- [x] Correggere il blocco della navigazione dei link directory nel footer causato dal listener delegato.
+- [x] Aggiornare Privacy Policy e Cookie Policy Iubenda con ID 67725681 e loader condiviso.
+- [x] Aggiornare le icone SVG di data pubblicazione e compenso/RAL usando gli asset forniti dall'utente.
+- [x] Mantenere il versioning discreto nel footer.
+- [x] QA locale, manifest, checksum e rollback.
+- [x] Installazione su AlterVista e funzionamento confermati dall'utente.
+- [ ] Completare retest indipendente responsive e accessibilità.
