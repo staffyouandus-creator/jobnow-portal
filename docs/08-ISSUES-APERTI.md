@@ -12,9 +12,9 @@ Il 13/12/2026 un browser automatizzato ha cliccato correttamente tutti e quattro
 L'utente continua a riferire che non riesce a cliccarli. Non dichiarare il problema risolto. Riprodurre nella sessione e viewport utente, controllare overlay, pseudo-elementi, stacking context, pointer events, dimensioni hitbox, scroll container e touch. Verificare se il click è impedito da estensioni o zoom/browser.
 
 ## JN-002 — Filtro distanza
-Priorità: alta. Stato: implementato localmente nella 5.0.18; installazione e QA live pendenti.
+Priorità: alta. Stato: installazione 5.0.18 confermata dall'utente; riferisce che sembra funzionare. Retest indipendente live pendente.
 
-La 5.0.18 usa un dataset di 7.893 coordinate comunali indicative, risolve l'origine dalla località cercata o dal GPS esplicito e calcola Haversine per 4/8/16/26/40/80 km. Le località non risolvibili o ambigue sono escluse e conteggiate. La distanza è in linea d'aria e non corrisponde alla distanza stradale o all'indirizzo esatto dell'annuncio. Il Job Alert email viene bloccato lato UI se un raggio è attivo, perché il backend non supporta ancora il criterio. QA locale PASS; attendere installazione e verifica live.
+La 5.0.18 usa un dataset di 7.893 coordinate comunali indicative, risolve l'origine dalla località cercata o dal GPS esplicito e calcola Haversine per 4/8/16/26/40/80 km. Le località non risolvibili o ambigue sono escluse e conteggiate. La distanza è in linea d'aria e non corrisponde alla distanza stradale o all'indirizzo esatto dell'annuncio. Il Job Alert email viene bloccato lato UI se un raggio è attivo, perché il backend non supporta ancora il criterio. QA locale PASS; utente conferma l'installazione e riferisce che il filtro sembra funzionare. Verifica live indipendente ancora da eseguire.
 
 ## JN-003 — Indeed API
 Priorità: alta. Stato: schermata Credentials dell'app mostra Review Status Approved; servizio di ricerca annunci non verificato.
@@ -27,12 +27,12 @@ Priorità: media. Stato: ricerca e valutazione.
 Candidati: feed autorizzati e ATS board-based. Valutare copertura Italia, licenza, costo, quota, qualità e attribution.
 
 ## JN-005 — Caricamento progressivo 20 annunci
-Priorità: media. Stato: da sviluppare.
+Priorità: media. Stato: implementato localmente nella 5.0.19; installazione e QA live pendenti.
 
-Pulsante "Carica altri 20 annunci", conteggio caricati/visualizzati, deduplicazione e ordinamento globale. Evitare nuove richieste ai provider a ogni click.
+La patch mostra 20 annunci iniziali e usa il pulsante «Carica altri 20 annunci», senza scroll infinito. Prima rivela il buffer già ricevuto, evitando richieste aggiuntive ai provider; soltanto dopo l'esaurimento del buffer richiede la pagina successiva. Deduplicazione e ordinamento globale per data precedono la paginazione visuale. Il conteggio distingue annunci visualizzati e caricati finora. QA locale PASS; installazione live non ancora confermata. Dettaglio: docs/15-PROGRESSIVE-RESULTS-5.0.19.md.
 
 ## JN-006 — QA live 5.0.16 e 5.0.17
-Priorità: alta. Stato: entrambe le versioni installate secondo l'utente e apparentemente funzionanti. Il precedente QA browser aveva rilevato un errore quota; dopo tale test l'utente riferisce che il sistema sembra funzionare. Retest browser indipendente post-installazione ancora da eseguire.
+Priorità: alta. Stato: backend 5.0.16 e frontend 5.0.18 installati secondo l'utente e apparentemente funzionanti. Il precedente QA browser aveva rilevato un errore quota; dopo tale test l'utente riferisce che il sistema sembra funzionare. Retest browser indipendente post-installazione ancora da eseguire.
 
 Verificare risultati, fonti, deduplicazione, messaggi quota e nuove modifiche UI. La 5.0.15 è inclusa cumulativamente nella 5.0.17.
 
@@ -138,7 +138,7 @@ Dettaglio: docs/13-UI-RELEASE-5.0.17.md.
 
 
 ## Aggiornamento 13/12/2026
-L'utente riferisce che backend 5.0.16 e frontend 5.0.17 sono installate e sembrano funzionare correttamente. Il precedente errore quota resta storico e non viene dichiarato risolto da un test indipendente; non è stata individuata la causa radice.
+L'utente riferisce che backend 5.0.16 e frontend 5.0.18 sono installate e sembrano funzionare correttamente. Il precedente errore quota resta storico e non viene dichiarato risolto da un test indipendente; non è stata individuata la causa radice.
 
 
 ## JN-023 — Job Alert e filtro a raggio
