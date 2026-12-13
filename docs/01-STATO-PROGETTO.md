@@ -15,17 +15,19 @@ Portale: https://jobnow.altervista.org/
 | 5.0.16 | Installata; funzionamento confermato dall'utente come apparentemente corretto | Hotfix backend-only su `api/jn-private/aggregate.php`. Un precedente test browser aveva rilevato un errore quota su tutte le fonti; l'utente riferisce ora che il sistema sembra funzionare. Causa radice del precedente errore non isolata. |
 | 5.0.17 | Installata; funzionamento confermato dall'utente come apparentemente corretto | Include le modifiche 5.0.15 e la pulizia UI: card semplificate, heading rail uniformati, breadcrumb centralizzata e versione discreta footer. QA locale superato; retest browser indipendente post-installazione non eseguito. |
 | 5.0.18 | Installazione confermata dall'utente; riferisce che sembra funzionare correttamente | Filtro Distanza Haversine con punti comunali indicativi, origine da comune o GPS esplicito, raggi 4/8/16/26/40/80 km e gestione località ambigue. QA locale PASS; retest indipendente live ancora pendente. |
-| 5.0.19 | Patch frontend preparata dalla baseline 5.0.18; installazione non confermata | Caricamento progressivo manuale di 20 annunci per clic, prima fase client-side, pulsante al posto dello scroll infinito, deduplicazione prima della paginazione visuale, ordinamento globale e conteggio separato visualizzati/caricati. QA locale PASS. |
+| 5.0.19 | Inclusa cumulativamente nelle release successive | Caricamento progressivo manuale di 20 annunci per clic, buffer client-side, deduplicazione e ordinamento globale. L'utente conferma il funzionamento nella baseline 5.0.21. |
+| 5.0.20 | Release cumulativa intermedia | Correzioni footer, collegamenti Iubenda con nuovo identificativo 67725681 e loader condiviso singolo; assorbita nella baseline successiva. |
+| 5.0.21 | Installata e funzionante secondo conferma utente | Correzione del blocco click sui link footer, navigazione directory, nuove icone SVG gialle per data di pubblicazione e compenso/RAL, versione footer aggiornata e mantenimento del caricamento progressivo. QA locale PASS; conferma funzionale live dell'utente.
 
 ## Stato funzionale osservato
 
-**Aggiornamento 13/12/2026:** l'utente conferma che backend 5.0.16 e frontend 5.0.18 sono installati su AlterVista e riferisce che il portale sembra funzionare correttamente. Il precedente errore quota osservato nel test browser resta un evento storico; non è stata isolata la causa radice e non è stato eseguito un nuovo test browser indipendente dopo la conferma.
+**Aggiornamento 13/12/2026:** l'utente conferma che backend 5.0.16 e frontend 5.0.21 sono installati su AlterVista e comunica che ora tutto funziona correttamente. La conferma utente è distinta da un nuovo retest browser indipendente, che non viene dichiarato eseguito.
 
 - Nell'ultimo screenshot fornito si vedono 60 annunci visualizzati e 60 caricati, con 20 annunci per ciascuna fonte CareerJet, Jooble e Adzuna.
 - Il layout mostra sidebar filtri, colonna centrale risultati e sidebar destra per annunci salvati e avvisi email.
 - Il filtro Fonte multiplo è incluso nella 5.0.17 cumulativa; l'utente riferisce che la release sembra funzionare correttamente.
 - Il filtro Distanza 5.0.18 usa Haversine in linea d'aria, coordinate comunali indicative e raggi 4/8/16/26/40/80 km; l'utente conferma l'installazione e riferisce che sembra funzionare. Retest indipendente live ancora pendente.
-- La 5.0.19 prepara il caricamento progressivo: 20 card iniziali, pulsante manuale per altri 20, buffer client-side prima di nuove chiamate provider, deduplicazione e ordinamento globale prima della porzione visibile. La patch è pronta ma non installata.
+- Il caricamento progressivo è incluso nella 5.0.21: 20 card iniziali, pulsante manuale per altri 20, buffer client-side prima di nuove chiamate provider, deduplicazione e ordinamento globale prima della porzione visibile. L'utente conferma il corretto funzionamento.
 - L'origine può essere risolta dal comune digitato oppure acquisita via GPS solo dopo clic esplicito. Le coordinate GPS restano in memoria nel browser e non vengono inviate al server o ai provider; il payload di ricerca continua a usare la località testuale.
 - La copertura attuale è limitata ai comuni italiani. Le località estere, non riconosciute o ambigue vengono escluse e conteggiate; le coordinate comunali sono indicative, non indirizzi esatti o distanze stradali.
 - Il Job Alert è presente nell'interfaccia; la verifica end-to-end di sottoscrizione, conferma email e invio worker resta da completare. Nella 5.0.18 l'invio email è bloccato se è attivo un raggio, perché il backend non supporta ancora quel criterio.
@@ -67,13 +69,11 @@ Sono stati esaminati gli endpoint `api/jn-aggregate-search.php`, `api/jn-search.
 
 ## Problemi aperti prioritari
 
-1. Link footer "Cerca lavoro": l'utente continua a riferire che non sono cliccabili. Un test browser automatizzato ha cliccato con successo tutti e quattro i link, ma il problema utente resta aperto.
-2. Completare il filtro distanza con coordinate affidabili e inclusione dei comuni entro il raggio.
-3. Diagnosticare e superare il blocco quota nel collaudo live della 5.0.16; verificare la baseline frontend e installare/collaudare la 5.0.17.
-4. Verificare che il limite giornaliero locale sia disattivato nel flusso completo, senza aggirare limiti esterni e senza rimuovere pacing o limiti totali.
-5. Verificare nella scheda Indeed APIs and Services il servizio `job-retrieval-service` o la specifica API di lettura autorizzata.
-6. Integrare Indeed e ATS board-based soltanto dopo aver verificato permessi, termini e copertura.
-7. Installare e collaudare la 5.0.19 per il caricamento progressivo di 20 annunci per volta.
+1. Verificare nella scheda Indeed APIs and Services il servizio `job-retrieval-service` o la specifica API di lettura autorizzata.
+2. Integrare Indeed e ATS board-based soltanto dopo aver verificato permessi, termini e copertura.
+3. Proseguire con feed RSS/XML e pagine preset soltanto per fonti con autorizzazione e condizioni di pubblicazione chiare.
+4. Completare QA end-to-end del Job Alert e delle notifiche.
+5. Retest indipendente responsive desktop/mobile e resilienza provider, senza confondere la conferma utente con un test tecnico autonomo.
 
 
 ## RSS e pagine preset — valutazione iniziale
@@ -113,3 +113,8 @@ La patch frontend 5.0.18 introduce il calcolo Haversine in browser. L'origine è
 ## Caricamento progressivo — release frontend 5.0.19
 
 La 5.0.19 mostra inizialmente al massimo 20 annunci e usa il pulsante manuale «Carica altri 20 annunci», senza scroll infinito. La prima fase riutilizza il buffer già ricevuto dall'aggregatore; soltanto quando il buffer è esaurito viene richiesta la pagina successiva tramite il contratto `page` già esistente. Deduplicazione e ordinamento globale per data decrescente precedono la paginazione visuale. Il conteggio distingue gli annunci effettivamente mostrati da quelli unici caricati. La patch sostituisce `index.php`, `inc/jn-search-results-v5.php` e `assets/js/jn-aggregate-search.js`; non modifica backend, provider, API, quote, pacing, token, database, Cron o worker. QA locale PASS; installazione live pendente. Dettaglio: docs/15-PROGRESSIVE-RESULTS-5.0.19.md.
+
+
+## Aggiornamento produzione — 5.0.21
+
+L'utente conferma che la 5.0.21 è installata su AlterVista e che ora tutto funziona correttamente. La release risolve la navigazione delle quattro directory del footer e aggiorna le icone dei metadati per data di pubblicazione e compenso/RAL. La release mantiene il caricamento progressivo da 20 annunci, il filtro geografico Haversine e le modifiche Iubenda introdotte nel passaggio precedente. Non è stato eseguito un retest browser indipendente dopo la conferma dell'utente.
