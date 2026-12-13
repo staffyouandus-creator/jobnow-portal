@@ -57,4 +57,4 @@ I 55 test backend usano risposte simulate; non costituiscono richieste reali al 
 
 ## Distribuzione
 
-Nessun deploy remoto è stato eseguito. La release 5.0.23 è pronta come pacchetto locale, ma resta da installare e collaudare su AlterVista. Il rollback ripristina la baseline 5.0.22 + 5.0.17 senza sovrascrivere config.php o quota-state.php.
+Nessun deploy remoto è stato eseguito da ChatGPT. Successivamente l'utente ha fornito uno screenshot live della pagina «Lavoro remoto» (13/12/2026, ore 15:22) che mostra CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100, totale 160 annunci caricati e 20 visualizzati; la prima scheda Jobicy mostra una posizione «Da remoto · Europa». Questo conferma il comportamento Jobicy atteso nella pagina live. Lo screenshot non mostra footer o numero di versione, quindi non consente da solo di attribuire con certezza il test alla release 5.0.23. Restano da verificare la versione pubblicata e gli altri test live. Il rollback ripristina la baseline 5.0.22 + 5.0.17 senza sovrascrivere config.php o quota-state.php.
