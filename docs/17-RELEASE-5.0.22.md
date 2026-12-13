@@ -80,6 +80,7 @@ Il CSS era stato aggiornato l'ultima volta nella 5.0.18 e non è stato incluso n
 - Test preservazione descrizione normale: PASS.
 - Test preservazione di `${HOME}` e `{codice}`: PASS.
 - Verifica statica dell'uso di `jn-time.svg` per `job.contract`: PASS.
+- Rimozione del prefisso «Aggiornato:» sia al rendering iniziale sia al refresh dei tempi relativi: PASS.
 - Verifica che le icone data e RAL restino invariate: PASS.
 - Verifica regola CSS 14 × 14 px: PASS.
 - Verifica `JN_VERSION=5.0.22`: PASS.
@@ -106,7 +107,7 @@ Non vengono modificati:
 3. Le descrizioni valide restano leggibili e non vengono tagliate.
 4. Una descrizione composta soltanto da token non genera un paragrafo vuoto.
 5. «Tempo pieno», «Part time» e altri valori presenti in `job.contract` mostrano `jn-time.svg`.
-6. «Aggiornato» conserva l'icona gialla della data.
+6. La data mostra soltanto il valore temporale, senza «Aggiornato:», e conserva l'icona gialla.
 7. Compenso/RAL conserva la propria icona gialla e il testo.
 8. Ricerca, filtri, annunci salvati e caricamento progressivo continuano a funzionare.
 
