@@ -235,3 +235,18 @@ La patch non contiene config.php o quota-state.php. La policy 5.0.18 viene appli
 - [ ] Verificare «Sviluppatore remoto» e confermare che Jobicy riceva solo la keyword «Sviluppatore».
 
 Il fix rimuove un filtro improprio, ma non garantisce un numero minimo di offerte: il feed pubblico Jobicy può legittimamente non contenere annunci eleggibili nel periodo disponibile.
+
+## P0.4 — Jobicy cache invalidation 5.0.18.2
+
+- [x] Verificare live «Lavoro remoto»: Jobicy 0, altre tre fonti 20 ciascuna.
+- [x] Confrontare con «Field account»: Jobicy 19 annunci.
+- [x] Individuare la possibile cache vuota legacy: stessa chiave cache tra richiesta con tag precedente e richiesta corretta senza tag; TTL 1 ora.
+- [x] Versionare la chiave come `jobicy-cache-v2`, senza cancellare o azzerare il file cache.
+- [x] Rendere la patch cumulativa includendo runtime 5.0.18.1 e aggregate 5.0.18.2.
+- [x] Preparare rollback 5.0.18, manifest, checksum e QA.
+- [x] QA locale 55 test PASS e PHP lint PASS.
+- [ ] Installare 5.0.18.2 su AlterVista (runtime.php + aggregate.php).
+- [ ] Verificare live «Lavoro remoto» e una keyword reale «Sviluppatore remoto».
+- [ ] Confermare che le località Jobicy restino etichette remote e non vengano scambiate per città fisiche.
+
+L'API Jobicy restituisce già remote listings; `jobGeo` rappresenta la loro area di eleggibilità geografica. Non aggiungere filtri che escludano Europe/Anywhere/EMEA o Italia solo perché differenti dalla città fisica cercata.
