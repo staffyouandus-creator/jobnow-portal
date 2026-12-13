@@ -59,3 +59,12 @@ I quattro link nella colonna "Cerca lavoro" sono stati cliccati e hanno navigato
 - Offerte di lavoro per azienda → https://jobnow.altervista.org/aziende/
 
 Il test non chiude la segnalazione dell'utente, perché il problema non è stato riprodotto nell'ambiente automatizzato.
+
+
+## Collaudo live 13 dicembre 2026 — patch backend 5.0.16
+
+L'utente ha confermato l'installazione su AlterVista. È stata eseguita una sessione browser pubblica su https://jobnow.altervista.org/IT/Milano/#jobresults.
+
+**Esito: FAIL.** La pagina si apre e form/toolbar sono visibili, ma la ricerca mostra: «Non è stato possibile completare la ricerca. Il limite di richieste configurato per tutte le fonti pubbliche è stato raggiunto. Verifica i contatori e i limiti impostati.» CareerJet, Jooble e Adzuna sono tutte non disponibili; nessun annuncio o conteggio viene restituito. Il pulsante Cerca e Riprova non risolve il problema. I moduli Saved Jobs e Job Alert sono presenti; Job Alert non è stato attivato.
+
+Il test browser non permette di identificare da solo la causa esatta della quota. Non è stato eseguito alcun intervento su configurazione, contatori, runtime, credenziali o provider. Dettaglio: docs/12-QA-LIVE-5.0.16.md.
