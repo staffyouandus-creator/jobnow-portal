@@ -6,16 +6,16 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 
 ## Stato sintetico — 13 dicembre 2026 (baseline produzione e roadmap fonti)
 
-- **Produzione:** backend 5.0.16 + frontend 5.0.21 installati su AlterVista; l'utente conferma che ora tutto funziona correttamente.
-- **Prossime patch preparate:** frontend 5.0.22 (placeholder descrizioni, icona contratto e rimozione «Aggiornato:») e backend 5.0.17 (nuovo provider Jobicy). Entrambe non sono ancora confermate installate.
-- **Frontend 5.0.22:** preparata dalla baseline 5.0.21; installazione pendente. Pulisce placeholder descrizione, usa `jn-time.svg` per il contratto e rimuove «Aggiornato:» dai metadati data.
+- **Produzione dichiarata dall'utente:** backend 5.0.17 + frontend 5.0.22 installati su AlterVista.
+- **Work package successivi:** backend 5.0.18, 5.0.18.1 e 5.0.18.2 preparati ma non confermati installati; non vanno installati separatamente, confluiscono nella release full-site 5.0.23.
+- **Frontend 5.0.22:** installazione dichiarata dall'utente; pulisce placeholder descrizione, usa `jn-time.svg` per il contratto e rimuove «Aggiornato:» dai metadati data.
 - **5.0.15:** modifiche frontend incluse cumulativamente nella 5.0.17; non richiede installazione separata.
 - **5.0.16:** hotfix backend-only installato; l'utente riferisce che sembra funzionare correttamente. Il blocco quota rilevato in un precedente test resta registrato come evento storico.
-- **5.0.17:** release storica cumulativa, superata dalle successive patch frontend.
+- **Backend 5.0.17:** baseline dichiarata installata; Jobicy contribuisce per keyword reali (es. Field account), ma il preset generico remoto resta affetto dal filtro `tag` improprio.
 - **Ricerca geografica:** filtro Haversine a livello comunale introdotto nella 5.0.18 e mantenuto nelle release successive; l'utente ne conferma il corretto funzionamento. Le coordinate sono indicative, non indirizzi esatti.
 - **Caricamento progressivo:** introdotto nella 5.0.19 e incluso nella baseline 5.0.21; pulsante manuale «Carica altri 20 annunci», buffer client-side, deduplicazione prima della paginazione visuale e ordinamento globale. Installazione confermata dall'utente.
-- **Provider in produzione:** CareerJet, Jooble e Adzuna. Jobicy è aggiunto nel backend 5.0.17 preparato, ma non è ancora attivo in produzione.
-- **Jobicy:** API JSON pubblica verificata, 100 record per query geo=italy; il backend 5.0.17 implementa normalizzazione, cache 1h, pacing 1 req/sec e attribuzione/link alla scheda Jobicy. QA locale superato, installazione pendente.
+- **Provider in produzione:** CareerJet, Jooble, Adzuna e Jobicy; screenshot utente conferma 19 annunci Jobicy per «Field account» ma 0 per «Lavoro remoto».
+- **Jobicy:** API pubblica verificata: `count=100&geo=italy` restituisce 100 annunci, mentre `tag=lavoro remoto` restituisce 0. La causa è confermata nel runtime 5.0.17; il fix 5.0.18.2 ha superato 55 test locali, ma il deploy resta pendente.
 - **Feed:** Remote OK RSS ha restituito HTTP 410 nel test diretto; il JSON è attivo ma i primi 100 record non hanno località Italia. Non è il pilot prioritario.
 - **Indeed:** l'app mostra Review Status Approved, ma l'account non riesce ad accedere alla Partner Console: la schermata indica che la console è disponibile solo ai partner approvati e che il company lead deve richiedere l'aggiunta dell'utente. Il servizio `job-retrieval-service` resta non verificato.
 - **ATS:** registro iniziale verificato per endpoint pubblici Datadog/Airbnb (Greenhouse), Sysdig (Lever) ed Everience (SmartRecruiters). Nessun board è ancora attivato in produzione; per Greenhouse e SmartRecruiters resta la verifica dei diritti di redistribuzione.
@@ -94,3 +94,5 @@ Prossima release pianificata: **Job Now 5.0.23**, da costruire come unico pacche
 
 
 - [Politica release unificata e piano Job Now 5.0.23](docs/23-UNIFIED-RELEASE-POLICY-5.0.23.md)
+
+- [Verifica API Jobicy e riproduzione live del problema remoto](docs/24-JOBICY-LIVE-API-REPRO.md)
