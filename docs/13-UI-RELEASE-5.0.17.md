@@ -77,4 +77,10 @@ Rollback:
 - usare il pacchetto rollback 5.0.15 se quella era la baseline;
 - in caso di dubbio ripristinare il backup completo eseguito prima dell'installazione.
 
-**Stato finale:** 5.0.17 preparata, QA locale PASS, QA live parziale/bloccato dalla quota, installazione non confermata.
+**Stato al momento della preparazione:** 5.0.17 preparata, QA locale PASS; QA live parziale/bloccato dal precedente errore quota, installazione non ancora confermata in quel momento.
+
+## Aggiornamento installazione — 13 dicembre 2026
+
+L'utente ha successivamente confermato che la 5.0.17 è stata installata su AlterVista e che, insieme alla 5.0.16 backend, sembra funzionare correttamente. La precedente indisponibilità delle fonti non è stata riferita dall'utente dopo l'installazione. Non è stato eseguito un nuovo test browser indipendente dopo tale conferma: il risultato viene quindi registrato come conferma funzionale dell'utente, non come QA live autonomo.
+
+Le modifiche incluse restano: CTA «Vai all'offerta di lavoro», rimozione link correlati, heading rail uniformati, breadcrumb località nella colonna centrale e versione discreta nel footer alimentata da JN_VERSION.
