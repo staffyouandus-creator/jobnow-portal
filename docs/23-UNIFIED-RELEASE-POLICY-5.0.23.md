@@ -22,7 +22,7 @@ Non saranno più prodotti pacchetti separati da installare in momenti diversi. I
 
 **Job Now 5.0.23 — Full Site Release**
 
-La prossima versione pubblica pianificata è 5.0.23. Non è ancora pronta né installabile.
+La release unificata 5.0.23 è stata costruita e ha superato il QA locale. Il pacchetto è pronto per l'installazione, ma non è ancora installato su AlterVista; il QA live resta pendente.
 
 ## Contenuti da integrare
 
@@ -44,7 +44,7 @@ I work package storici 5.0.18, 5.0.18.1 e 5.0.18.2 sono riferimenti tecnici inte
 
 ## Stato produzione e incertezza da risolvere
 
-L'utente ha dichiarato installati Backend 5.0.17 e Frontend 5.0.22. Successivamente ha mostrato una ricerca «Field account» con CareerJet 20, Jooble 20, Adzuna 20 e Jobicy 19. Non è stata ricevuta una conferma esplicita di installazione del work package backend 5.0.18.2. Prima di comporre il pacchetto full-site occorre quindi confrontare i file live con la baseline fornita e identificare con certezza la versione dei sorgenti attualmente in produzione.
+L'utente ha dichiarato installati Backend 5.0.17 e Frontend 5.0.22. I file backend caricati dall'utente sono stati confrontati con il pacchetto 5.0.17 e corrispondono dopo la sola rimozione delle righe vuote aggiuntive. Il kit frontend 5.0.22 è stato verificato con i checksum e con i metadati/footer live.
 
 ## Gate QA e deploy
 
@@ -66,8 +66,12 @@ Nessuna installazione parziale dei work package 5.0.18.x.
 
 La diagnosi è confermata: l'API Jobicy restituisce 100 annunci senza `tag` e 0 con `tag=lavoro remoto`. Il runtime 5.0.17 fornito dall'utente invia il filtro letterale; il runtime candidato 5.0.18.2 lo omette. Il QA 5.0.18.2 è stato rieseguito: 55/55 PASS e PHP lint PASS.
 
-La correzione deve essere integrata nella sola release full-site 5.0.23; il pacchetto backend 5.0.18.2 non deve essere installato separatamente.
+La correzione è stata integrata nella sola release full-site 5.0.23; il pacchetto backend 5.0.18.2 non deve essere installato separatamente.
 
 ## Materiale frontend necessario
 
-Il repository contiene documentazione e asset pending ma non i sorgenti frontend completi. Per aggiornare in sicurezza versione/footer e integrare l'icona azienda senza ricostruire il frontend da HTML pubblico occorre il release kit frontend 5.0.22 effettivamente installato oppure un backup ROOT aggiornato.
+Il release kit frontend 5.0.22 è stato ricevuto, verificato e usato per costruire la release 5.0.23. L'icona azienda è stata integrata nel percorso assets/img/ico/ e richiamata nei metadati delle card.
+
+## Stato build 5.0.23 — 13 dicembre 2026
+
+Il pacchetto unificato è stato prodotto con 6 file di patch e 5 file di rollback. Il rollback ripristina esattamente il frontend 5.0.22 e i file backend 5.0.17 forniti dall'utente. QA locale: 55/55 test backend, test frontend PASS, PHP lint 3/3, Node syntax PASS, integrità ZIP e checksum PASS. Nessun deploy remoto è stato eseguito. Installazione e QA live su AlterVista restano l'unico gate aperto. Vedi docs/25-RELEASE-5.0.23.md.
