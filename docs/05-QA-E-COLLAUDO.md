@@ -102,7 +102,7 @@ L'utente comunica che la 5.0.16 backend e la 5.0.17 frontend sono installate su 
 - Dataset CDN fissato al commit `29b70c017f63f9f101606befb88bb6e1996bb7ec`: fetch verificato; JSON valido, 7.893 record, licenza CC BY 4.0 e metadati trasformazione: PASS.
 - Nessun file backend, provider, API, quote, pacing, token, DB, Cron o worker email modificato: PASS.
 
-**QA live:** non eseguito; la 5.0.18 è preparata ma non installata su AlterVista. Il retest live deve verificare il caricamento dataset nel browser, i sei raggi, GPS esplicito, annunci con località ambigue, Job Alert e responsive desktop/mobile.
+**QA live storico:** la 5.0.18 è stata installata secondo conferma utente; l'utente ha successivamente confermato il corretto funzionamento della baseline 5.0.21. Resta utile un retest indipendente desktop/mobile e dei casi geografici.
 
 Dettaglio: `docs/14-GEO-DISTANCE-5.0.18.md`.
 
@@ -120,3 +120,20 @@ La conferma chiude sul piano operativo utente le segnalazioni relative a:
 - mantenimento del filtro geografico Haversine.
 
 **Classificazione:** conferma funzionale dell'utente su produzione. Non equivale a un nuovo test browser autonomo né a un test responsive completo, che non vengono dichiarati eseguiti in questa sessione.
+
+
+## QA locale release frontend 5.0.22 — 13 dicembre 2026
+
+- PHP lint su `index.php`: PASS.
+- Node syntax check su `assets/js/jn-aggregate-search.js`: PASS.
+- Test deterministici per `$[dsDettaglio]`, `$[TitleCorpo]`, `{{TitleCorpo}}` e `[[Dettaglio]]`: PASS.
+- Descrizione composta soltanto da placeholder: restituisce stringa vuota e non genera un paragrafo: PASS.
+- Test di preservazione di descrizioni normali e stringhe legittime `${HOME}` / `{codice}`: PASS.
+- Verifica statica dell'uso di `jn-time.svg` per `job.contract`: PASS.
+- Verifica che le icone gialle data e RAL restino invariate: PASS.
+- Verifica regola CSS 14×14 per l'icona contratto: PASS.
+- Verifica versione `JN_VERSION=5.0.22`: PASS.
+
+**Limiti del QA:** il browser di verifica non ha restituito il contenuto SVG né le dimensioni naturali della URL fornita per `jn-time.svg`; il riferimento viene usato tramite `iconBase`, ma la resa visiva va verificata dopo l'installazione. QA live su AlterVista: PENDING.
+
+Il pacchetto include patch ROOT, rollback 5.0.21, istruzioni, manifest, checksum e test deterministico. La patch è frontend-only e non modifica il backend 5.0.16.
