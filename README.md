@@ -4,19 +4,21 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 
 > Repository pubblico di documentazione. Non contiene credenziali, token, configurazioni private, database, dati personali o sorgenti backend riservati.
 
-## Stato sintetico — 13 dicembre 2026 (aggiornato dopo conferma 5.0.21)
+## Stato sintetico — 13 dicembre 2026 (baseline produzione e roadmap fonti)
 
-- **Produzione:** backend 5.0.16 + frontend 5.0.21 installati su AlterVista; l'utente conferma che ora tutto funziona correttamente. La 5.0.21 resta la baseline di produzione fino all'installazione della 5.0.22.
+- **Produzione:** backend 5.0.16 + frontend 5.0.21 installati su AlterVista; l'utente conferma che ora tutto funziona correttamente.
+- **Prossime patch preparate:** frontend 5.0.22 (placeholder descrizioni, icona contratto e rimozione «Aggiornato:») e backend 5.0.17 (nuovo provider Jobicy). Entrambe non sono ancora confermate installate.
 - **Prossima release:** frontend 5.0.22 preparata dalla baseline 5.0.21; installazione pendente. Pulisce placeholder di descrizione non risolti e usa `jn-time.svg` per il metadato della tipologia contrattuale.
 - **5.0.15:** modifiche frontend incluse cumulativamente nella 5.0.17; non richiede installazione separata.
 - **5.0.16:** hotfix backend-only installato; l'utente riferisce che sembra funzionare correttamente. Il blocco quota rilevato in un precedente test resta registrato come evento storico.
 - **5.0.17:** release storica cumulativa, superata dalle successive patch frontend.
 - **Ricerca geografica:** filtro Haversine a livello comunale introdotto nella 5.0.18 e mantenuto nelle release successive; l'utente ne conferma il corretto funzionamento. Le coordinate sono indicative, non indirizzi esatti.
 - **Caricamento progressivo:** introdotto nella 5.0.19 e incluso nella baseline 5.0.21; pulsante manuale «Carica altri 20 annunci», buffer client-side, deduplicazione prima della paginazione visuale e ordinamento globale. Installazione confermata dall'utente.
-- **Provider:** CareerJet, Jooble e Adzuna sono le fonti attuali osservate.
-- **Aggregatore:** file privato recuperato e sottoposto a audit. La patch 5.0.16 corregge deduplicazione cross-provider, metriche e messaggio quota; QA locale superato.
-- **Indeed:** screenshot dell'app `JobNow Publisher` con Review Status Approved ricevuto; non mostra però la scheda APIs and Services né prova l'accesso a `job-retrieval-service`.
-- **ATS:** Greenhouse, Lever e SmartRecruiters sono candidati board-based; richiedono gli identificativi delle singole aziende e non equivalgono a un aggregatore globale.
+- **Provider in produzione:** CareerJet, Jooble e Adzuna. Jobicy è aggiunto nel backend 5.0.17 preparato, ma non è ancora attivo in produzione.
+- **Jobicy:** API JSON pubblica verificata, 100 record per query geo=italy; il backend 5.0.17 implementa normalizzazione, cache 1h, pacing 1 req/sec e attribuzione/link alla scheda Jobicy. QA locale superato, installazione pendente.
+- **Feed:** Remote OK RSS ha restituito HTTP 410 nel test diretto; il JSON è attivo ma i primi 100 record non hanno località Italia. Non è il pilot prioritario.
+- **Indeed:** l'app mostra Review Status Approved, ma l'account non riesce ad accedere alla Partner Console: la schermata indica che la console è disponibile solo ai partner approvati e che il company lead deve richiedere l'aggiunta dell'utente. Il servizio `job-retrieval-service` resta non verificato.
+- **ATS:** registro iniziale verificato per endpoint pubblici Datadog/Airbnb (Greenhouse), Sysdig (Lever) ed Everience (SmartRecruiters). Nessun board è ancora attivato in produzione; per Greenhouse e SmartRecruiters resta la verifica dei diritti di redistribuzione.
 
 ## Documenti
 
@@ -37,6 +39,9 @@ Documentazione tecnica, architettura, decisioni UX/UI, roadmap e cronologia rila
 - [Caricamento progressivo e release 5.0.19](docs/15-PROGRESSIVE-RESULTS-5.0.19.md)
 - [Release frontend 5.0.21: footer, Iubenda e icone metadati](docs/16-RELEASE-5.0.21.md)
 - [Release frontend 5.0.22: pulizia descrizioni e icona contratto](docs/17-RELEASE-5.0.22.md)
+- [Registro iniziale ATS board verificati](docs/18-ATS-BOARD-REGISTRY.md)
+- [Backend 5.0.17: pilot Jobicy](docs/19-BACKEND-5.0.17-JOBICY.md)
+- [Dati macchina ATS board](data/ats-board-registry.json)
 - [Dataset coordinate comunali](data/README.md)
 - [Sicurezza e gestione segreti](SECURITY.md)
 
@@ -68,6 +73,9 @@ La pubblicazione di questa documentazione non concede automaticamente diritti su
 L'utente ha confermato che dopo l'installazione della 5.0.21 tutto funziona correttamente. La conferma comprende la navigazione delle directory dal footer e le icone aggiornate per data di pubblicazione e compenso/RAL. La 5.0.21 è registrata come baseline frontend in produzione secondo conferma utente; non si dichiara un retest browser indipendente se non eseguito.
 
 
-## Stato operativo successivo — 5.0.22
+## Stato operativo successivo — patch preparate
 
-La patch frontend 5.0.22 è stata preparata e sottoposta a QA locale. Non è installata su AlterVista: la baseline di produzione resta frontend 5.0.21 + backend 5.0.16 fino alla conferma dell'utente. Il pacchetto contiene patch incrementale, rollback 5.0.21, manifest e checksum SHA-256.
+- Frontend 5.0.22: preparata e sottoposta a QA locale; installazione live pendente. Il pacchetto aggiornato include anche la rimozione della dicitura «Aggiornato:» dai metadati.
+- Backend 5.0.17: preparato e sottoposto a 30 test deterministici; installazione live pendente. Aggiunge Jobicy come fonte remota per candidati in Italia.
+- La baseline di produzione resta frontend 5.0.21 + backend 5.0.16 fino a conferma dell'utente.
+- La nuova icona azienda allegata è accodata alla prossima release frontend successiva alla 5.0.22 (target 5.0.23).
