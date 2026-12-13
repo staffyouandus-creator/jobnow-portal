@@ -106,3 +106,11 @@ Dopo installazione verificare:
 7. cache riutilizzata nelle ricerche ripetute entro un'ora.
 
 Non dichiarare il pilot live finché questi controlli non sono eseguiti su AlterVista.
+
+## Correzione successiva — Backend 5.0.18
+
+L'audit dei file scaricati da AlterVista ha confermato che runtime.php e aggregate.php corrispondono alla baseline 5.0.17. La 5.0.18 corregge la semantica del limite giornaliero locale, applica il limite totale autorizzato di 1.000 chiamate per CareerJet/Jooble/Adzuna e mantiene il pacing di 3 secondi. I contatori persistenti non vengono azzerati.
+
+Inoltre Jobicy non viene più interrogato nelle ricerche per città fisica; resta incluso per query esplicitamente remote, ricerche senza località e ricerche nazionali Italia. Il pilot 5.0.17 resta la base dell'integrazione Jobicy; la 5.0.18 ne corregge la pertinenza e non modifica il contratto di normalizzazione.
+
+QA locale: 43 test deterministici PASS. Installazione e QA live pendenti. Vedere `docs/20-BACKEND-5.0.18-API-RECOVERY.md`.
