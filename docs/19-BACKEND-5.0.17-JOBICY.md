@@ -1,0 +1,103 @@
+# 19 — Backend 5.0.17: pilot Jobicy
+
+**Data:** 13 dicembre 2026  
+**Componente:** backend-only  
+**Baseline:** backend 5.0.16; frontend produzione 5.0.21  
+**Stato:** pacchetto preparato e QA locale superato; installazione su AlterVista pendente.
+
+## Perché Jobicy
+
+La documentazione Jobicy consultata descrive la propria API come utilizzabile da job board e aggregatori, anche per progetti commerciali, con attribuzione e link-back a Jobicy. La prova diretta dell'endpoint pubblico è riuscita il 13/12/2026.
+
+Endpoint usato:
+
+`https://jobicy.com/api/jobs?count=100&geo=italy`
+
+La risposta di prova ha restituito:
+- HTTP/JSON valido e `success=true`;
+- 100 record;
+- corpo JSON di circa 759 KB;
+- 13 record con `jobGeo=Italy`;
+- 26 con `jobGeo=Anywhere`;
+- 25 con `jobGeo=Europe`;
+- ulteriori record con aree multi-paese.
+
+La query `geo=italy` viene interpretata come eleggibilità al lavoro dall'Italia. Non si trasformano le etichette Anywhere/Europe in città italiane: le card mostrano esplicitamente «Da remoto · …».
+
+## Integrazione
+
+Il backend aggiunge Jobicy al registro provider esistente. La UI 5.0.21/5.0.22 costruisce dinamicamente i filtri fonte dai dati `providers`, quindi non serve una modifica frontend per esporre il nuovo badge.
+
+### Richiesta
+- `count=100`;
+- `geo=italy`;
+- `tag=keyword` quando è presente una parola chiave reale;
+- nessun `tag=lavoro` per le ricerche con sola località, perché `lavoro` è il termine sintetico dell'aggregatore.
+
+### Normalizzazione
+- titolo, azienda, descrizione/estratto e data pubblicazione;
+- località esplicita «Da remoto · Italia/Europa/Ovunque/…»;
+- Full-Time → Tempo pieno, Part-Time → Part time, Internship → Tirocinio;
+- fascia salariale con valuta e periodo quando presente;
+- URL Jobicy originale come link della fonte.
+
+Gli URL annuncio sono accettati soltanto su HTTPS e sugli host `jobicy.com` / `www.jobicy.com`. Gli annunci con `expiryDate` trascorsa vengono esclusi.
+
+### Cache e pacing
+- cache normalizzata per keyword e filtro geo, TTL 3600 secondi;
+- cache condivisa tra ricerche città con la stessa keyword, perché Jobicy filtra per eleggibilità remota Italia e non per comune;
+- massimo 8 chiavi, scrittura atomica, lock file e guard PHP 404;
+- pacing di almeno 1 secondo tra richieste Jobicy;
+- nessun cap locale daily/total per Jobicy; i contatori tentativi continuano a essere registrati;
+- quote/pacing dei provider già esistenti non vengono modificati.
+
+La cache viene creata al primo risultato valido in `api/jn-private/jobicy-cache.php`. Non vengono introdotti DB o Cron.
+
+### Paginazione
+L'API restituisce un cursore opaco `nextCursor`. Il primo pilot espone i primi 100 record e lascia al frontend il caricamento progressivo di 20 annunci per clic. Non dichiara una pagina successiva quando il cursore non viene ancora gestito. La traversata del cursore persistente è un passaggio successivo.
+
+## QA locale
+
+30 test deterministici superati:
+- default Jobicy public senza modificare config privata;
+- nessuna credenziale richiesta;
+- normalizzazione dei campi reali;
+- allowlist HTTPS/host;
+- esclusione annunci scaduti;
+- tipologie e salari;
+- cache TTL, condivisione tra città e chiave senza collisioni C#/C++;
+- pacing 1 secondo;
+- nessun cap daily/total per Jobicy;
+- quote giornaliere degli altri provider ancora applicate;
+- regressione normalizzatori CareerJet, Jooble e Adzuna;
+- integrazione transport injection con il contratto aggregatore esistente;
+- provider Jobicy presente dinamicamente nello status.
+
+PHP lint su `runtime.php`, `aggregate.php` e test: PASS.
+
+Il PHP locale non dispone dell'estensione cURL; perciò l'integrazione è stata collaudata tramite transport injection. L'endpoint Jobicy è stato verificato esternamente, ma non tramite PHP/AlterVista.
+
+## Pacchetto
+
+Il release kit privato contiene:
+- patch ROOT con due file;
+- rollback backend 5.0.16;
+- istruzioni installazione;
+- QA report;
+- manifest e checksum SHA-256;
+- test PHP deterministico.
+
+Il sorgente backend privato non viene pubblicato nel repository GitHub.
+
+## QA live pendente
+
+Dopo installazione verificare:
+1. badge Jobicy nella toolbar e nel filtro Fonte;
+2. annunci con etichetta «Da remoto · …»;
+3. apertura della scheda Jobicy originale;
+4. salario e tipologia contrattuale;
+5. buffer 20 annunci per clic;
+6. filtro Distanza: gli annunci remote non hanno coordinate fisiche e non devono essere presentati come risultati entro un raggio;
+7. cache riutilizzata nelle ricerche ripetute entro un'ora.
+
+Non dichiarare il pilot live finché questi controlli non sono eseguiti su AlterVista.
