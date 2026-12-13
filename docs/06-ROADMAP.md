@@ -202,7 +202,7 @@ La baseline di produzione resta 5.0.21 + backend 5.0.16 fino alla conferma dell'
 - [ ] Solo dopo il provisioning implementare l'adapter Indeed in modalità test.
 
 ## P1.6 — Prossima release frontend: icona azienda
-- [x] Ricevuto SVG azienda dall'utente (factory.svg, viewBox 18×18, colore originale).
+- [x] Ricevuto e versionato SVG azienda dell'utente ([asset pending 5.0.23](../assets/pending/jn-company-v5.0.23.svg), viewBox 18×18, colore originale).
 - [ ] Integrare l'asset versionato accanto al nome azienda nei metadati delle card.
 - [ ] Mantenere allineamento/dimensioni coerenti con le altre icone.
 - [ ] Includere la modifica nella prossima release frontend dopo la 5.0.22 (target 5.0.23), con QA e rollback.
