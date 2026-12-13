@@ -189,3 +189,16 @@ Il sorgente backend privato non viene pubblicato su GitHub. Dettagli: `docs/19-B
 Nessuna chiamata reale ai provider, nessun deploy e nessun collaudo browser live eseguiti. Il QA live resta pendente dopo l'installazione su AlterVista.
 
 Dettaglio: `docs/20-BACKEND-5.0.18-API-RECOVERY.md`.
+
+## QA backend hotfix 5.0.18.1 — Jobicy remote query — 13 dicembre 2026
+
+- PHP lint su runtime.php: PASS.
+- 49 test deterministici complessivi PASS, inclusi i 43 test della 5.0.18 e sei nuovi casi di costruzione della richiesta Jobicy.
+- «Lavoro remoto», «Lavoro da remoto» e «Lavoro» sintetico: nessun parametro `tag`.
+- «Sviluppatore remoto»: `tag=Sviluppatore`.
+- «Lavoro remoto marketing»: `tag=marketing`.
+- Keyword reale «marketing»: preservata senza modifiche.
+- Policy quote 5.0.18, contatori senza reset, pacing, HTTP 429 e fan-out geografico: regressione PASS.
+- Pacchetto release, rollback 5.0.18, manifest e checksum verificati.
+
+Nessuna chiamata API reale; nessun deploy o QA live 5.0.18.1 eseguito. I test usano transport e risposte simulate.
