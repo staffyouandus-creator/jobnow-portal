@@ -26,7 +26,7 @@ Portale: https://jobnow.altervista.org/
 - Nell'ultimo screenshot fornito si vedono 60 annunci visualizzati e 60 caricati, con 20 annunci per ciascuna fonte CareerJet, Jooble e Adzuna.
 - Il layout mostra sidebar filtri, colonna centrale risultati e sidebar destra per annunci salvati e avvisi email.
 - Il filtro Fonte multiplo è incluso nella 5.0.17 cumulativa; l'utente riferisce che la release sembra funzionare correttamente.
-- Il filtro Distanza 5.0.18 usa Haversine in linea d'aria, coordinate comunali indicative e raggi 4/8/16/26/40/80 km; l'utente conferma l'installazione e riferisce che sembra funzionare. Retest indipendente live ancora pendente.
+- Il filtro Distanza 5.0.18 usa Haversine in linea d'aria, coordinate comunali indicative e raggi 4/8/16/26/40/80 km; l'utente conferma il corretto funzionamento nella baseline 5.0.21. Retest indipendente responsive/geografico ancora utile, ma non blocca la conferma funzionale utente.
 - Il caricamento progressivo è incluso nella 5.0.21: 20 card iniziali, pulsante manuale per altri 20, buffer client-side prima di nuove chiamate provider, deduplicazione e ordinamento globale prima della porzione visibile. L'utente conferma il corretto funzionamento.
 - L'origine può essere risolta dal comune digitato oppure acquisita via GPS solo dopo clic esplicito. Le coordinate GPS restano in memoria nel browser e non vengono inviate al server o ai provider; il payload di ricerca continua a usare la località testuale.
 - La copertura attuale è limitata ai comuni italiani. Le località estere, non riconosciute o ambigue vengono escluse e conteggiate; le coordinate comunali sono indicative, non indirizzi esatti o distanze stradali.
@@ -112,7 +112,7 @@ La patch frontend 5.0.18 introduce il calcolo Haversine in browser. L'origine è
 
 ## Caricamento progressivo — release frontend 5.0.19
 
-La 5.0.19 mostra inizialmente al massimo 20 annunci e usa il pulsante manuale «Carica altri 20 annunci», senza scroll infinito. La prima fase riutilizza il buffer già ricevuto dall'aggregatore; soltanto quando il buffer è esaurito viene richiesta la pagina successiva tramite il contratto `page` già esistente. Deduplicazione e ordinamento globale per data decrescente precedono la paginazione visuale. Il conteggio distingue gli annunci effettivamente mostrati da quelli unici caricati. La patch sostituisce `index.php`, `inc/jn-search-results-v5.php` e `assets/js/jn-aggregate-search.js`; non modifica backend, provider, API, quote, pacing, token, database, Cron o worker. QA locale PASS; installazione live pendente. Dettaglio: docs/15-PROGRESSIVE-RESULTS-5.0.19.md.
+La 5.0.19 mostra inizialmente al massimo 20 annunci e usa il pulsante manuale «Carica altri 20 annunci», senza scroll infinito. La prima fase riutilizza il buffer già ricevuto dall'aggregatore; soltanto quando il buffer è esaurito viene richiesta la pagina successiva tramite il contratto `page` già esistente. Deduplicazione e ordinamento globale per data decrescente precedono la paginazione visuale. Il conteggio distingue gli annunci effettivamente mostrati da quelli unici caricati. La patch sostituisce `index.php`, `inc/jn-search-results-v5.php` e `assets/js/jn-aggregate-search.js`; non modifica backend, provider, API, quote, pacing, token, database, Cron o worker. QA locale PASS; installazione e funzionamento confermati dall'utente nella baseline cumulativa 5.0.21. Dettaglio: docs/15-PROGRESSIVE-RESULTS-5.0.19.md.
 
 
 ## Aggiornamento produzione — 5.0.21
