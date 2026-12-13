@@ -71,3 +71,17 @@ Aggiornata al 13 dicembre 2026. Gli stati indicano ciò che è verificato; le pe
 6. Misurare qualità, copertura, duplicati e latenza.
 7. Completare filtro geografico e caricamento progressivo.
 8. QA complessivo e rilascio stabile.
+
+
+## P3.1 — Feed RSS/XML e pagine preset
+- [x] Verificare le fonti pubbliche e le condizioni documentate di Careerjet, Monster, CareerBuilder, Remote OK e Arbeitnow.
+- [ ] Ottenere da Careerjet conferma scritta su XML Publisher Feed, storage, attribution, aggregazione multi-provider e pagine preset.
+- [ ] Verificare la conformità dell'attuale Job Search API Careerjet rispetto al modello multi-provider di Job Now.
+- [ ] Ottenere da Monster/CareerBuilder un accordo per feed outbound e pubblicazione pubblica, se disponibile.
+- [ ] Chiarire i diritti API di Arbeitnow.
+- [ ] Implementare Feed Adapter Registry e parser RSS/Atom/XML/JSON server-side.
+- [ ] Pilot Remote OK RSS con attribution e link originale.
+- [ ] Implementare preset registry e prima landing page "Lavoro da remoto".
+- [ ] Aggiungere preset stage, full-time, categorie e località dopo QA qualità/SEO.
+
+La roadmap dettagliata, inclusi i vincoli di sicurezza e caching, è in `docs/11-RSS-FEEDS-AND-PRESET-PAGES.md`.
