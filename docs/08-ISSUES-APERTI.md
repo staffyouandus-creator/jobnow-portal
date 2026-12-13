@@ -251,3 +251,5 @@ QA locale 5.0.18.2 rieseguito: 55/55 PASS e PHP lint PASS. Nessun deploy della p
 Azione: installare il solo kit full-site 5.0.23 dopo backup ROOT e file privati, quindi collaudare il conteggio Jobicy e le ricerche remote/keyword. La release contiene il fix backend, il frontend 5.0.22 cumulativo aggiornato a 5.0.23, la nuova icona azienda e rollback coordinato. Nessun deploy è stato eseguito.
 
 Il candidato 5.0.23 e il relativo QA sono descritti in docs/25-RELEASE-5.0.23.md.
+
+**Evidenza live aggiornata (13/12/2026 ore 15:22):** screenshot utente della pagina «Lavoro remoto» con Jobicy 100 annunci, CareerJet/Jooble/Adzuna 20 ciascuno, 160 caricati complessivamente e prima scheda Jobicy «Da remoto · Europa». Il comportamento Jobicy remoto è quindi verificato sulla pagina live. La versione pubblicata non è leggibile nello screenshot; controllare footer/metadati prima di dichiarare installata la 5.0.23.
