@@ -171,3 +171,15 @@ L'utente ha fornito due screenshot dopo la verifica delle ricerche:
 L'audit del runtime 5.0.18 ha individuato che il testo sintetico «Lavoro remoto» veniva passato a Jobicy come parametro full-text `tag`. La documentazione API Jobicy definisce `tag` come filtro testuale su contenuti/titolo/descrizione; la modalità remota è invece una condizione di inclusione del provider. Preparato hotfix backend 5.0.18.1: omette `tag` per le etichette sintetiche remote e rimuove i soli termini di modalità da query miste, preservando la parola chiave effettiva.
 
 QA locale 49 test PASS e PHP lint PASS. Patch runtime-only, rollback runtime 5.0.18, manifest e checksum preparati. Installazione e verifica live 5.0.18.1 ancora pendenti; il conteggio Jobicy live non è ancora stato riconfermato dopo la correzione.
+
+## Backend 5.0.18.2 — Jobicy cache invalidation (13 dicembre 2026)
+
+Una verifica live indipendente della pagina `/IT/+/Lavoro-remoto` ha rilevato CareerJet 20, Jooble 20, Adzuna 20 e Jobicy 0; Jobicy era presente nel filtro fonte ma senza annunci. La ricerca Field account, invece, aveva restituito 19 annunci Jobicy.
+
+L'audit del codice ha individuato che la 5.0.18.1 corregge il parametro `tag`, ma mantiene la stessa chiave di cache della 5.0.18. Poiché l'aggregatore memorizza anche risposte valide con zero annunci, una risposta vuota ottenuta con il vecchio tag letterale può restare servita per il TTL di un'ora. Causa altamente probabile e riprodotta con fixture, non ancora confermata osservando il contenuto della cache live.
+
+Preparata la 5.0.18.2 cumulativa dalla baseline 5.0.18: include runtime 5.0.18.1 (tag sintetico remoto non inviato) e aggregate.php con namespace `jobicy-cache-v2`. Patch e rollback sostituiscono entrambi i file; config.php e quota-state.php restano intatti.
+
+55 test deterministici PASS, PHP lint PASS. Nessuna chiamata API reale e nessun deploy 5.0.18.2 eseguiti. QA live pendente installazione su AlterVista.
+
+Nota semantica: l'API Jobicy restituisce già annunci remote; `jobGeo` descrive l'area geografica di eleggibilità (Italia, Europa, Ovunque, EMEA ecc.), non una distinzione remote/in presenza. Non filtrare via le località diverse da Anywhere: tutte le offerte restano remote e vanno mostrate con la loro area originale.
