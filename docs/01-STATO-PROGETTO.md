@@ -234,3 +234,7 @@ Il candidato unificato 5.0.24 aggiunge il board Lever Sysdig con allowlist rigid
 ### Evidenza live Lever — 14 dicembre 2026, ore 07:23
 
 Screenshot utente della ricerca «Senior Software Engineer»: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 28, Lever 2; totale 90 annunci caricati, 20 visualizzati. Il probe live ripetuto sul board Sysdig restituisce HTTP 200 e 37 posting complessivi, di cui 6 con località «Flexible - Italy». Tra questi, esattamente due hanno titolo «Senior Software Engineer»: «Senior Software Engineer (Monitor Ingestion team)» e «Senior Software Engineer (Platform team)», entrambi remote e con località Flexible - Italy. I due link originali Lever sono stati verificati. La corrispondenza tra API e contatore mostrato dal portale conferma il funzionamento end-to-end del pilot. La versione nel footer non è visibile nello screenshot e resta da controllare.
+
+### QA live Lever — preset «Lavoro remoto» — 14 dicembre 2026, ore 07:59
+
+Screenshot utente della pagina `/IT/+/Lavoro-remoto`: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100 e Lever 6; totale 166 annunci caricati, 20 visualizzati. Il probe live immediatamente successivo sul board Sysdig restituisce HTTP 200 e 37 posting totali. Tutti i 6 posting con località esplicita «Flexible - Italy» hanno `workplaceType=remote`; coincidono quindi con il contatore Lever 6 mostrato dal portale. Esito PASS per il preset remoto e per il filtro Italy-only sul board Sysdig. La schermata non mostra il footer/versione; la verifica visiva della release pubblicata resta aperta.
