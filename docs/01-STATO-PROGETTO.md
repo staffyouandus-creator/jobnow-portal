@@ -22,7 +22,7 @@ Portale: https://jobnow.altervista.org/
 | 5.0.17 backend | Baseline storica | Ha introdotto Jobicy; il filtro sintetico remoto è stato corretto nella 5.0.23. |
 | 5.0.23 | Installata e riferita come funzionante dall'utente | Release full-site unica; fix Jobicy remoto, icona azienda, metadati e footer versione unificata. |
 | 5.0.24 | Installata e confermata in produzione | Pilot Lever/Sysdig live. Screenshot utente: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100, Lever 6; 166 caricati. Meta live `jn-version=5.0.24`. Filtro geografico Sysdig verificato: 6 Italy, 31 non-Italy (27 remote). |
-| 5.0.25 | Candidato preparato, NON installato | Cursor Jobicy fino a 500 annunci, Lever Sysdig+WorkWave, RSS Jobicy e directory dinamiche. QA locale 41/41 test, PHP lint 6/6 e rendering directory 4/4 PASS; fetch cURL/RSS live su AlterVista ancora da verificare. |
+| 5.0.25 | Candidato preparato, NON installato | Cursor Jobicy fino a 500 annunci, Lever Sysdig+WorkWave, RSS Jobicy e directory dinamiche. QA locale 42/42 test, PHP lint 6/6 e rendering directory 4/4 PASS; fetch cURL/RSS live su AlterVista ancora da verificare. |
 
 ## Stato funzionale osservato
 
@@ -250,4 +250,4 @@ La baseline 5.0.24 è confermata in produzione; la 5.0.25 è preparata ma NON in
 
 La versione viene aggiornata tramite la costante centrale JN_VERSION in index.php; inc/footer.php già usa tale costante e non viene sostituito. La patch comprende sette file; il rollback ripristina i cinque file sostituiti. Nessuna modifica a credenziali, config, quote, database, Cron o worker.
 
-QA locale: 41/41 test automatici, PHP lint 6/6, rendering delle quattro directory 4/4 e integrità ZIP PASS. Il container locale non dispone di cURL né DNS esterno: il fetch RSS/cURL live resta da confermare su AlterVista. Nessun deploy remoto eseguito. Dettaglio: docs/27-RELEASE-5.0.25.md.
+QA locale: 42/42 test automatici, PHP lint 6/6, rendering delle quattro directory 4/4 e integrità ZIP PASS. Il container locale non dispone di cURL né DNS esterno: il fetch RSS/cURL live resta da confermare su AlterVista. Nessun deploy remoto eseguito. Dettaglio: docs/27-RELEASE-5.0.25.md.
