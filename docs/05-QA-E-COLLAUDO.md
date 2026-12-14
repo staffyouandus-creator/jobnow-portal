@@ -259,3 +259,26 @@ Probe live separato: `https://api.lever.co/v0/postings/sysdig?mode=json&limit=10
 - Il preset remoto sul portale mostra Lever 6, corrispondenti ai soli sei posting Italy-eligible.
 - Esito PASS per la distribuzione osservata e per il filtro geografico Sysdig; il conteggio non include i posting remote con località non italiana.
 - Isolamento errori, cache/contatori sotto errore e footer/versione restano da verificare.
+
+## QA locale release unificata 5.0.25 — 14 dicembre 2026
+
+### Baseline e sorgenti
+- I file backend caricati dall'utente (`runtime.php`, `aggregate.php`) coincidono con i sorgenti della patch-root 5.0.24 dopo normalizzazione CRLF/LF: PASS.
+- Homepage live verificata: meta `jn-version=5.0.24`; footer «Job Now v5.0.24»: PASS per la baseline.
+
+### Verifiche esterne
+- Jobicy API `count=1&geo=italy`: risposta JSON con `hasMore` e `nextCursor`; seconda pagina recuperata usando il cursore restituito: PASS.
+- Jobicy RSS `jobs/feed?geo=italy`: feed RSS 2.0 live, campi `job_listing:location`, `job_type`, `category`, `company`, link originale: PASS.
+- WorkWave Lever: HTTP 200, 16 posting totali, 2 Italy-eligible, entrambi remote: PASS.
+- Sysdig Lever: 37 posting, 6 «Flexible - Italy», 31 località non italiane (27 remote); UI 5.0.24 mostra Lever 6: PASS.
+
+### Test locali
+- Backend regressione 5.0.18.2: 55/55 PASS.
+- Nuovi test 5.0.25: 29/29 PASS, inclusi cursor page 1/2, expiry, WorkWave Italy-only, remote city scope, isolamento errori board, aggregatore parziale, indice directory, parser RSS, throttle orario, stale-cache-on-failure, wrapper directory e footer.
+- PHP lint su `index.php`, `runtime.php`, `aggregate.php`, `jn-directory-feed.php`, `jn-directory-page-v5.0.25.php`, `jn-footer-version-v5.0.25.php`: 6/6 PASS.
+- Node `--check` su aggregatore JS: PASS.
+- Frontend regression: descrizioni, icone, metadati, cache-busting, wrapper directory/footer e versione 5.0.25: PASS.
+
+### Limiti
+- Il PHP locale non dispone di cURL; i test PHP usano transport injection. Le API esterne sono state verificate separatamente tramite browser live. Non è stato eseguito alcun deploy PHP su AlterVista.
+- La 5.0.25 è un candidato preparato, NON installato. Restano da eseguire dopo l'installazione: paginazione Jobicy oltre 100 sul portale, WorkWave live nel conteggio Lever, quattro directory dinamiche, footer 5.0.25, responsive e isolamento errori reale.
