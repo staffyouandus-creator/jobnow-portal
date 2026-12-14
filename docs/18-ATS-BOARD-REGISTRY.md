@@ -65,7 +65,7 @@ Il probe live del 14/12/2026 ha restituito 37 posting Sysdig, di cui 6 «Flexibl
 
 ## Stato del pilot Lever nella 5.0.24
 
-Il probe live del 14/12/2026 ha restituito 37 posting Sysdig, di cui 6 «Flexible - Italy» (tutti remote) e 31 con località non italiana, 27 dei quali remote. La release 5.0.24 conserva soltanto posting eleggibili per l'Italia, il link originale Lever e la cache per board. La documentazione Lever afferma che i posting pubblicati sono pubblici e possono essere raccolti da terze parti; riferimento: [Lever Postings API](https://github.com/lever/postings-api). Il board non è ancora attivo in produzione perché la 5.0.24 non è stata installata.
+Il probe live del 14/12/2026 ha restituito 37 posting Sysdig, di cui 6 «Flexible - Italy» (tutti remote) e 31 con località non italiana, 27 dei quali remote. La release 5.0.24 conserva soltanto posting eleggibili per l'Italia, il link originale Lever e la cache per board. La documentazione Lever afferma che i posting pubblicati sono pubblici e possono essere raccolti da terze parti; riferimento: [Lever Postings API](https://github.com/lever/postings-api). Il board Sysdig è attivo in produzione nella 5.0.24; il candidato 5.0.25 aggiunge WorkWave dopo verifica API.
 
 ## Verifica WorkWave — 14 dicembre 2026
 
