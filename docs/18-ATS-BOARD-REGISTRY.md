@@ -1,7 +1,7 @@
 # 18 — Registro iniziale ATS board verificati
 
-**Aggiornato:** 13 dicembre 2026  
-**Stato:** endpoint pubblici verificati; pilot Lever/Sysdig implementato nel candidato 5.0.24, non ancora installato. Greenhouse e SmartRecruiters restano disabilitati.
+**Aggiornato:** 14 dicembre 2026  
+**Stato:** Sysdig è attivo nella baseline live 5.0.24; il candidato 5.0.25 aggiunge il board WorkWave. Greenhouse e SmartRecruiters restano disabilitati.
 
 ## Scopo e distinzione
 
@@ -9,13 +9,14 @@ Greenhouse, Lever e SmartRecruiters sono piattaforme ATS utilizzate dalle singol
 
 Questo registro raccoglie soltanto identificativi verificati interrogando endpoint pubblici. Non è un'autorizzazione generale alla redistribuzione dei contenuti: la disponibilità tecnica dell'endpoint e il diritto di pubblicare gli annunci su un aggregatore terzo sono due verifiche distinte.
 
-## Board verificati — snapshot 13/12/2026
+## Board verificati — snapshot 14/12/2026
 
 | ATS | Azienda | Identificativo | Annunci totali osservati | Annunci Italia osservati | Stato |
 |---|---|---|---:|---:|---|
 | Greenhouse | Datadog | `datadog` | 405 | 2 | Endpoint verificato; termini di redistribuzione da verificare |
 | Greenhouse | Airbnb | `airbnb` | 179 | 3 | Endpoint verificato; termini di redistribuzione da verificare |
-| Lever | Sysdig | `sysdig` | 37 | 6 | API pubblica verificata; attivo in produzione 5.0.24 |\n| Lever | WorkWave | `workwave` | 16 | 2 | API pubblica verificata; candidato 5.0.25, solo posting Italia e remote |
+| Lever | Sysdig | `sysdig` | 37 | 6 | API pubblica verificata; attivo in produzione 5.0.24 |
+| Lever | WorkWave | `workwave` | 16 | 2 | API pubblica verificata; candidato 5.0.25, solo posting Italia e remote |
 | SmartRecruiters | Everience | `EVERIENCE` | 25 | 25 | Solo posting pubblici con `destination=PUBLIC`; termini di redistribuzione da verificare |
 
 I conteggi sono fotografie del momento della verifica, non valori garantiti. I dettagli tecnici e gli ID dei posting campione sono nel file `data/ats-board-registry.json`.
@@ -24,7 +25,8 @@ I conteggi sono fotografie del momento della verifica, non valori garantiti. I d
 
 - Greenhouse Datadog: `https://boards-api.greenhouse.io/v1/boards/datadog/jobs`
 - Greenhouse Airbnb: `https://boards-api.greenhouse.io/v1/boards/airbnb/jobs`
-- Lever Sysdig: `https://api.lever.co/v0/postings/sysdig?mode=json&limit=100`\n- Lever WorkWave: `https://api.lever.co/v0/postings/workwave?mode=json&limit=100`
+- Lever Sysdig: `https://api.lever.co/v0/postings/sysdig?mode=json&limit=100`
+- Lever WorkWave: `https://api.lever.co/v0/postings/workwave?mode=json&limit=100`
 - SmartRecruiters Everience: `https://api.smartrecruiters.com/v1/companies/EVERIENCE/postings?limit=100&q=Italy&country=it&destination=PUBLIC`
 
 ## Diritti e condizioni
@@ -55,12 +57,16 @@ Fonti ufficiali:
 
 ## Prossimo sviluppo
 
-Il pilot Lever/Sysdig è attivo nella baseline live 5.0.24 e il filtro geografico è stato verificato sul preset remoto. Il candidato 5.0.25 estende la stessa allowlist al board WorkWave, verificato con 16 posting totali e 2 Italy-eligible, entrambi remote. I board non vengono esposti come fonti separate: la UI mantiene un unico provider Lever. Il runtime consente soltanto il board Sysdig. Greenhouse e SmartRecruiters non devono essere attivati finché non è completata la verifica dei diritti di redistribuzione. Il pilot Jobicy è documentato in `docs/19-BACKEND-5.0.17-JOBICY.md`.
+Il pilot Lever/Sysdig è attivo nella baseline live 5.0.24 e il filtro geografico è stato verificato sul preset remoto. Il candidato 5.0.25 estende la stessa allowlist al board WorkWave, verificato con 16 posting totali e 2 Italy-eligible, entrambi remote. I board non vengono esposti come fonti separate: la UI mantiene un unico provider Lever. La baseline live 5.0.24 usa Sysdig; il runtime candidato 5.0.25 consente soltanto i board allowlisted Sysdig e WorkWave. Greenhouse e SmartRecruiters non devono essere attivati finché non è completata la verifica dei diritti di redistribuzione. Il pilot Jobicy è documentato in `docs/19-BACKEND-5.0.17-JOBICY.md`.
 
 ## Stato del pilot Lever nella 5.0.24
 
-Il probe live del 13/12/2026 ha restituito 37 posting Sysdig, di cui 6 con località esplicita «Flexible - Italy» e 33 con `workplaceType=remote` nel totale globale. La release 5.0.24 conserva soltanto posting eleggibili per l'Italia, il link originale Lever e la cache per board. La documentazione Lever afferma che i posting pubblicati sono pubblici e possono essere raccolti da terze parti; riferimento: [Lever Postings API](https://github.com/lever/postings-api). Il board non è ancora attivo in produzione perché la 5.0.24 non è stata installata.
+Il probe live del 14/12/2026 ha restituito 37 posting Sysdig, di cui 6 «Flexible - Italy» (tutti remote) e 31 con località non italiana, 27 dei quali remote. La release 5.0.24 conserva soltanto posting eleggibili per l'Italia, il link originale Lever e la cache per board. La documentazione Lever afferma che i posting pubblicati sono pubblici e possono essere raccolti da terze parti; riferimento: [Lever Postings API](https://github.com/lever/postings-api). Il board Sysdig è attivo in produzione nella 5.0.24; il candidato 5.0.25 aggiunge WorkWave dopo verifica API.
 
 ## Stato del pilot Lever nella 5.0.24
 
-Il probe live del 13/12/2026 ha restituito 37 posting Sysdig, di cui 6 con località esplicita «Flexible - Italy» e 33 con `workplaceType=remote` nel totale globale. La release 5.0.24 conserva soltanto posting eleggibili per l'Italia, il link originale Lever e la cache per board. La documentazione Lever afferma che i posting pubblicati sono pubblici e possono essere raccolti da terze parti; riferimento: [Lever Postings API](https://github.com/lever/postings-api). Il board non è ancora attivo in produzione perché la 5.0.24 non è stata installata.\n\n## Verifica WorkWave — 14 dicembre 2026\n\nProbe live `https://api.lever.co/v0/postings/workwave?mode=json&limit=100`: HTTP 200, 16 posting totali, 2 con località/country Italia; entrambi `workplaceType=remote`. Il candidato 5.0.25 aggiunge `workwave` all'allowlist rigida insieme a `sysdig`, mantiene un solo provider UI «Lever» e filtra i posting remoti city-specific: «Da remoto · Verona, Italia» non viene proposto per una ricerca locale Milano. Picus e InsiderOne non sono stati promossi: il probe API non ha fornito un board Italia utilizzabile.\n
+Il probe live del 14/12/2026 ha restituito 37 posting Sysdig, di cui 6 «Flexible - Italy» (tutti remote) e 31 con località non italiana, 27 dei quali remote. La release 5.0.24 conserva soltanto posting eleggibili per l'Italia, il link originale Lever e la cache per board. La documentazione Lever afferma che i posting pubblicati sono pubblici e possono essere raccolti da terze parti; riferimento: [Lever Postings API](https://github.com/lever/postings-api). Il board non è ancora attivo in produzione perché la 5.0.24 non è stata installata.
+
+## Verifica WorkWave — 14 dicembre 2026
+
+Probe live `https://api.lever.co/v0/postings/workwave?mode=json&limit=100`: HTTP 200, 16 posting totali, 2 con località/country Italia; entrambi `workplaceType=remote`. Il candidato 5.0.25 aggiunge `workwave` all'allowlist rigida insieme a `sysdig`, mantiene un solo provider UI «Lever» e filtra i posting remoti city-specific: «Da remoto · Verona, Italia» non viene proposto per una ricerca locale Milano. Picus e InsiderOne non sono stati promossi: il probe API non ha fornito un board Italia utilizzabile.
