@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13",
-  "status": "5.0.24_candidate_prepared_not_installed",
-  "note": "Public endpoint availability and point-in-time counts are not a blanket grant to republish third-party content. Lever's published-postings documentation permits third-party collection; the 5.0.24 candidate enables only the allowlisted Sysdig board. Other ATS records remain disabled pending rights review.",
+  "updated_at": "2026-12-14",
+  "status": "5.0.24_live_confirmed_5.0.25_candidate_prepared_not_installed",
+  "note": "Sysdig is live in 5.0.24. The 5.0.25 candidate adds the separately verified WorkWave Lever board. Public endpoint availability and point-in-time counts are not a blanket grant to republish third-party content; preserve original links and Italy-only filtering.",
   "records": [
     {
       "id": "greenhouse-datadog",
@@ -78,6 +78,25 @@
       },
       "rights_status": "public_postings_endpoint_verified_third_party_redistribution_terms_review_required",
       "production_enabled": false
+    },
+    {
+      "id": "lever-workwave",
+      "ats": "lever",
+      "company": "WorkWave",
+      "site": "workwave",
+      "endpoint": "https://api.lever.co/v0/postings/workwave?mode=json&limit=100",
+      "probe": {
+        "http": 200,
+        "total_openings": 16,
+        "italy_eligible_openings": 2,
+        "italy_remote_openings": 2,
+        "checked_at": "2026-12-14"
+      },
+      "rights_status": "lever_public_postings_documentation_allows_third_party_collection_preserve_original_link",
+      "production_enabled": false,
+      "release_candidate_enabled": true,
+      "candidate_release": "5.0.25",
+      "scope": "published_postings_only_italy_eligible"
     }
   ],
   "not_promoted": [
@@ -115,4 +134,4 @@
       "reason": "JSON endpoint is live and its FAQ permits attributed aggregation, but the first 100 current records had no Italy location match. Low Italy relevance; not the first pilot."
     }
   ]
-}
+}\n
