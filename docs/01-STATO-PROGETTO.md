@@ -22,7 +22,7 @@ Portale: https://jobnow.altervista.org/
 | 5.0.17 backend | Baseline storica | Ha introdotto Jobicy; il filtro sintetico remoto è stato corretto nella 5.0.23. |
 | 5.0.23 | Installata e riferita come funzionante dall'utente | Release full-site unica; fix Jobicy remoto, icona azienda, metadati e footer versione unificata. |
 | 5.0.24 | Installata e confermata in produzione | Pilot Lever/Sysdig live. Screenshot utente: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100, Lever 6; 166 caricati. Meta live `jn-version=5.0.24`. Filtro geografico Sysdig verificato: 6 Italy, 31 non-Italy (27 remote). |
-| 5.0.25 | Candidato preparato, NON installato | Cursor Jobicy fino a 500 annunci, Lever Sysdig+WorkWave, RSS Jobicy e directory dinamiche, footer sincronizzato. QA locale 55 regressione +29 nuovi test PASS. |
+| 5.0.25 | Candidato preparato, NON installato | Cursor Jobicy fino a 500 annunci, Lever Sysdig+WorkWave, RSS Jobicy e directory dinamiche, footer sincronizzato. QA locale 55 regressione +32 nuovi test PASS. |
 
 ## Stato funzionale osservato
 
@@ -246,4 +246,4 @@ Nuovo probe del board Sysdig: 37 posting totali. Distribuzione località: Flexib
 
 ## Candidato 5.0.25 — 14 dicembre 2026
 
-I file `runtime.php` e `aggregate.php` caricati dall'utente sono stati confrontati con la patch-root 5.0.24 e coincidono byte-per-byte dopo normalizzazione CRLF/LF. La versione live della homepage espone `jn-version=5.0.24` e footer `Job Now v5.0.24`. La nuova release 5.0.25 è preparata ma non installata: aggiunge cursor pagination Jobicy (5 pagine/500 annunci max, cache pagine 1h e cursore 24h), board Lever WorkWave oltre Sysdig, isolamento errori per board, feed RSS ufficiale Jobicy con refresh massimo orario e sezioni dinamiche per le quattro directory. Il footer viene sincronizzato tramite wrapper senza sostituire `inc/footer.php`. QA locale: 55/55 test regressione e 29/29 nuovi test; PHP lint 6/6; Node syntax/frontend regression PASS.
+I file `runtime.php` e `aggregate.php` caricati dall'utente sono stati confrontati con la patch-root 5.0.24 e coincidono byte-per-byte dopo normalizzazione CRLF/LF. La versione live della homepage espone `jn-version=5.0.24` e footer `Job Now v5.0.24`. La nuova release 5.0.25 è preparata ma non installata: aggiunge cursor pagination Jobicy (5 pagine/500 annunci max, cache pagine 1h e cursore 24h), board Lever WorkWave oltre Sysdig, isolamento errori per board, feed RSS ufficiale Jobicy con refresh massimo orario e sezioni dinamiche per le quattro directory. Il footer viene sincronizzato tramite wrapper senza sostituire `inc/footer.php`. QA locale: 55/55 test regressione e 32/32 nuovi test; PHP lint 6/6; Node syntax/frontend regression PASS.
