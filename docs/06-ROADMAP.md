@@ -348,13 +348,19 @@ La funzionalità Lever della 5.0.24 è verificata sul portale live il 14/12/2026
 - [ ] Test isolato di errore Lever e verifica che gli altri provider continuino a restituire risultati.
 
 ## P4 — Directory dinamiche, RSS e paginazione — candidato 5.0.25
-- [x] Jobicy cursor pagination con `nextCursor`/`hasMore`, massimo 5 pagine da 100 record (500 annunci), cursore 24h e cache pagine 1h.
-- [x] RSS Jobicy ufficiale con allowlist, parsing RSS 2.0, campi minimi, link originale e refresh massimo orario.
-- [x] Ricerche frequenti: suggerimenti dinamici da titoli annunci/RSS, senza memorizzare query utente.
-- [x] Parole chiave: indice dinamico da titoli annunci e RSS.
-- [x] Località: indice di località fisiche osservate; esclusione remote e geografie generiche.
-- [x] Aziende: catalogo esistente preservato, integrazione delle aziende Jobicy non duplicate.
-- [x] Footer: wrapper che sincronizza la versione con `JN_VERSION` senza modificare `inc/footer.php`.
-- [x] QA locale: 55/55 regressione backend, 29/29 nuovi test, PHP lint 6/6, Node syntax/frontend regression PASS.
+
+- [x] Jobicy cursor pagination con nextCursor/hasMore, massimo 5 pagine da 100 record (500 annunci).
+- [x] Cache dei risultati pagina 1h e stato cursore recuperabile fino a 24h; massimo 20 pagine cache.
+- [x] Lever Sysdig + WorkWave sotto un unico provider UI, allowlist rigida, cache per board e isolamento errori.
+- [x] Filtro Italy-only; le offerte remote legate a una città specifica non vengono attribuite a un'altra città.
+- [x] RSS Jobicy ufficiale con allowlist HTTPS, parser RSS 2.0, rifiuto DTD/ENTITY, refresh massimo orario e fallback stale.
+- [x] Ricerche frequenti: suggerimenti editoriali dai titoli, senza memorizzare query utente.
+- [x] Parole chiave: categorie e titoli osservati, inclusi titoli/categorie Jobicy.
+- [x] Località: solo località fisiche osservate; remote e geografie generiche escluse.
+- [x] Aziende: catalogo esistente preservato, aziende RSS non duplicate.
+- [x] Versione centrale JN_VERSION=5.0.25; footer già collegato alla costante, senza sostituire inc/footer.php.
+- [x] QA locale: 40/40 test, PHP lint 6/6, rendering directory 4/4, ZIP integrity PASS.
 - [ ] Installare 5.0.25 su AlterVista dopo backup ROOT e file privati.
-- [ ] QA live: paginazione Jobicy oltre 100, board WorkWave, isolamento errori, quattro directory, footer 5.0.25 e responsive.
+- [ ] QA live: Jobicy pagina 2, fetch RSS/cURL, board WorkWave, isolamento errori, quattro directory, footer 5.0.25 e responsive.
+
+Il container locale non dispone dell'estensione cURL e di DNS esterno: il percorso HTTP reale e il fetch RSS devono essere verificati su AlterVista. La candidata non è installata.
