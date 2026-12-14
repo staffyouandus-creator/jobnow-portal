@@ -238,3 +238,7 @@ Screenshot utente della ricerca «Senior Software Engineer»: CareerJet 20, Joob
 ### QA live Lever — preset «Lavoro remoto» — 14 dicembre 2026, ore 07:59
 
 Screenshot utente della pagina `/IT/+/Lavoro-remoto`: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100 e Lever 6; totale 166 annunci caricati, 20 visualizzati. Il probe live immediatamente successivo sul board Sysdig restituisce HTTP 200 e 37 posting totali. Tutti i 6 posting con località esplicita «Flexible - Italy» hanno `workplaceType=remote`; coincidono quindi con il contatore Lever 6 mostrato dal portale. Esito PASS per il preset remoto e per il filtro Italy-only sul board Sysdig. La schermata non mostra il footer/versione; la verifica visiva della release pubblicata resta aperta.
+
+### Verifica distribuzione geografica Lever — 14 dicembre 2026
+
+Nuovo probe del board Sysdig: 37 posting totali. Distribuzione località: Flexible - Italy 6; Flexible - USA 14; San Francisco 4; Flexible - Japan 2; Flexible - Germany 2; New York City 2; Flexible - Denmark 1; Flexible - United Kingdom 1; Flexible, Spain 2; Flexible - Serbia 3. I posting non italiani sono 31, di cui 27 marcati remote. La UI Job Now nel preset remoto mostra Lever 6, in corrispondenza esatta dei soli sei posting Flexible - Italy; non include i 31 posting con località non italiana. Esito PASS per il filtro geografico osservato sul board Sysdig.
