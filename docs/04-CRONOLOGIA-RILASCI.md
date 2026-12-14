@@ -108,3 +108,10 @@ La release full-site 5.0.23 è stata installata dall'utente e riferita come funz
 ## Job Now 5.0.24 — candidato unificato (13 dicembre 2026)
 
 Preparato un unico kit full-site che aggiunge il pilot ATS Lever/Sysdig. Include allowlist rigida del board, filtro Italy-only, cache privata TTL 1h, URL originale, guardrail locali e rollback a 5.0.23. QA: 55 regressione backend + 22 Lever + 7 frontend PASS; PHP lint 3/3 e Node syntax PASS. Stato: preparato, non installato.
+
+
+## Job Now 5.0.25 — release unificata candidata (14 dicembre 2026)
+
+La 5.0.25 parte dalla baseline live 5.0.24 e unifica cursor pagination Jobicy (fino a 500 annunci), board Lever Sysdig+WorkWave, isolamento errori per board, feed RSS Jobicy per le directory e popolamento dinamico delle quattro pagine preset. La versione centrale JN_VERSION viene aggiornata in index.php; inc/footer.php non viene sostituito.
+
+La PATCH-ROOT contiene sette file (cinque sostituzioni e due nuovi); il rollback ripristina i cinque file sostituiti alla 5.0.24. QA locale: 40/40 test, PHP lint 6/6, rendering directory 4/4 e ZIP integrity PASS. Il container non dispone di cURL/DNS esterno, quindi fetch RSS/cURL live e QA end-to-end su AlterVista sono ancora pendenti. **Installazione non confermata: non trattare 5.0.25 come versione di produzione.** Dettaglio: docs/27-RELEASE-5.0.25.md.
