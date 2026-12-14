@@ -90,18 +90,23 @@ Fonti:
 
 **Decisione:** non importare Jobfeed in pagine pubbliche sulla base di un accesso per uso interno. Richiedere una licenza specifica di distribuzione pubblica e feed/API in uscita.
 
-### 2.5 Jobicy — API JSON pubblica; pilot selezionato
+### 2.5 Jobicy — API JSON pubblica + RSS ufficiale; pilot selezionato
 
-Jobicy documenta una API JSON pubblica per job board e aggregatori. La documentazione aggiornata consultata dichiara che è consentito costruire job board/aggregatori, anche per uso commerciale, a condizione di attribuire Jobicy e mantenere il link-back. La risposta pubblica senza API key usa la scheda Jobicy come URL dell'annuncio; Job Now non deve sostituirla con un URL ATS non fornito.
+Jobicy documenta sia una API JSON pubblica sia un feed RSS per job board e aggregatori. La documentazione corrente consente la costruzione di job board/aggregatori con attribuzione e link-back alla scheda originale Jobicy. La risposta pubblica non deve essere sostituita da URL ATS inventati.
 
-Endpoint verificato:
+Endpoint JSON verificato:
 - `https://jobicy.com/api/jobs?count=100&geo=italy`
 
-La prova diretta del 13/12/2026 ha restituito 100 record, con 13 `jobGeo=Italy`, 26 `Anywhere`, 25 `Europe` e ulteriori aree multi-paese. La query `geo=italy` indica eleggibilità remota in Italia: le card devono mostrare «Da remoto · Italia/Europa/Ovunque» e non inventare un comune o una distanza fisica.
+Endpoint RSS ufficiale verificato:
+- `https://jobicy.com/jobs/feed?geo=italy`
 
-Condizioni tecniche documentate: massimo 100 record per richiesta, cursore opaco `nextCursor`, finestra recente (ultimi 7 giorni), limite di 1 richiesta/secondo/IP. La cache per query è impostata a un'ora. Il primo pilot espone i primi 100 record al buffer frontend che continua a mostrare 20 annunci per clic; il cursore oltre i 100 non è ancora implementato.
+Il feed RSS live restituisce RSS 2.0 con campi `title`, `id`, `link`, `pubDate` e campi Jobicy namespaced `job_listing:location`, `job_listing:job_type`, `job_listing:category`, `job_listing:company`. Il parser usa allowlist HTTPS stretta per `jobicy.com/jobs/`, rifiuta DTD/ENTITY, conserva il link originale e memorizza soltanto i campi minimi utili alle directory; non memorizza la descrizione completa. La fonte richiede di non interrogare il feed più di una volta ogni ora: il candidato 5.0.25 applica un refresh server-side massimo orario e mantiene la cache precedente se il fetch fallisce.
 
-**Decisione:** Jobicy è il primo pilot JSON per Job Now ed è attivo nella 5.0.23. La ricerca remota è stata confermata dall'utente con 100 annunci Jobicy; la cursor pagination oltre i primi 100 resta un miglioramento futuro. Dettaglio: [docs/19-BACKEND-5.0.17-JOBICY.md](19-BACKEND-5.0.17-JOBICY.md).
+La query `geo=italy` indica eleggibilità remota in Italia, non una sede fisica. Le etichette `Europe`, `Anywhere` e simili non vengono mai aggiunte alla directory «Località». L'RSS integra soltanto suggerimenti di ruolo/parola chiave e nomi azienda; le località fisiche provengono dai record aggregati degli altri provider.
+
+Condizioni API documentate e verificate: massimo 100 record per richiesta, cursore opaco `nextCursor`/flag `hasMore`, cursore valido fino a 24 ore, finestra recente di 7 giorni, limite di 1 richiesta/secondo/IP. Il candidato 5.0.25 implementa paginazione fino a 5 pagine (massimo 500 annunci per ricerca), cache pagine di un'ora e stato cursore di 24 ore; mantiene un limite di quattro ricerche recenti nella cache.
+
+**Decisione:** Jobicy JSON è attivo nella baseline live 5.0.24. Il feed RSS e la cursor pagination sono implementati nel candidato 5.0.25, non ancora installato. Dettaglio API: [docs/19-BACKEND-5.0.17-JOBICY.md](19-BACKEND-5.0.17-JOBICY.md).
 
 ### 2.6 Arbeitnow — API JSON, non RSS; condizioni da chiarire
 
@@ -199,7 +204,7 @@ Le pagine preset devono usare la stessa normalizzazione, deduplicazione, filtri 
 
 ### Fase RSS-1 — Motore feed
 - [ ] Definire feed registry e stato autorizzativo.
-- [ ] Implementare fetcher e parser RSS/Atom/XML con sicurezza e limiti.
+- [ ] Implementare un motore generico multi-sorgente RSS/Atom/XML con sicurezza e limiti.\n- [x] Implementare il primo adapter RSS Jobicy con allowlist, parser RSS 2.0, cache privata e refresh massimo orario nel candidato 5.0.25.
 - [ ] Creare fixture anonime e test per parsing, errori, date, encoding, URL e duplicati.
 - [ ] Collegare gli elementi al normalizer comune senza cambiare il contratto dei provider esistenti.
 - [ ] Implementare cache/refresh solo dopo audit di storage e hosting.
@@ -211,7 +216,7 @@ Le pagine preset devono usare la stessa normalizzazione, deduplicazione, filtri 
 
 ### Fase RSS-3 — Pagine preset
 - [ ] Implementare registro preset.
-- [ ] Creare una prima pagina "Lavoro da remoto".
+- [x] Integrare sezioni dinamiche nelle quattro directory esistenti (Ricerche frequenti, Parole chiave, Località, Aziende) nel candidato 5.0.25; il preset «Lavoro da remoto» continua a usare il motore risultati comune.
 - [ ] Aggiungere stage, full-time, categorie e località solo dopo verifica dei dati disponibili.
 - [ ] Definire canonical, noindex/index e soglie minime di qualità.
 - [ ] QA desktop/mobile e test SEO.
@@ -231,3 +236,13 @@ Le pagine preset devono usare la stessa normalizzazione, deduplicazione, filtri 
 La prima integrazione non usa un parser RSS: usa l'API JSON pubblica Jobicy. La cache privata è creata dal backend al primo risultato valido, con TTL 3600 secondi, scrittura atomica e guard PHP 404. Il pacing è almeno un secondo per IP server; nessun limite locale daily/total viene applicato a Jobicy, mentre i contatori continuano a essere registrati. I limiti dei provider già esistenti non vengono modificati. Nessun DB o Cron aggiuntivo è introdotto.
 
 La futura pagina preset «Lavoro da remoto» va progettata dopo il collaudo live e dopo aver misurato volume, freschezza, deduplicazione e utilità per l'utente italiano.
+
+## 10. Implementazione Job Now 5.0.25 — quattro directory dinamiche
+
+- **Ricerche frequenti:** mantiene le voci curate esistenti e aggiunge fino a 24 suggerimenti dai titoli annunci recenti e dal feed Jobicy. Il titolo «frequenti» resta editoriale: non vengono raccolte né memorizzate le query degli utenti.
+- **Parole chiave:** aggiunge fino a 240 titoli/ruoli osservati negli annunci aggregati e Jobicy RSS.
+- **Località:** aggiunge fino a 200 città/località fisiche osservate negli annunci; tutte le etichette remote e le aree geografiche generiche sono escluse.
+- **Aziende:** conserva il catalogo esistente fino a 1.200 aziende e aggiunge fino a 100 aziende Jobicy non già presenti.
+- L'indice privato aggregato conserva soltanto titoli e località fisiche per 180 giorni, senza query utente, descrizioni o URL.
+- Il wrapper mantiene il template statico e inserisce le nuove sezioni prima del disclaimer; il footer viene avvolto senza sostituire `inc/footer.php`, aggiornando soltanto la versione visibile da `JN_VERSION`.
+- Stato: implementazione e QA locale completati nel candidato 5.0.25; QA live dopo installazione ancora pendente.
