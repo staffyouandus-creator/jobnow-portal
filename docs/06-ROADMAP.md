@@ -1,6 +1,6 @@
 # 06 — Roadmap
 
-Aggiornata al 13 dicembre 2026 dopo la conferma utente della 5.0.23 e la preparazione/QA locale del candidato unificato 5.0.24. Gli stati indicano ciò che è verificato; le percentuali qualitative non vengono usate come misura di completamento.
+Aggiornata al 14 dicembre 2026 dopo la conferma live della 5.0.24 e la preparazione/QA locale del candidato unificato 5.0.25. Gli stati indicano ciò che è verificato; le percentuali qualitative non vengono usate come misura di completamento.
 
 ## P0 — Stabilità e consolidamento
 - [x] Aggregazione di CareerJet, Jooble e Adzuna (funzionamento osservato).
@@ -55,11 +55,11 @@ Aggiornata al 13 dicembre 2026 dopo la conferma utente della 5.0.23 e la prepara
 - [ ] Aggiungere fixture e test di normalizzazione/errore/paginazione per Indeed.
 - [x] Costruire il registro iniziale di board ATS con endpoint pubblici verificati: Datadog/Airbnb (Greenhouse), Sysdig (Lever), Everience (SmartRecruiters). Nessun board ancora attivato in produzione; diritti di redistribuzione da verificare per provider.
 - [ ] Implementare Greenhouse Job Board API per board token aziendali verificati, dopo conferma diritti di redistribuzione.
-- [x] Implementare il pilot Lever Postings API per il solo board Sysdig, con allowlist, filtro Italy-only, cache e link originale nel candidato 5.0.24; [ ] installazione e QA live.
+- [x] Implementare il pilot Lever Postings API per Sysdig con allowlist, filtro Italy-only, cache e link originale nella 5.0.24; installazione e filtro remoto Italia confermati live il 14/12.\n- [x] Verificare WorkWave: API Lever HTTP 200, 16 posting totali, 2 Italia (entrambi remote); aggiunto all'allowlist del candidato 5.0.25.\n- [x] Isolare gli errori per board Lever: il fallimento WorkWave non blocca Sysdig né gli altri provider; test deterministici PASS.
 - [ ] Implementare SmartRecruiters Posting API per company identifier verificati, solo annunci pubblici e dopo conferma diritti di redistribuzione.
 - [x] Verificare Remote OK: RSS endpoint 410 e JSON attivo ma 0 località italiane nei primi 100 record; non promosso a pilot.
 - [x] Verificare Jobicy API pubblica e preparare il pilot backend 5.0.17 con attribuzione, cache 1h e pacing 1 req/sec; installazione confermata dall'utente.
-- [ ] Valutare Arbeitnow e altri feed soltanto dopo conferma scritta di riutilizzo pubblico/commerciale.
+- [x] Verificare il feed RSS ufficiale Jobicy `jobs/feed?geo=italy`; parser, attribuzione e refresh massimo orario implementati nel candidato 5.0.25.\n- [ ] Valutare CareerJet XML Publisher, Arbeitnow e altri feed soltanto dopo conferma scritta di riutilizzo pubblico/commerciale.
 - [ ] Implementare provider registry/capabilities senza cambiare il contratto dei provider esistenti.
 - [x] Preparare deduplicazione cross-provider conservativa in 5.0.16.
 - [ ] Verificare live la deduplicazione dopo aver ripristinato il funzionamento delle fonti.
@@ -346,3 +346,15 @@ La funzionalità Lever della 5.0.24 è verificata sul portale live il 14/12/2026
 - [x] 31 posting con località non italiana, di cui 27 workplaceType=remote.
 - [x] Il portale mostra Lever 6 nel preset remoto: conteggio coerente con l'esclusione delle località non italiane.
 - [ ] Test isolato di errore Lever e verifica che gli altri provider continuino a restituire risultati.
+
+## P4 — Directory dinamiche, RSS e paginazione — candidato 5.0.25
+- [x] Jobicy cursor pagination con `nextCursor`/`hasMore`, massimo 5 pagine da 100 record (500 annunci), cursore 24h e cache pagine 1h.
+- [x] RSS Jobicy ufficiale con allowlist, parsing RSS 2.0, campi minimi, link originale e refresh massimo orario.
+- [x] Ricerche frequenti: suggerimenti dinamici da titoli annunci/RSS, senza memorizzare query utente.
+- [x] Parole chiave: indice dinamico da titoli annunci e RSS.
+- [x] Località: indice di località fisiche osservate; esclusione remote e geografie generiche.
+- [x] Aziende: catalogo esistente preservato, integrazione delle aziende Jobicy non duplicate.
+- [x] Footer: wrapper che sincronizza la versione con `JN_VERSION` senza modificare `inc/footer.php`.
+- [x] QA locale: 55/55 regressione backend, 29/29 nuovi test, PHP lint 6/6, Node syntax/frontend regression PASS.
+- [ ] Installare 5.0.25 su AlterVista dopo backup ROOT e file privati.
+- [ ] QA live: paginazione Jobicy oltre 100, board WorkWave, isolamento errori, quattro directory, footer 5.0.25 e responsive.
