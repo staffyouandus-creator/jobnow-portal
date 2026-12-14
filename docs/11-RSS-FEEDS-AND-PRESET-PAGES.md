@@ -246,4 +246,4 @@ Le quattro directory esistenti hanno sezioni dinamiche nel candidato 5.0.25. Il 
 - **Aziende:** conserva il catalogo esistente fino a 1.200 aziende e aggiunge fino a 100 aziende Jobicy non già presenti.
 - L'indice privato aggregato conserva soltanto titoli e località fisiche per 180 giorni, senza query utente, descrizioni o URL.
 - Il template statico e le rotte esistenti sono mantenuti; la versione centrale JN_VERSION viene aggiornata in index.php e inc/footer.php continua a leggerla senza essere sostituito.
-- Stato: implementazione e QA locale completati nel candidato 5.0.25 (41/41 test, PHP lint 6/6, directory render 4/4); QA live dopo installazione ancora pendente.
+- Stato: implementazione e QA locale completati nel candidato 5.0.25 (42/42 test, PHP lint 6/6, directory render 4/4); QA live dopo installazione ancora pendente.
