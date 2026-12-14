@@ -1,7 +1,7 @@
 # 11 — RSS, XML feeds e pagine preset Job Now
 
-**Aggiornato:** 13 dicembre 2026  
-**Stato:** valutazione documentale aggiornata; pilot Jobicy JSON attivo nella baseline full-site 5.0.23. Nessun feed RSS/XML aggiuntivo attivo.  
+**Aggiornato:** 14 dicembre 2026  
+**Stato:** Jobicy JSON attivo nella baseline live 5.0.24; RSS Jobicy verificato e integrato nel candidato 5.0.25. Altri feed RSS/XML non sono attivati senza verifica di disponibilità e diritti.  
 **Portale:** https://jobnow.altervista.org/
 
 ## 1. Obiettivo
@@ -124,7 +124,7 @@ Fonti:
 |---|---|---|
 | Careerjet Publisher | XML feed, widget, API | Candidato prioritario; richiedere condizioni specifiche e chiarire la licenza API esistente |
 | Remote OK | RSS e JSON | RSS HTTP 410 nel probe; JSON 0 località Italia nei primi 100; non promosso a pilot |
-| Jobicy | JSON API | Pilot attivo nella 5.0.23; diritti aggregatore documentati; cursor pagination oltre 100 pendente |
+| Jobicy | JSON API + RSS ufficiale | JSON attivo in 5.0.24; cursor pagination fino a 500 e RSS con refresh orario nel candidato 5.0.25 |
 | Monster | Nessun RSS pubblico outbound verificato | Bloccato senza licenza/accordo scritto |
 | CareerBuilder / Jobfeed | Prodotto Jobfeed | Uso interno dichiarato; non usare su pagine pubbliche senza licenza diversa |
 | Arbeitnow | JSON API | In attesa di chiarimento scritto su uso pubblico/commerciale |
@@ -204,7 +204,8 @@ Le pagine preset devono usare la stessa normalizzazione, deduplicazione, filtri 
 
 ### Fase RSS-1 — Motore feed
 - [ ] Definire feed registry e stato autorizzativo.
-- [ ] Implementare un motore generico multi-sorgente RSS/Atom/XML con sicurezza e limiti.\n- [x] Implementare il primo adapter RSS Jobicy con allowlist, parser RSS 2.0, cache privata e refresh massimo orario nel candidato 5.0.25.
+- [ ] Implementare un motore generico multi-sorgente RSS/Atom/XML con sicurezza e limiti.
+- [x] Implementare il primo adapter RSS Jobicy con allowlist, parser RSS 2.0, cache privata e refresh massimo orario nel candidato 5.0.25.
 - [ ] Creare fixture anonime e test per parsing, errori, date, encoding, URL e duplicati.
 - [ ] Collegare gli elementi al normalizer comune senza cambiare il contratto dei provider esistenti.
 - [ ] Implementare cache/refresh solo dopo audit di storage e hosting.
@@ -233,9 +234,9 @@ Le pagine preset devono usare la stessa normalizzazione, deduplicazione, filtri 
 
 ## 9. Pilot JSON Jobicy — stato tecnico
 
-La prima integrazione non usa un parser RSS: usa l'API JSON pubblica Jobicy. La cache privata è creata dal backend al primo risultato valido, con TTL 3600 secondi, scrittura atomica e guard PHP 404. Il pacing è almeno un secondo per IP server; nessun limite locale daily/total viene applicato a Jobicy, mentre i contatori continuano a essere registrati. I limiti dei provider già esistenti non vengono modificati. Nessun DB o Cron aggiuntivo è introdotto.
+La prima integrazione 5.0.17–5.0.24 usa l'API JSON pubblica Jobicy. Il candidato 5.0.25 aggiunge un adapter RSS separato, usato soltanto per popolare suggerimenti e aziende nelle directory. La cache privata è creata dal backend al primo risultato valido, con TTL 3600 secondi, scrittura atomica e guard PHP 404. Il pacing è almeno un secondo per IP server; nessun limite locale daily/total viene applicato a Jobicy, mentre i contatori continuano a essere registrati. I limiti dei provider già esistenti non vengono modificati. Nessun DB o Cron aggiuntivo è introdotto.
 
-La futura pagina preset «Lavoro da remoto» va progettata dopo il collaudo live e dopo aver misurato volume, freschezza, deduplicazione e utilità per l'utente italiano.
+Le quattro directory esistenti hanno sezioni dinamiche nel candidato 5.0.25. Il preset «Lavoro da remoto» continua a usare il motore risultati comune; il QA live delle nuove sezioni è pendente dopo installazione.
 
 ## 10. Implementazione Job Now 5.0.25 — quattro directory dinamiche
 
