@@ -331,7 +331,8 @@ La funzionalità Lever della 5.0.24 è verificata sul portale live il 14/12/2026
 - [x] Conteggio del portale (2) coerente con i due posting correnti dell'API Lever.
 - [x] Test del preset «Lavoro remoto»: Lever 6, 166 annunci complessivi; API Sysdig conferma tutti e sei i posting italiani come remote.
 - [ ] Controllo visivo del footer/versione.
-- [ ] Test di esclusione dei posting remote non italiani e isolamento errori.
+- [x] Verifica geografica Sysdig: i 31 posting non italiani, inclusi 27 remote, non aumentano il conteggio UI oltre i 6 italiani.
+- [ ] Test d'isolamento errori Lever e regressione provider.
 
 ### QA live Lever — preset remoto — 14 dicembre 2026, ore 07:59
 - [x] Screenshot: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100, Lever 6; 166 caricati, 20 mostrati.
@@ -339,3 +340,9 @@ La funzionalità Lever della 5.0.24 è verificata sul portale live il 14/12/2026
 - [x] Conteggio UI Lever 6 coerente con i 6 posting italiani e remoti dell'API.
 - [ ] Test esplicito di esclusione dei posting remote non italiani.
 - [ ] Footer/versione live e isolamento errori.
+
+### Distribuzione geografica board Sysdig — 14 dicembre 2026
+- [x] 37 posting totali; 6 Flexible - Italy.
+- [x] 31 posting con località non italiana, di cui 27 workplaceType=remote.
+- [x] Il portale mostra Lever 6 nel preset remoto: conteggio coerente con l'esclusione delle località non italiane.
+- [ ] Test isolato di errore Lever e verifica che gli altri provider continuino a restituire risultati.
