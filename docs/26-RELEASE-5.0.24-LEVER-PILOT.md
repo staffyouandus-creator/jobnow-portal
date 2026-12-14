@@ -2,7 +2,7 @@
 
 **Data:** 13 dicembre 2026  
 **Baseline:** Job Now 5.0.23, installata e riferita come funzionante dall'utente.  
-**Stato 5.0.24:** pacchetto unico preparato e QA locale superato; non installato su AlterVista.
+**Stato 5.0.24:** installata e confermata in produzione il 14 dicembre 2026; screenshot utente e meta versione live `5.0.24` verificati.
 
 ## Obiettivo
 
@@ -85,4 +85,4 @@ Lo screenshot utente delle 07:59 mostra CareerJet 20, Jooble 20, Adzuna 20, Jobi
 
 ## Verifica geografica board Sysdig — 14 dicembre 2026
 
-Il probe completo dell'API restituisce 37 posting: 6 con località «Flexible - Italy» e 31 con località non italiana. Le località non italiane comprendono USA, San Francisco, Giappone, Germania, New York City, Danimarca, Regno Unito, Spagna e Serbia; 27 dei 31 sono `workplaceType=remote`. Il portale nel preset «Lavoro remoto» mostra Lever 6, coerente con l'inclusione dei sei posting Italy-eligible e l'esclusione dei posting remoti non italiani. Esito PASS sul board Sysdig. Resta da completare il test d'isolamento errori e la verifica di cache/contatori in caso di errore.
+Il probe completo dell'API restituisce 37 posting: 6 con località «Flexible - Italy» e 31 con località non italiana. Le località non italiane comprendono USA, San Francisco, Giappone, Germania, New York City, Danimarca, Regno Unito, Spagna e Serbia; 27 dei 31 sono `workplaceType=remote`. Il portale nel preset «Lavoro remoto» mostra Lever 6, coerente con l'inclusione dei sei posting Italy-eligible e l'esclusione dei posting remoti non italiani. Esito PASS sul board Sysdig. Resta da completare il test d'isolamento errori e la verifica di cache/contatori in caso di errore.\n\n## Installazione e QA live confermati — 14 dicembre 2026\n\nL'utente ha fornito i file backend live `runtime.php` e `aggregate.php`; il loro contenuto coincide con i file 5.0.24 del release kit dopo normalizzazione delle terminazioni di riga. La homepage live espone `<meta name=\"jn-version\" content=\"5.0.24\">` e il footer mostra «Job Now v5.0.24». Lo screenshot del preset remoto mostra CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100 e Lever 6 (166 caricati complessivamente). Il probe Sysdig restituisce 37 posting: 6 «Flexible - Italy» (tutti remote) e 31 località non italiane; il portale mostra soltanto i 6 italiani. Il filtro geografico osservato è PASS.\n\nLa release successiva è 5.0.25 e aggiunge il board WorkWave, cursor pagination Jobicy, RSS Jobicy e directory dinamiche; vedere `docs/27-RELEASE-5.0.25.md`.\n
