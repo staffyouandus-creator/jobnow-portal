@@ -82,3 +82,7 @@ La schermata non mostra il footer/versione: non si dichiara verificata la string
 ## QA live preset «Lavoro remoto» — 14 dicembre 2026
 
 Lo screenshot utente delle 07:59 mostra CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100 e Lever 6; 166 annunci caricati complessivamente e 20 visualizzati. Il probe live del board Sysdig restituisce HTTP 200 e 37 posting; i sei con località «Flexible - Italy» hanno tutti `workplaceType=remote`. Il contatore Lever 6 mostrato dalla UI coincide quindi esattamente con i sei annunci italiani remoti dell'API. Esito PASS per il preset remoto. Restano aperti il controllo del footer/versione, l'esclusione esplicita dei posting non italiani, l'isolamento errori e la verifica cache/contatori.
+
+## Verifica geografica board Sysdig — 14 dicembre 2026
+
+Il probe completo dell'API restituisce 37 posting: 6 con località «Flexible - Italy» e 31 con località non italiana. Le località non italiane comprendono USA, San Francisco, Giappone, Germania, New York City, Danimarca, Regno Unito, Spagna e Serbia; 27 dei 31 sono `workplaceType=remote`. Il portale nel preset «Lavoro remoto» mostra Lever 6, coerente con l'inclusione dei sei posting Italy-eligible e l'esclusione dei posting remoti non italiani. Esito PASS sul board Sysdig. Resta da completare il test d'isolamento errori e la verifica di cache/contatori in caso di errore.
