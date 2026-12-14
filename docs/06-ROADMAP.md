@@ -323,4 +323,10 @@ La release 5.0.23 è installata e riferita come funzionante dall'utente. Dettagl
 8. [ ] Espandere il registro Lever con ulteriori board solo dopo verifica da career page ufficiale e probe Italia.
 9. [ ] Progettare landing editoriale SEO «Lavoro da remoto» con canonical/noindex e soglie qualità.
 
-La release 5.0.24 è preparata ma non installata. Dettagli: docs/26-RELEASE-5.0.24-LEVER-PILOT.md.
+La funzionalità Lever della 5.0.24 è verificata sul portale live il 14/12/2026; il footer/versione 5.0.24 resta da verificare visivamente. Dettagli: docs/26-RELEASE-5.0.24-LEVER-PILOT.md.
+
+### Evidenza live aggiuntiva — 14 dicembre 2026
+- [x] Screenshot «Senior Software Engineer»: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 28, Lever 2; 90 caricati.
+- [x] Probe live Sysdig: 37 posting totali, 6 Italy-eligible, 2 corrispondenze esatte «Senior Software Engineer» con località Flexible - Italy e workplace remote.
+- [x] Conteggio del portale (2) coerente con i due posting correnti dell'API Lever.
+- [ ] Controllo visivo del footer/versione e test delle ricerche remote/località e dell'isolamento errori.
