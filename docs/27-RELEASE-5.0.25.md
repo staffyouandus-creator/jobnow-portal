@@ -69,7 +69,7 @@ I due nuovi file inc/jn-directory-feed.php e api/jn-private/directory-index/.hta
 ## QA
 
 - PHP lint: 6/6 PASS.
-- Test automatici: 40/40 PASS.
+- Test automatici: 41/41 PASS.
 - Rendering isolato delle quattro directory: 4/4 PASS.
 - ZIP patch/rollback: test integrità PASS.
 - Verificati cursore opaco, recupero pagina 2, retention cursore 24h, errore cursore scaduto, privacy cursore, allowlist Lever, isolamento errori, filtro Italia/città, parser/cache RSS, fallback stale, merge directory e protezione indice privato.
