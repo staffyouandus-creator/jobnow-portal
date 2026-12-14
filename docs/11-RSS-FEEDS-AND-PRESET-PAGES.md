@@ -92,21 +92,21 @@ Fonti:
 
 ### 2.5 Jobicy — API JSON pubblica + RSS ufficiale; pilot selezionato
 
-Jobicy documenta sia una API JSON pubblica sia un feed RSS per job board e aggregatori. La documentazione corrente consente la costruzione di job board/aggregatori con attribuzione e link-back alla scheda originale Jobicy. La risposta pubblica non deve essere sostituita da URL ATS inventati.
+Jobicy documenta sia una API JSON pubblica sia un feed RSS per job board e aggregatori. La documentazione corrente consente la costruzione di job board/aggregatori con attribuzione e link-back alla scheda originale Jobicy.
 
-Endpoint JSON verificato:
-- `https://jobicy.com/api/jobs?count=100&geo=italy`
+Endpoint JSON:
+- https://jobicy.com/api/jobs?count=100&geo=italy
 
-Endpoint RSS ufficiale verificato:
-- `https://jobicy.com/jobs/feed?geo=italy`
+Endpoint RSS ufficiale:
+- https://jobicy.com/jobs/feed?geo=italy
 
-Il feed RSS live restituisce RSS 2.0 con campi `title`, `id`, `link`, `pubDate` e campi Jobicy namespaced `job_listing:location`, `job_listing:job_type`, `job_listing:category`, `job_listing:company`. Il parser usa allowlist HTTPS stretta per `jobicy.com/jobs/`, rifiuta DTD/ENTITY, conserva il link originale e memorizza soltanto i campi minimi utili alle directory; non memorizza la descrizione completa. La fonte richiede di non interrogare il feed più di una volta ogni ora: il candidato 5.0.25 applica un refresh server-side massimo orario e mantiene la cache precedente se il fetch fallisce.
+Il feed RSS è stato verificato come RSS 2.0 nella precedente sessione tecnica. Il candidato 5.0.25 usa il feed soltanto per arricchire gli indici directory, non per aggiungere annunci completi al motore risultati. Il parser estrae titolo, azienda, data e categorie; il link viene validato con allowlist HTTPS jobicy.com/jobs/ ma non viene memorizzato. Descrizioni, URL, query utente e località remote non vengono salvati. DTD ed ENTITY sono rifiutati. La pagina directory mostra l'attribuzione e il link al feed ufficiale.
 
-La query `geo=italy` indica eleggibilità remota in Italia, non una sede fisica. Le etichette `Europe`, `Anywhere` e simili non vengono mai aggiunte alla directory «Località». L'RSS integra soltanto suggerimenti di ruolo/parola chiave e nomi azienda; le località fisiche provengono dai record aggregati degli altri provider.
+Il parametro geo=italy indica eleggibilità remota in Italia, non una sede fisica. Le aree remote e geografie generiche non vengono aggiunte alla directory «Località». L'RSS integra soltanto suggerimenti di ruolo/parola chiave, categorie e nomi azienda; le località fisiche provengono dai record aggregati.
 
-Condizioni API documentate e verificate: massimo 100 record per richiesta, cursore opaco `nextCursor`/flag `hasMore`, cursore valido fino a 24 ore, finestra recente di 7 giorni, limite di 1 richiesta/secondo/IP. Il candidato 5.0.25 implementa paginazione fino a 5 pagine (massimo 500 annunci per ricerca), cache pagine di un'ora e stato cursore di 24 ore; mantiene un limite di quattro ricerche recenti nella cache.
+La documentazione API conferma massimo 100 record per richiesta, cursore opaco nextCursor/hasMore, cursore valido fino a 24 ore, finestra recente di 7 giorni e limite di 1 richiesta/secondo/IP. Il candidato 5.0.25 implementa fino a 5 pagine (massimo 500 annunci), cache dei risultati di pagina di un'ora e stato cursore recuperabile fino a 24 ore. La cache è limitata a 20 pagine complessive.
 
-**Decisione:** Jobicy JSON è attivo nella baseline live 5.0.24. Il feed RSS e la cursor pagination sono implementati nel candidato 5.0.25, non ancora installato. Dettaglio API: [docs/19-BACKEND-5.0.17-JOBICY.md](19-BACKEND-5.0.17-JOBICY.md).
+**Decisione:** Jobicy JSON è attivo nella baseline live 5.0.24. Cursor pagination e RSS directory sono implementati nel candidato 5.0.25, non ancora installato. Il fetch RSS/cURL live deve essere riconfermato su AlterVista dopo il deploy. Dettaglio API: docs/19-BACKEND-5.0.17-JOBICY.md.
 
 ### 2.6 Arbeitnow — API JSON, non RSS; condizioni da chiarire
 
@@ -234,7 +234,7 @@ Le pagine preset devono usare la stessa normalizzazione, deduplicazione, filtri 
 
 ## 9. Pilot JSON Jobicy — stato tecnico
 
-La prima integrazione 5.0.17–5.0.24 usa l'API JSON pubblica Jobicy. Il candidato 5.0.25 aggiunge un adapter RSS separato, usato soltanto per popolare suggerimenti e aziende nelle directory. La cache privata è creata dal backend al primo risultato valido, con TTL 3600 secondi, scrittura atomica e guard PHP 404. Il pacing è almeno un secondo per IP server; nessun limite locale daily/total viene applicato a Jobicy, mentre i contatori continuano a essere registrati. I limiti dei provider già esistenti non vengono modificati. Nessun DB o Cron aggiuntivo è introdotto.
+La prima integrazione 5.0.17–5.0.24 usa l'API JSON pubblica Jobicy. Il candidato 5.0.25 aggiunge un adapter RSS separato, usato soltanto per popolare titoli, categorie e aziende nelle directory. La cache privata è creata dal backend al primo risultato valido, con TTL 3600 secondi, scrittura atomica e guard PHP 404. Il pacing è almeno un secondo per IP server; nessun limite locale daily/total viene applicato a Jobicy, mentre i contatori continuano a essere registrati. I limiti dei provider già esistenti non vengono modificati. Nessun DB o Cron aggiuntivo è introdotto.
 
 Le quattro directory esistenti hanno sezioni dinamiche nel candidato 5.0.25. Il preset «Lavoro da remoto» continua a usare il motore risultati comune; il QA live delle nuove sezioni è pendente dopo installazione.
 
@@ -245,5 +245,5 @@ Le quattro directory esistenti hanno sezioni dinamiche nel candidato 5.0.25. Il 
 - **Località:** aggiunge fino a 200 città/località fisiche osservate negli annunci; tutte le etichette remote e le aree geografiche generiche sono escluse.
 - **Aziende:** conserva il catalogo esistente fino a 1.200 aziende e aggiunge fino a 100 aziende Jobicy non già presenti.
 - L'indice privato aggregato conserva soltanto titoli e località fisiche per 180 giorni, senza query utente, descrizioni o URL.
-- Il wrapper mantiene il template statico e inserisce le nuove sezioni prima del disclaimer; il footer viene avvolto senza sostituire `inc/footer.php`, aggiornando soltanto la versione visibile da `JN_VERSION`.
-- Stato: implementazione e QA locale completati nel candidato 5.0.25; QA live dopo installazione ancora pendente.
+- Il template statico e le rotte esistenti sono mantenuti; la versione centrale JN_VERSION viene aggiornata in index.php e inc/footer.php continua a leggerla senza essere sostituito.
+- Stato: implementazione e QA locale completati nel candidato 5.0.25 (40/40 test, PHP lint 6/6, directory render 4/4); QA live dopo installazione ancora pendente.
