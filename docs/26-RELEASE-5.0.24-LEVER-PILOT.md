@@ -78,3 +78,7 @@ La 5.0.24 non è stata installata da ChatGPT. Dopo il backup ROOT e dei file pri
 L'utente ha fornito uno screenshot della ricerca «Senior Software Engineer». I contatori mostrano CareerJet 20, Jooble 20, Adzuna 20, Jobicy 28, Lever 2; 90 annunci caricati complessivamente. Un nuovo probe live del board Sysdig restituisce HTTP 200, 37 posting totali e 6 con località «Flexible - Italy». Tra questi, esattamente due corrispondono al titolo cercato: «Senior Software Engineer (Monitor Ingestion team)» e «Senior Software Engineer (Platform team)», entrambi `workplaceType=remote`. I link originali Lever restituiti dall'API sono stati verificati. Il conteggio del portale coincide con quello della fonte: QA end-to-end PASS per questa query.
 
 La schermata non mostra il footer/versione: non si dichiara verificata la stringa 5.0.24 nel footer finché non viene fornita una schermata che la includa.
+
+## QA live preset «Lavoro remoto» — 14 dicembre 2026
+
+Lo screenshot utente delle 07:59 mostra CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100 e Lever 6; 166 annunci caricati complessivamente e 20 visualizzati. Il probe live del board Sysdig restituisce HTTP 200 e 37 posting; i sei con località «Flexible - Italy» hanno tutti `workplaceType=remote`. Il contatore Lever 6 mostrato dalla UI coincide quindi esattamente con i sei annunci italiani remoti dell'API. Esito PASS per il preset remoto. Restano aperti il controllo del footer/versione, l'esclusione esplicita dei posting non italiani, l'isolamento errori e la verifica cache/contatori.
