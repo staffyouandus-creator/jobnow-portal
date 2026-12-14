@@ -1,6 +1,6 @@
 # 01 — Stato del progetto
 
-Data di aggiornamento: 13 dicembre 2026  
+Data di aggiornamento: 14 dicembre 2026  
 Portale: https://jobnow.altervista.org/
 
 ## Stato versioni
@@ -21,7 +21,7 @@ Portale: https://jobnow.altervista.org/
 | 5.0.22 frontend | Assorbita nella 5.0.23 | Pulizia placeholder descrizioni, icona jn-time.svg per contratto, rimozione «Aggiornato:», icone data e RAL preservate. |
 | 5.0.17 backend | Baseline storica | Ha introdotto Jobicy; il filtro sintetico remoto è stato corretto nella 5.0.23. |
 | 5.0.23 | Installata e riferita come funzionante dall'utente | Release full-site unica; fix Jobicy remoto, icona azienda, metadati e footer versione unificata. |
-| 5.0.24 | Candidato preparato, non installato | Pilot Lever/Sysdig, solo posting Italia, cache privata 1h; QA locale 55+22 backend e 7 frontend PASS. |
+| 5.0.24 | Installata e confermata in produzione | Pilot Lever/Sysdig live. Screenshot utente: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100, Lever 6; 166 caricati. Meta live `jn-version=5.0.24`. Filtro geografico Sysdig verificato: 6 Italy, 31 non-Italy (27 remote). |\n| 5.0.25 | Candidato preparato, NON installato | Cursor Jobicy fino a 500 annunci, Lever Sysdig+WorkWave, RSS Jobicy e directory dinamiche, footer sincronizzato. QA locale 55 regressione +29 nuovi test PASS. |
 
 ## Stato funzionale osservato
 
@@ -38,7 +38,7 @@ Portale: https://jobnow.altervista.org/
 
 ## Provider
 
-Provider attualmente presenti in produzione nella 5.0.23: CareerJet, Jooble, Adzuna e Jobicy. Il fix del preset remoto Jobicy è incluso e riferito come funzionante dall'utente. Lever/Sysdig è implementato soltanto nel candidato 5.0.24, non ancora installato.
+Provider attualmente presenti in produzione nella 5.0.24: CareerJet, Jooble, Adzuna, Jobicy e Lever/Sysdig. Screenshot live utente del preset remoto: rispettivamente 20, 20, 20, 100 e 6 annunci; totale 166. Il contatore Lever coincide con il probe API Sysdig: 6 posting «Flexible - Italy», tutti remote; gli altri 31 posting non italiani sono esclusi. La 5.0.25 è un candidato non ancora installato e aggiunge WorkWave, cursor pagination Jobicy e le directory dinamiche.
 
 ### Indeed
 
@@ -241,4 +241,4 @@ Screenshot utente della pagina `/IT/+/Lavoro-remoto`: CareerJet 20, Jooble 20, A
 
 ### Verifica distribuzione geografica Lever — 14 dicembre 2026
 
-Nuovo probe del board Sysdig: 37 posting totali. Distribuzione località: Flexible - Italy 6; Flexible - USA 14; San Francisco 4; Flexible - Japan 2; Flexible - Germany 2; New York City 2; Flexible - Denmark 1; Flexible - United Kingdom 1; Flexible, Spain 2; Flexible - Serbia 3. I posting non italiani sono 31, di cui 27 marcati remote. La UI Job Now nel preset remoto mostra Lever 6, in corrispondenza esatta dei soli sei posting Flexible - Italy; non include i 31 posting con località non italiana. Esito PASS per il filtro geografico osservato sul board Sysdig.
+Nuovo probe del board Sysdig: 37 posting totali. Distribuzione località: Flexible - Italy 6; Flexible - USA 14; San Francisco 4; Flexible - Japan 2; Flexible - Germany 2; New York City 2; Flexible - Denmark 1; Flexible - United Kingdom 1; Flexible, Spain 2; Flexible - Serbia 3. I posting non italiani sono 31, di cui 27 marcati remote. La UI Job Now nel preset remoto mostra Lever 6, in corrispondenza esatta dei soli sei posting Flexible - Italy; non include i 31 posting con località non italiana. Esito PASS per il filtro geografico osservato sul board Sysdig.\n\n## Candidato 5.0.25 — 14 dicembre 2026\n\nI file `runtime.php` e `aggregate.php` caricati dall'utente sono stati confrontati con la patch-root 5.0.24 e coincidono byte-per-byte dopo normalizzazione CRLF/LF. La versione live della homepage espone `jn-version=5.0.24` e footer `Job Now v5.0.24`. La nuova release 5.0.25 è preparata ma non installata: aggiunge cursor pagination Jobicy (5 pagine/500 annunci max, cache pagine 1h e cursore 24h), board Lever WorkWave oltre Sysdig, isolamento errori per board, feed RSS ufficiale Jobicy con refresh massimo orario e sezioni dinamiche per le quattro directory. Il footer viene sincronizzato tramite wrapper senza sostituire `inc/footer.php`. QA locale: 55/55 test regressione e 29/29 nuovi test; PHP lint 6/6; Node syntax/frontend regression PASS.\n
