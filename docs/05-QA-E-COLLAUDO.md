@@ -229,3 +229,13 @@ Nessuna chiamata API reale; nessun deploy 5.0.18.2 e nessun QA live eseguiti.
 - ZIP patch/rollback e SHA-256: PASS.
 
 Probe live separato: `https://api.lever.co/v0/postings/sysdig?mode=json&limit=100` ha restituito HTTP 200, 37 posting, 6 Italy-eligible e 33 con workplaceType remote nel totale globale. Il probe non equivale a QA live sul portale. La 5.0.24 è preparata ma non installata; installazione e collaudo AlterVista pendenti.
+
+## QA live Lever — 14 dicembre 2026
+
+- Ricerca sul portale: «Senior Software Engineer».
+- Contatori UI: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 28, Lever 2; 90 caricati complessivamente.
+- Probe live `api.lever.co/v0/postings/sysdig?mode=json&limit=100`: HTTP 200, 37 posting totali, 6 Italy-eligible.
+- Corrispondenze esatte per titolo nella popolazione Italy-eligible: 2, entrambe `workplaceType=remote`, località `Flexible - Italy`.
+- Titoli: «Senior Software Engineer (Monitor Ingestion team)»; «Senior Software Engineer (Platform team)».
+- I due link originali Lever sono validi e coerenti con i posting restituiti dall'API.
+- Esito: PASS end-to-end per query ruolo e conteggio Lever. La versione nel footer non è visibile nello screenshot. Ricerche remote/località, isolamento errori e test cache/contatori restano da completare.
