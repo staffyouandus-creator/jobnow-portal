@@ -267,11 +267,11 @@ Priorità: alta. Stato: patch-root, rollback, manifest/checksum e QA locale comp
 
 La candidata parte dai sorgenti 5.0.24 caricati dall'utente. Comprende cursor pagination Jobicy fino a 500 annunci (cache risultati 1h, cursore 24h), Lever Sysdig+WorkWave con allowlist e isolamento errori, RSS Jobicy per le directory, indice privato titoli/località fisiche e aggiornamento della costante JN_VERSION. Sono inclusi sette file di patch e cinque file di rollback. Non modificare config, credenziali, quota-state, database, Cron o worker.
 
-QA locale: 41/41 test, PHP lint 6/6, rendering directory 4/4, ZIP integrity PASS. Il container non dispone di cURL/DNS esterno: fetch RSS/cURL live e collaudo end-to-end devono essere completati su AlterVista. Non dichiarare 5.0.25 installata.
+QA locale: 42/42 test, PHP lint 6/6, rendering directory 4/4, ZIP integrity PASS. Il container non dispone di cURL/DNS esterno: fetch RSS/cURL live e collaudo end-to-end devono essere completati su AlterVista. Non dichiarare 5.0.25 installata.
 
 ## JN-014 — RSS e directory dinamiche
 Priorità: media. Stato: implementato nel candidato 5.0.25; live QA pendente.
 
 Jobicy è la sola fonte RSS attivata. Il parser usa allowlist HTTPS jobicy.com/jobs/, rifiuta DTD/ENTITY, aggiorna al massimo ogni ora e mantiene l'ultima cache valida se il fetch fallisce. Per le directory conserva soltanto titoli, aziende, date e categorie; il link viene validato ma non persistito. Non vengono memorizzati descrizioni, URL, query utente o aree remote come località fisiche.
 
-Le quattro directory sono arricchite dinamicamente: Ricerche frequenti usa una selezione editoriale dai titoli, Parole chiave usa titoli e categorie, Località solo sedi fisiche osservate, Aziende il catalogo esistente più aziende Jobicy non duplicate. QA locale incluso nel candidato 5.0.25: 41/41 test, PHP lint 6/6, rendering directory 4/4. Fetch RSS live su AlterVista ancora pendente.
+Le quattro directory sono arricchite dinamicamente: Ricerche frequenti usa una selezione editoriale dai titoli, Parole chiave usa titoli e categorie, Località solo sedi fisiche osservate, Aziende il catalogo esistente più aziende Jobicy non duplicate. QA locale incluso nel candidato 5.0.25: 42/42 test, PHP lint 6/6, rendering directory 4/4. Fetch RSS live su AlterVista ancora pendente.
