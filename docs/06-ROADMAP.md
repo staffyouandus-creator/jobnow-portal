@@ -359,7 +359,7 @@ La funzionalità Lever della 5.0.24 è verificata sul portale live il 14/12/2026
 - [x] Località: solo località fisiche osservate; remote e geografie generiche escluse.
 - [x] Aziende: catalogo esistente preservato, aziende RSS non duplicate.
 - [x] Versione centrale JN_VERSION=5.0.25; footer già collegato alla costante, senza sostituire inc/footer.php.
-- [x] QA locale: 40/40 test, PHP lint 6/6, rendering directory 4/4, ZIP integrity PASS.
+- [x] QA locale: 41/41 test, PHP lint 6/6, rendering directory 4/4, ZIP integrity PASS.
 - [ ] Installare 5.0.25 su AlterVista dopo backup ROOT e file privati.
 - [ ] QA live: Jobicy pagina 2, fetch RSS/cURL, board WorkWave, isolamento errori, quattro directory, footer 5.0.25 e responsive.
 
