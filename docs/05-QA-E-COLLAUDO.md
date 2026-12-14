@@ -249,3 +249,13 @@ Probe live separato: `https://api.lever.co/v0/postings/sysdig?mode=json&limit=10
 - `workplaceType` per tutti e sei gli annunci italiani: `remote`.
 - Esito: PASS. Il conteggio Lever della UI (6) coincide con il numero di posting Sysdig Italia remoti restituiti dall'API.
 - Non ancora verificati: esclusione esplicita dei posting remote non italiani, isolamento degli errori, cache/contatori sotto errore e footer/versione live.
+
+## QA geografico Lever — board Sysdig — 14 dicembre 2026
+
+- Posting API totali: 37.
+- Località «Flexible - Italy»: 6.
+- Località non italiane: 31, incluse Flexible - USA (14), San Francisco (4), Flexible - Japan (2), Flexible - Germany (2), New York City (2), Flexible - Denmark (1), Flexible - United Kingdom (1), Flexible, Spain (2), Flexible - Serbia (3).
+- Dei 31 posting non italiani, 27 sono marcati `workplaceType=remote`.
+- Il preset remoto sul portale mostra Lever 6, corrispondenti ai soli sei posting Italy-eligible.
+- Esito PASS per la distribuzione osservata e per il filtro geografico Sysdig; il conteggio non include i posting remote con località non italiana.
+- Isolamento errori, cache/contatori sotto errore e footer/versione restano da verificare.
