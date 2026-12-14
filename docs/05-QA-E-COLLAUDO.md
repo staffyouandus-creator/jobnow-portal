@@ -239,3 +239,13 @@ Probe live separato: `https://api.lever.co/v0/postings/sysdig?mode=json&limit=10
 - Titoli: «Senior Software Engineer (Monitor Ingestion team)»; «Senior Software Engineer (Platform team)».
 - I due link originali Lever sono validi e coerenti con i posting restituiti dall'API.
 - Esito: PASS end-to-end per query ruolo e conteggio Lever. La versione nel footer non è visibile nello screenshot. Ricerche remote/località, isolamento errori e test cache/contatori restano da completare.
+
+## QA live Lever — preset «Lavoro remoto» — 14 dicembre 2026, ore 07:59
+
+- Screenshot del portale: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100, Lever 6.
+- Totale UI: 166 annunci caricati, 20 visualizzati.
+- Probe live API Lever Sysdig: HTTP 200, 37 posting totali.
+- Annunci con località esplicita «Flexible - Italy»: 6.
+- `workplaceType` per tutti e sei gli annunci italiani: `remote`.
+- Esito: PASS. Il conteggio Lever della UI (6) coincide con il numero di posting Sysdig Italia remoti restituiti dall'API.
+- Non ancora verificati: esclusione esplicita dei posting remote non italiani, isolamento degli errori, cache/contatori sotto errore e footer/versione live.
