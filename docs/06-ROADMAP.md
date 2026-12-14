@@ -329,4 +329,13 @@ La funzionalità Lever della 5.0.24 è verificata sul portale live il 14/12/2026
 - [x] Screenshot «Senior Software Engineer»: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 28, Lever 2; 90 caricati.
 - [x] Probe live Sysdig: 37 posting totali, 6 Italy-eligible, 2 corrispondenze esatte «Senior Software Engineer» con località Flexible - Italy e workplace remote.
 - [x] Conteggio del portale (2) coerente con i due posting correnti dell'API Lever.
-- [ ] Controllo visivo del footer/versione e test delle ricerche remote/località e dell'isolamento errori.
+- [x] Test del preset «Lavoro remoto»: Lever 6, 166 annunci complessivi; API Sysdig conferma tutti e sei i posting italiani come remote.
+- [ ] Controllo visivo del footer/versione.
+- [ ] Test di esclusione dei posting remote non italiani e isolamento errori.
+
+### QA live Lever — preset remoto — 14 dicembre 2026, ore 07:59
+- [x] Screenshot: CareerJet 20, Jooble 20, Adzuna 20, Jobicy 100, Lever 6; 166 caricati, 20 mostrati.
+- [x] Probe Sysdig: HTTP 200, 37 posting totali; i 6 con località «Flexible - Italy» sono tutti remote.
+- [x] Conteggio UI Lever 6 coerente con i 6 posting italiani e remoti dell'API.
+- [ ] Test esplicito di esclusione dei posting remote non italiani.
+- [ ] Footer/versione live e isolamento errori.
