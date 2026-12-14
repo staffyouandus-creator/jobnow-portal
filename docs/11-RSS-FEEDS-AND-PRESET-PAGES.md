@@ -228,7 +228,7 @@ Le pagine preset devono usare la stessa normalizzazione, deduplicazione, filtri 
 - Nessun feed scoperto tramite endpoint non documentati o reverse engineering.
 - Nessuna memorizzazione oltre quanto consentito dalla licenza della fonte.
 - Nessuna modifica alle quote, pacing, token, database, Cron o worker email per aggirare limiti esistenti.
-- Ogni sorgente è indipendente, disattivabile e deve conservare attribution e URL originale.
+- Ogni sorgente è indipendente e disattivabile. Quando viene mostrato un annuncio individuale, vanno conservati attribution e URL originale; l'arricchimento directory-only Jobicy conserva solo i campi minimi consentiti e mostra il link di attribuzione al feed.
 - Nessuna attivazione live senza QA, rollback, manifest e checksum.
 
 
@@ -246,4 +246,4 @@ Le quattro directory esistenti hanno sezioni dinamiche nel candidato 5.0.25. Il 
 - **Aziende:** conserva il catalogo esistente fino a 1.200 aziende e aggiunge fino a 100 aziende Jobicy non già presenti.
 - L'indice privato aggregato conserva soltanto titoli e località fisiche per 180 giorni, senza query utente, descrizioni o URL.
 - Il template statico e le rotte esistenti sono mantenuti; la versione centrale JN_VERSION viene aggiornata in index.php e inc/footer.php continua a leggerla senza essere sostituito.
-- Stato: implementazione e QA locale completati nel candidato 5.0.25 (40/40 test, PHP lint 6/6, directory render 4/4); QA live dopo installazione ancora pendente.
+- Stato: implementazione e QA locale completati nel candidato 5.0.25 (41/41 test, PHP lint 6/6, directory render 4/4); QA live dopo installazione ancora pendente.
